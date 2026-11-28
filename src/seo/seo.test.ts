@@ -21,6 +21,8 @@ describe("central SEO configuration", () => {
     expect(html("/en/stay/abc123")).toContain("noindex");
     expect(html("/admin/chat")).toContain("noindex");
     expect(html("/sup")).toContain("noindex");
+    expect(html("/presentkort/tack")).toContain("noindex");
+    expect(html("/presentkort")).toContain("index, follow");
     expect(html("/finns-inte")).toContain('content="noindex, follow"');
     expect(html("/glamping-linkoping")).toContain("index, follow");
   });

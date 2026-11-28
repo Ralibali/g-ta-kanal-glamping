@@ -24,5 +24,6 @@ Disallow: /under-vistelsen
 Disallow: /during-your-stay
 Disallow: /de/under-vistelsen
 Disallow: /s/
+Disallow: /presentkort/tack
 
 Sitemap: https://goglampingsweden.se/sitemap.xml

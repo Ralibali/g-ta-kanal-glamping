@@ -21,6 +21,7 @@ const Boka = lazyRoute(() => import("./pages/Boka"));
 const Privacy = lazyRoute(() => import("./pages/Privacy"));
 const BookingTerms = lazyRoute(() => import("./pages/BookingTerms"));
 const Presentkort = lazyRoute(() => import("./pages/Presentkort"));
+const PresentkortTack = lazyRoute(() => import("./pages/PresentkortTack"));
 const GlampingLinkoping = lazyRoute(() => import("./pages/GlampingLinkoping"));
 const GlampingGotaKanal = lazyRoute(() => import("./pages/GlampingGotaKanal"));
 const GlampingOstergotland = lazyRoute(() => import("./pages/GlampingOstergotland"));
@@ -72,6 +73,7 @@ export const ROUTE_MODULES: [RegExp, Preloadable][] = [
   [/^\/integritet\/?$/, Privacy],
   [/^\/bokningsvillkor\/?$/, BookingTerms],
   [/^\/presentkort\/?$/, Presentkort],
+  [/^\/presentkort\/tack\/?$/, PresentkortTack],
   [/^\/glamping-linkoping\/?$/, GlampingLinkoping],
   [/^\/glamping-gota-kanal\/?$/, GlampingGotaKanal],
   [/^\/glamping-ostergotland\/?$/, GlampingOstergotland],
@@ -122,6 +124,7 @@ export const AppTree = () => (
           <Route path="/glamping-vreta-kloster" element={<GlampingVretaKloster />} />
           <Route path="/romantisk-weekend-ostergotland" element={<RomantiskWeekendOstergotland />} />
           <Route path="/presentkort" element={<Presentkort />} />
+          <Route path="/presentkort/tack" element={<PresentkortTack />} />
           <Route path="/checkin" element={p(<CheckIn />)} />
           <Route path="/checka-in" element={p(<CheckIn />)} />
           <Route path="/en/checkin" element={p(<CheckIn initialLang="en" />)} />

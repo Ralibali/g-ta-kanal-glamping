@@ -75,12 +75,25 @@ export const GIFT_CARD: {
   validityMonths: number;
   amountsSek: number[];
   minCustomSek: number;
+  maxCustomSek: number;
 } = {
-  paymentLinks: {},
+  /**
+   * Stripe Payment Links (live, produkt prod_ViHR3seItaTkzg "Presentkort – Bergs Slussar Glamping").
+   * Kassan samlar in mottagarens namn, hälsning och ev. mottagarens e-post och skickar köparen till
+   * /presentkort/tack. Ändra belopp/texter i Stripe och klistra in nya länkar här.
+   */
+  paymentLinks: {
+    "1000": "https://buy.stripe.com/4gMfZh3186Lc6eE3bY0Fi0g",
+    "2000": "https://buy.stripe.com/eVq7sLgRY2uWauU6oa0Fi0h",
+    "3000": "https://buy.stripe.com/9B69AT9pwfhIgTieUG0Fi0i",
+    custom: "https://buy.stripe.com/14A9AT3187Pg6eE7se0Fi0j",
+  },
   /** VERIFIERA: giltighetstid i månader från köpdatum. */
   validityMonths: 12,
   amountsSek: [1000, 2000, 3000],
+  /** Samma gränser som det valfria beloppet i Stripe (500–20 000 kr). */
   minCustomSek: 500,
+  maxCustomSek: 20000,
 };
 
 export const formatSek = (value: number, lang: Lang = "sv") =>

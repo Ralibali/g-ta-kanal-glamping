@@ -30,7 +30,8 @@ const FAQS = [
   { q: "Hur löser mottagaren in presentkortet?", a: "Mottagaren kontaktar oss via chatten eller e-post och anger presentkortskoden, så bokar vi in önskat datum i mån av plats. Beloppet dras av från vistelsens pris." },
   { q: "Hur snabbt får jag presentkortet?", a: "Presentkortet skickas digitalt via e-post, normalt inom 24 timmar. Därför fungerar det även som sista-minuten-present." },
   { q: "Kan presentkortet användas till frukost och andra tillval?", a: "Ja, beloppet kan användas för både boende och tillval som frukost, tidig incheckning och sen utcheckning." },
-  { q: "Kan jag ge bort en natt ett visst datum?", a: "Ja, skriv önskat datum när du beställer så kontrollerar vi tillgängligheten. Annars väljer mottagaren själv datum senare." },
+  { q: "Kan presentkortet skickas direkt till mottagaren?", a: "Ja. Fyll i mottagarens e-post i kassan, så skickar vi presentkortet direkt dit. Lämnar du fältet tomt kommer det till dig, så att du kan skriva ut det eller ge bort det själv." },
+  { q: "Kan jag ge bort en natt ett visst datum?", a: "Ja, hör av dig via chatten eller e-post innan du köper, så kontrollerar vi tillgängligheten. Annars väljer mottagaren själv datum senare." },
 ];
 
 const giftMessage = (amount: number | null) =>
@@ -43,6 +44,8 @@ const Presentkort = () => {
   const customValue = Number.parseInt(customAmount.replace(/\D/g, ""), 10);
   const amount = choice === "custom" ? (Number.isFinite(customValue) && customValue >= GIFT_CARD.minCustomSek ? customValue : null) : choice;
   const paymentLink = choice === "custom" ? GIFT_CARD.paymentLinks.custom : GIFT_CARD.paymentLinks[String(choice) as "1000" | "2000" | "3000"];
+  // Med betallänk väljs eget belopp direkt i Stripe-kassan, så kunden slipper skriva det två gånger.
+  const customInCheckout = choice === "custom" && Boolean(paymentLink);
   const mailto = `mailto:${BUSINESS.email}?subject=${encodeURIComponent("Presentkort – Bergs Slussar Glamping")}&body=${encodeURIComponent(giftMessage(amount))}`;
 
   const orderViaChat = () => {
@@ -115,7 +118,13 @@ const Presentkort = () => {
                 </button>
               </div>
 
-              {choice === "custom" && (
+              {customInCheckout && (
+                <p className="mb-5 text-sm text-muted-foreground">
+                  Du skriver in beloppet i nästa steg – från {formatSek(GIFT_CARD.minCustomSek)} till {formatSek(GIFT_CARD.maxCustomSek)} kr.
+                </p>
+              )}
+
+              {choice === "custom" && !customInCheckout && (
                 <label className="block mb-5">
                   <span className="block text-sm font-medium text-foreground mb-1.5">Belopp i kronor (minst {formatSek(GIFT_CARD.minCustomSek)} kr)</span>
                   <input
@@ -138,7 +147,7 @@ const Presentkort = () => {
                     onClick={() => trackEvent("Add-on Checkout Started", { product_category: "giftcard", payment_method: "stripe", source: "giftcard_page", language: "sv" })}
                     className="inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-6 md:px-8 py-4 rounded-full text-base md:text-lg font-semibold shadow-lg transition-transform hover:scale-[1.02]"
                   >
-                    <CreditCard size={20} aria-hidden="true" /> Köp presentkort{amount ? ` – ${formatSek(amount)} kr` : ""}
+                    <CreditCard size={20} aria-hidden="true" /> Köp presentkort{customInCheckout ? " – valfritt belopp" : amount ? ` – ${formatSek(amount)} kr` : ""}
                   </a>
                 ) : (
                   <button
@@ -157,7 +166,7 @@ const Presentkort = () => {
               </div>
               <p className="text-sm text-muted-foreground mt-4">
                 {paymentLink
-                  ? "Säker betalning med kort eller Swish via Stripe. Presentkortet skickas till dig via e-post."
+                  ? "Säker betalning via Stripe. Mottagarens namn och din hälsning fyller du i i kassan – presentkortet kommer via e-post inom 24 timmar."
                   : "Skriv mottagarens namn och en hälsning, så skickar vi betalningsinformation och presentkortet till dig via e-post."}
               </p>
             </div>

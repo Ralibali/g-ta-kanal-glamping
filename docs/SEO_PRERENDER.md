@@ -24,6 +24,13 @@ Ett fel i förrenderingen stoppar aldrig Lovable-bygget – sajten fungerar då 
 ## Ägarens att-göra
 
 - Sätt `fromPricePerNightSek` i `src/config/business.ts` när priserna för 2027 är klara (visas då som "Från X kr/natt" överallt).
-- Klistra in Stripe Payment Links i `GIFT_CARD.paymentLinks` för direktköp av presentkort.
 - Kontrollera att citaten i `TestimonialSection.tsx` är ordagranna gästomdömen.
 - Uppdatera `googleRating` när snittbetyget på Google ändras.
+
+## Presentkort (Stripe)
+
+- Produkten "Presentkort – Bergs Slussar Glamping" (`prod_ViHR3seItaTkzg`) har fyra betallänkar: 1 000, 2 000 och 3 000 kr samt valfritt belopp (500–20 000 kr). Länkarna ligger i `GIFT_CARD.paymentLinks`.
+- Kassan frågar efter mottagarens namn (obligatoriskt), hälsning och mottagarens e-post (valfria). Svaren syns på betalningen i Stripe under "Anpassade fält".
+- Betalningarna har `metadata.type = giftcard`, beskrivningen "Presentkort … – Bergs Slussar Glamping" och visas som `AURORAMEDI* GLAMPING` på kortutdraget.
+- Efter betalning hamnar köparen på `/presentkort/tack` (noindex). Webhooken `stripe-webhook` hittar inga tillvalsordrar för presentkortsköp och lämnar dem orörda (svarar 200).
+- Presentkortet skapas och mejlas manuellt inom 24 timmar – till mottagarens e-post om den är ifylld, annars till köparen.

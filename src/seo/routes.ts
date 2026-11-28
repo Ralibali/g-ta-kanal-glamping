@@ -321,6 +321,7 @@ export const PRIVATE_PATHS = [
   "/de/under-vistelsen",
   "/s/",
   "/sup",
+  "/presentkort/tack",
 ];
 
 export const normalizePath = (pathname: string) => {
