@@ -1,16 +1,9 @@
-import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import Footer from "@/components/Footer";
 
+// Titel och beskrivning sätts centralt i src/seo/routes.ts.
 const BookingTerms = () => {
-  useEffect(() => {
-    document.title = "Bokningsvillkor – Bergs Slussar Glamping";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute("content", "Läs våra bokningsvillkor för glamping vid Bergs Slussar. Information om avbokning, incheckning, utcheckning och ordningsregler.");
-    }
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -138,6 +131,7 @@ const BookingTerms = () => {
           }}
         />
       </div>
+      <Footer />
     </div>
   );
 };

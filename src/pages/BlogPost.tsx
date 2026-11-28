@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
+import { blogTitle } from "@/seo/head";
 
 const SITE = "https://goglampingsweden.se";
 
@@ -16,7 +17,7 @@ const BlogPost = () => {
 
   useEffect(() => {
     if (!post) return;
-    const title = `${post.title} | Bergs Slussar Glamping`.slice(0, 70);
+    const title = blogTitle(post.title);
     document.title = title;
 
     const setMeta = (selector: string, attr: string, name: string, content: string) => {

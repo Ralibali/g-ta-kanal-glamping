@@ -23,6 +23,23 @@ export default defineConfig(({ mode }) => {
     },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  build: {
+    // Läses av scripts/prerender.mjs för att förladda rätt sidfil i den förrenderade HTML:en.
+    manifest: true,
+    rollupOptions: {
+      output: {
+        // Slå ihop pyttesmå filer (ikoner, bildreferenser, delade sidkomponenter) så att
+        // sidorna laddar ett fåtal filer i stället för ett trettiotal.
+        experimentalMinChunkSize: 20_000,
+        manualChunks(id: string) {
+          if (id.includes("node_modules/lucide-react")) return "icons";
+          if (id.includes("/src/assets/")) return "media";
+          if (/\/src\/components\/(Navbar|Footer|ChatWidget|StarRow|ScrollReveal|VisitorCentreNotice|SirvoyBookingWidget|BookingWidget|ExternalEmbedGate|RelatedLinks|SeoLanding|MobileBookingBar|FloatingBookButton)\.tsx$/.test(id)) return "site";
+          return undefined;
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

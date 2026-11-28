@@ -31,7 +31,7 @@ const COPY = {
     items: (b: number, e: number, l: number) => [
       `Frukost — ${b} kr/person. Nybakat och närproducerat från Boställets Vedugnsbageri: fröbulle med smör, ost, sallad och skinka, hårdkokt ägg, naturell yoghurt med hemlagad müsli och säsongens frukt, hembakad småkaka och juice. Kaffe finns i tältet för egen servering. Frukosten ställs vid portalen ca kl 08:30 — vi skickar SMS så fort den är på plats.`,
       `Tidig incheckning kl 12:00 — ${e} kr. Kom redan kl 12:00 istället för ordinarie kl 15:00 — tre extra timmar att njuta vid kanalen.`,
-      `Sen utcheckning till kl 12:00 — ${l} kr. Stanna kvar till klockan tolv istället för tio — ingen stress på avresemorgonen.`,
+      `Sen utcheckning till kl 12:00 — ${l} kr. Stanna kvar till klockan tolv istället för elva — ingen stress på avresemorgonen.`,
     ],
     cta: 'Lägg till tillval',
     outro: 'Vi ses snart!',
@@ -48,7 +48,7 @@ const COPY = {
     items: (b: number, e: number, l: number) => [
       `Breakfast — ${b} SEK/person. Fresh and locally baked by Boställets Vedugnsbageri: seed roll with butter, cheese, lettuce and ham, hard-boiled egg, plain yoghurt with homemade muesli and seasonal fruit, homemade cookie and juice. Coffee is available in the tent for self-service. Breakfast is placed at the portal around 8:30 — we text you as soon as it is there.`,
       `Early check-in at 12:00 — ${e} SEK. Arrive at 12:00 instead of 15:00 — three extra hours by the canal.`,
-      `Late check-out until 12:00 — ${l} SEK. Stay until noon instead of 10:00 — no stress on departure morning.`,
+      `Late check-out until 12:00 — ${l} SEK. Stay until noon instead of 11:00 — no stress on departure morning.`,
     ],
     cta: 'Add extras',
     outro: 'See you soon!',

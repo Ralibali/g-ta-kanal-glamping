@@ -1,7 +1,11 @@
 import { hasTelemetryConsent, telemetryPath, telemetryReferrer, telemetryMetadata } from '@/lib/privacyTelemetry';
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
+// Supabase laddas först när besökaren gett samtycke till statistik – inte på varje sidvisning.
+const insertRow = (table: 'page_views' | 'click_events', row: Record<string, unknown>) =>
+  import('@/integrations/supabase/client')
+    .then(({ supabase }) => supabase.from(table).insert(row as never))
+    .then(() => {}, () => {});
 
 function getSessionId(): string {
   let sid = sessionStorage.getItem('_track_sid');
@@ -32,38 +36,38 @@ export function usePageTracking() {
 
     const sessionId = getSessionId();
 
-    supabase.from('page_views').insert({
+    insertRow('page_views', {
       path,
       referrer: telemetryReferrer(),
-
       session_id: sessionId,
       device_type: getDeviceType(),
-    } as any).then(() => {});
+    });
   }, [location.pathname]);
 }
 
 export function trackClick(eventName: string, opts?: {
   elementId?: string;
   elementText?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }) {
   if (!hasTelemetryConsent()) return;
   const path = telemetryPath();
   if (!path) return;
   const sessionId = getSessionId();
-  supabase.from('click_events').insert({
+  insertRow('click_events', {
     event_name: eventName,
     element_id: opts?.elementId,
     element_text: undefined,
     path,
     session_id: sessionId,
     metadata: telemetryMetadata(opts?.metadata),
-  } as any).then(() => {});
+  });
 }
 
 const CTA_KEYWORDS = [
   'boka', 'bokning', 'reservera', 'kontakta', 'läs mer', 'visa mer',
   'kom igång', 'skicka', 'beställ', 'köp', 'checka in',
+  'lediga datum', 'priser', 'presentkort', 'book', 'dates', 'buchen', 'termine',
 ];
 
 const TRACKED_ROLES = ['button', 'link', 'menuitem'];

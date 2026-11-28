@@ -1,20 +1,19 @@
-import { useEffect, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
+import RelatedLinks from "@/components/RelatedLinks";
+import StarRow from "@/components/StarRow";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { BUSINESS, ratingLabel } from "@/config/business";
+import defaultImage from "@/assets/glamping-exterior-deck.webp";
 
 export type SeoFaq = { q: string; a: string };
 
 export interface SeoLandingProps {
+  /** Titel och beskrivning för <head> sätts i src/seo/routes.ts – fälten finns kvar för läsbarhet. */
   title: string;
   description: string;
   canonical: string;
@@ -24,183 +23,106 @@ export interface SeoLandingProps {
   sections: { h2: string; body: ReactNode }[];
   faqs: SeoFaq[];
   cta: { heading: string; text: string; button: string; href?: string };
+  image?: { src: string; alt: string };
 }
 
-const SeoLanding = ({
-  title,
-  description,
-  canonical,
-  breadcrumbLabel,
-  h1,
-  intro,
-  sections,
-  faqs,
-  cta,
-}: SeoLandingProps) => {
-  useEffect(() => {
-    document.title = title;
-
-    const setMeta = (selector: string, attr: string, name: string, content: string) => {
-      let el = document.head.querySelector(selector);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    setMeta('meta[name="description"]', "name", "description", description);
-    setMeta('meta[property="og:title"]', "property", "og:title", title);
-    setMeta('meta[property="og:description"]', "property", "og:description", description);
-    setMeta('meta[property="og:url"]', "property", "og:url", canonical);
-    setMeta('meta[property="og:type"]', "property", "og:type", "website");
-    setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
-    setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
-
-    let canon = document.querySelector('link[rel="canonical"]');
-    if (!canon) {
-      canon = document.createElement("link");
-      canon.setAttribute("rel", "canonical");
-      document.head.appendChild(canon);
-    }
-    canon.setAttribute("href", canonical);
-  }, [title, description, canonical]);
-
+const SeoLanding = ({ title, description, canonical, breadcrumbLabel, h1, intro, sections, faqs, cta, image }: SeoLandingProps) => {
   const ctaHref = cta.href ?? "/boka";
+  const hero = image ?? { src: defaultImage, alt: "Glampingtält med trädäck vid Bergs slussar och Göta kanal" };
 
   return (
     <LanguageProvider value="sv">
       <Navbar />
-      <main className="pt-24">
+      <main>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "WebPage",
-              name: title,
-              description,
-              url: canonical,
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
+              "@graph": [
+                { "@type": "WebPage", name: title, description, url: canonical, inLanguage: "sv-SE", about: { "@id": "https://goglampingsweden.se/#lodging" } },
                 {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Hem",
-                  item: "https://goglampingsweden.se/",
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Hem", item: "https://goglampingsweden.se/" },
+                    { "@type": "ListItem", position: 2, name: breadcrumbLabel, item: canonical },
+                  ],
                 },
                 {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: breadcrumbLabel,
-                  item: canonical,
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
                 },
               ],
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: f.a,
-                },
-              })),
-            }),
+            }).replace(/</g, "\\u003c"),
           }}
         />
 
-        <article className="container max-w-3xl py-12 md:py-20">
-          <nav className="text-sm text-muted-foreground mb-8 flex items-center flex-wrap gap-1">
+        <div className="relative h-[42vh] min-h-[300px] max-h-[460px] overflow-hidden bg-forest-dark">
+          <img src={hero.src} alt={hero.alt} width={1080} height={1080} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/30" />
+        </div>
+
+        <article className="container max-w-3xl py-10 md:py-16">
+          <nav aria-label="Brödsmulor" className="text-sm text-muted-foreground mb-6 flex items-center flex-wrap gap-1">
             <Link to="/" className="hover:text-primary transition-colors">
               Hem
             </Link>
-            <ChevronRight size={14} className="text-muted-foreground" />
+            <ChevronRight size={14} className="text-muted-foreground" aria-hidden="true" />
             <span className="text-foreground">{breadcrumbLabel}</span>
           </nav>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-              {h1}
-            </h1>
+          <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-5 leading-tight">{h1}</h1>
 
-            <div className="text-lg text-muted-foreground leading-relaxed mb-10 space-y-4">
-              {intro}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 text-sm">
+            <a href={BUSINESS.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-foreground hover:underline">
+              <StarRow className="w-4 h-4 text-accent" /> {ratingLabel("sv")}
+            </a>
+            <Link to={ctaHref} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline" data-track="landing_top_book">
+              Se lediga datum <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="text-lg text-muted-foreground leading-relaxed mb-10 space-y-4">{intro}</div>
+
+          {sections.map((section) => (
+            <section key={section.h2} className="mb-10">
+              <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">{section.h2}</h2>
+              <div className="text-muted-foreground leading-relaxed space-y-4">{section.body}</div>
+            </section>
+          ))}
+
+          <section className="mb-10">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">Vanliga frågor</h2>
+            <div className="divide-y divide-border border-y border-border">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group py-1">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-serif text-lg text-foreground [&::-webkit-details-marker]:hidden">
+                    {faq.q}
+                    <ChevronDown className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" size={18} aria-hidden="true" />
+                  </summary>
+                  <p className="pb-4 text-muted-foreground leading-relaxed">{faq.a}</p>
+                </details>
+              ))}
             </div>
+          </section>
 
-            {sections.map((s) => (
-              <section key={s.h2} className="mb-10">
-                <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">
-                  {s.h2}
-                </h2>
-                <div className="text-muted-foreground leading-relaxed space-y-4">
-                  {s.body}
-                </div>
-              </section>
-            ))}
+          <section className="bg-sand rounded-2xl p-8 md:p-10 text-center">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-3">{cta.heading}</h2>
+            <p className="text-muted-foreground leading-relaxed mb-6 max-w-xl mx-auto">{cta.text}</p>
+            <Link
+              to={ctaHref}
+              data-track="landing_bottom_book"
+              className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            >
+              {cta.button}
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </section>
 
-            <section className="mb-10">
-              <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">
-                Vanliga frågor
-              </h2>
-              <Accordion type="single" collapsible className="w-full">
-                {faqs.map((f, i) => (
-                  <AccordionItem key={i} value={`item-${i}`}>
-                    <AccordionTrigger className="text-left font-serif text-lg text-foreground">
-                      {f.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground leading-relaxed">
-                      {f.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </section>
-
-            <section className="bg-sand rounded-2xl p-8 md:p-10 text-center">
-              <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-3">
-                {cta.heading}
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-6 max-w-xl mx-auto">
-                {cta.text}
-              </p>
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-block"
-              >
-                <Link
-                  to={ctaHref}
-                  className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg"
-                >
-                  {cta.button}
-                  <ArrowRight size={20} />
-                </Link>
-              </motion.div>
-            </section>
-          </motion.div>
+          <RelatedLinks />
         </article>
       </main>
+      <ChatWidget />
       <Footer />
     </LanguageProvider>
   );

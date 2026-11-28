@@ -10,11 +10,20 @@ Disallow: /frukost
 Disallow: /breakfast
 Disallow: /checkin
 Disallow: /checka-in
+Disallow: /en/checkin
+Disallow: /de/checkin
+Disallow: /incheckad
+Disallow: /en/checked-in
+Disallow: /de/eingecheckt
 Disallow: /chat
 Disallow: /unsubscribe
 Disallow: /stay/
+Disallow: /en/stay/
+Disallow: /de/stay/
 Disallow: /under-vistelsen
 Disallow: /during-your-stay
+Disallow: /de/under-vistelsen
 Disallow: /s/
+Disallow: /presentkort/tack
 
 Sitemap: https://goglampingsweden.se/sitemap.xml

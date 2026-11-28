@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import ConstructionNotice from "@/components/ConstructionNotice";
 import USPSection from "@/components/USPSection";
 import AboutSection from "@/components/AboutSection";
 import TentsSection from "@/components/TentsSection";
@@ -13,6 +12,7 @@ import CTASection from "@/components/CTASection";
 import FAQSection from "@/components/FAQSection";
 import ManageBookingSection from "@/components/ManageBookingSection";
 import MapSection from "@/components/MapSection";
+import GiftCardTeaser from "@/components/GiftCardTeaser";
 import Footer from "@/components/Footer";
 import MobileBookingBar from "@/components/MobileBookingBar";
 import ChatWidget from "@/components/ChatWidget";
@@ -23,21 +23,25 @@ interface IndexProps {
   lang?: Lang;
 }
 
+/**
+ * Ordningen följer köpresan: vad du får (tält, vad som ingår) → bevis (omdömen)
+ * → boka. Berättelse, aktiviteter och SEO-text ligger efter bokningen.
+ */
 const Index = ({ lang = "sv" }: IndexProps) => {
   return (
     <LanguageProvider value={lang}>
       <Navbar />
       <main>
         <HeroSection />
-        <ConstructionNotice />
         <USPSection />
-        <AboutSection />
         <TentsSection />
         <IncludedSection />
-        <GallerySection />
-        <ActivitiesSection />
         <TestimonialSection />
         <BookingSection />
+        <GallerySection />
+        <AboutSection />
+        <ActivitiesSection />
+        {lang === "sv" && <GiftCardTeaser />}
         <CTASection />
         <FAQSection />
         <ManageBookingSection />

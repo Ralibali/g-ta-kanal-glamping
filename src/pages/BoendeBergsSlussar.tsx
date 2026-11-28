@@ -43,8 +43,8 @@ const BoendeBergsSlussar = () => {
                 dagsbesökarna anlänt.
               </p>
               <p>
-                Området är också utgångspunkt för promenader till
-                Stjärnorpsravinen, slottsruinen och vidare ner mot Roxen. För
+                Området är också en bra utgångspunkt för utflykter till
+                Stjärnorpsravinen, slottsruinen och Roxen. För
                 dig som söker boende i Bergs Slussar med möjlighet att stanna
                 kvar och utforska i lugn takt är det här en av regionens
                 bästa baspunkter.
@@ -113,8 +113,8 @@ const BoendeBergsSlussar = () => {
                 Boendet vid Bergs Slussar är perfekt för dig som gillar att
                 röra på dig. Längs kanalens dragvägar går det bra att cykla
                 eller promenera mil efter mil, och i Roxen finns badplatser,
-                paddleboard och fiske. Stjärnorps slottsruin nås genom en
-                vacker skogsstig, och de lokala caféerna och restaurangerna
+                paddleboard och fiske. Stjärnorps slottsruin och ravin ligger en
+                kort bilresa bort, och de lokala caféerna och restaurangerna
                 ligger inom några minuters promenad.
               </p>
               <p>

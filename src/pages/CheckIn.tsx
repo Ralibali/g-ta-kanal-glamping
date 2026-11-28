@@ -105,7 +105,7 @@ const T: Record<Lang, Record<string, string>> = {
     lockCodeLabel: "Din kod till låset:",
     goodToKnow: "Bra att veta",
     checkinFrom: "Incheckning från kl. 15:00",
-    checkoutBy: "Utcheckning senast kl. 10:00",
+    checkoutBy: "Utcheckning senast kl. 11:00",
     washDishes: "Diska i servicehuset (~150 m bort) och lämna köksytan ren",
     wasteSorting: "Allt skräp slängs i den svarta papperskorgen vid ingången. Pant lämnas i den vänstra soptunnan och allt annat avfall i den högra.",
     lateCheckoutTitle: "♡ Vill du checka ut lite senare? Du kan förlänga till kl. 12:00 för 399 kr. Swisha och meddela oss – så är det fixat.",
@@ -140,7 +140,7 @@ const T: Record<Lang, Record<string, string>> = {
     lockCodeLabel: "Ihr Code für das Schloss:",
     goodToKnow: "Gut zu wissen",
     checkinFrom: "Check-in ab 15:00 Uhr",
-    checkoutBy: "Check-out bis spätestens 10:00 Uhr",
+    checkoutBy: "Check-out bis spätestens 11:00 Uhr",
     washDishes: "Geschirr im Servicehaus (~150 m entfernt) spülen und die Küchenfläche sauber hinterlassen",
     wasteSorting: "Sämtlicher Abfall kommt in den schwarzen Papierkorb am Eingang. Pfandflaschen in die linke Tonne und alle anderen Abfälle in die rechte.",
     lateCheckoutTitle: "♡ Möchten Sie etwas später auschecken? Sie können bis 12:00 Uhr verlängern für 399 SEK. Zahlen Sie per Swish und geben Sie uns Bescheid – dann ist alles erledigt.",
@@ -175,7 +175,7 @@ const T: Record<Lang, Record<string, string>> = {
     lockCodeLabel: "Your code for the lock:",
     goodToKnow: "Good to know",
     checkinFrom: "Check-in from 3:00 PM",
-    checkoutBy: "Check-out by 10:00 AM",
+    checkoutBy: "Check-out by 11:00 AM",
     washDishes: "Wash dishes in the service house (~150 m away) and leave the kitchen area clean",
     wasteSorting: "All rubbish goes in the black paper bin at the entrance. Deposit bottles go in the left bin and all other waste in the right one.",
     lateCheckoutTitle: "♡ Would you like to check out a bit later? You can extend until 12:00 PM for 399 SEK. Swish and let us know – and it's sorted.",
@@ -192,7 +192,7 @@ const T: Record<Lang, Record<string, string>> = {
 // ─── Villkor ─────────────────────────────────────────────────
 const TERMS: Record<Lang, string[]> = {
   sv: [
-    "Jag förstår att incheckning sker från kl. 15:00 och utcheckning senast kl. 10:00.",
+    "Jag förstår att incheckning sker från kl. 15:00 och utcheckning senast kl. 11:00.",
     "Jag lämnar tältet i rimligt skick – städning ingår, men personliga tillhörigheter, skräp och matrester tas med vid utcheckning.",
     "Jag diskar mina egna kärl och bestick i servicehuset, lämnar köksytan ren och ställer tillbaka det jag diskat på samma plats där det stod.",
     "Allt skräp slängs i den svarta papperskorgen vid ingången. Pant lämnas i den vänstra soptunnan och allt annat avfall i den högra.",
@@ -202,7 +202,7 @@ const TERMS: Record<Lang, string[]> = {
     "Jag har läst och godkänner bokningsvillkoren, inklusive att en avgift om 2 000 kr kan debiteras det kort som användes vid bokningen om tältet lämnas i ett skick som utgör sanitär olägenhet eller om utrustning skadats genom oaktsamhet. Avgift debiteras alltid först efter dialog med gästen.",
   ],
   de: [
-    "Ich verstehe, dass der Check-in ab 15:00 Uhr und der Check-out spätestens um 10:00 Uhr erfolgt.",
+    "Ich verstehe, dass der Check-in ab 15:00 Uhr und der Check-out spätestens um 11:00 Uhr erfolgt.",
     "Ich hinterlasse das Zelt in einem angemessenen Zustand – die Reinigung ist inbegriffen, persönliche Gegenstände, Müll und Essensreste nehme ich beim Check-out mit.",
     "Ich spüle mein eigenes Geschirr und Besteck im Servicehaus, hinterlasse die Küchenfläche sauber und stelle das gespülte Geschirr wieder an denselben Platz zurück.",
     "Sämtlicher Abfall kommt in den schwarzen Papierkorb am Eingang. Pfandflaschen kommen in die linke Tonne, aller andere Abfall in die rechte.",
@@ -212,7 +212,7 @@ const TERMS: Record<Lang, string[]> = {
     "Ich habe die Buchungsbedingungen gelesen und akzeptiere sie, einschließlich, dass eine Gebühr von 2 000 SEK der bei der Buchung verwendeten Karte belastet werden kann, wenn das Zelt in einem Zustand hinterlassen wird, der eine sanitäre Belästigung darstellt, oder wenn Ausstattung durch Fahrlässigkeit beschädigt wurde. Eine Gebühr wird immer erst nach einem Gespräch mit dem Gast erhoben.",
   ],
   en: [
-    "I understand that check-in is from 3:00 PM and check-out is by 10:00 AM at the latest.",
+    "I understand that check-in is from 3:00 PM and check-out is by 11:00 AM at the latest.",
     "I will leave the tent in reasonable condition – cleaning is included, but personal belongings, trash and food scraps will be taken with me at check-out.",
     "I will wash my own dishes and cutlery in the service house, leave the kitchen area clean and put what I have washed back in the same place where it was.",
     "All rubbish goes in the black paper bin at the entrance. Deposit bottles go in the left bin and all other waste in the right one.",
@@ -679,7 +679,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
               </p>
               <div className="flex gap-2">
                 <a
-                  href="https://app.swish.nu/1/p/sw/?token=1230628289&amt=400&msg=Sen%20utcheckning&edit=msg,amt"
+                  href="https://app.swish.nu/1/p/sw/?token=1230628289&amt=399&msg=Sen%20utcheckning&edit=msg,amt"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 border border-border text-foreground py-2.5 px-4 rounded-lg font-medium hover:bg-muted transition-colors text-sm"

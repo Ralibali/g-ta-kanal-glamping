@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en" />
     <xhtml:link rel="alternate" hreflang="de" href="https://goglampingsweden.se/de" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/" />
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,26 +15,9 @@
     <loc>https://goglampingsweden.se/en</loc>
     <xhtml:link rel="alternate" hreflang="sv" href="https://goglampingsweden.se/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://goglampingsweden.se/de" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/" />
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://goglampingsweden.se/boka</loc>
-    <xhtml:link rel="alternate" hreflang="sv" href="https://goglampingsweden.se/boka" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en/boka" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/boka" />
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://goglampingsweden.se/en/boka</loc>
-    <xhtml:link rel="alternate" hreflang="sv" href="https://goglampingsweden.se/boka" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en/boka" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/boka" />
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -44,7 +27,27 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en" />
     <xhtml:link rel="alternate" hreflang="de" href="https://goglampingsweden.se/de" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/" />
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://goglampingsweden.se/boka</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://goglampingsweden.se/boka" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en/boka" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://goglampingsweden.se/de/boka" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/boka" />
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://goglampingsweden.se/en/boka</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://goglampingsweden.se/boka" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en/boka" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://goglampingsweden.se/de/boka" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/boka" />
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -54,67 +57,67 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://goglampingsweden.se/en/boka" />
     <xhtml:link rel="alternate" hreflang="de" href="https://goglampingsweden.se/de/boka" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://goglampingsweden.se/boka" />
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://goglampingsweden.se/boende-bergs-slussar</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://goglampingsweden.se/overnattning-bergs-slussar</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://goglampingsweden.se/boende-gota-kanal</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://goglampingsweden.se/glamping-vreta-kloster</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://goglampingsweden.se/romantisk-weekend-ostergotland</loc>
-    <lastmod>2026-04-26</lastmod>
+    <loc>https://goglampingsweden.se/presentkort</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://goglampingsweden.se/glamping-linkoping</loc>
-    <lastmod>2026-04-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://goglampingsweden.se/glamping-gota-kanal</loc>
-    <lastmod>2026-04-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://goglampingsweden.se/glamping-ostergotland</loc>
-    <lastmod>2026-04-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://goglampingsweden.se/sup</loc>
-    <lastmod>2026-07-12</lastmod>
+    <loc>https://goglampingsweden.se/boende-bergs-slussar</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://goglampingsweden.se/overnattning-bergs-slussar</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://goglampingsweden.se/boende-gota-kanal</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://goglampingsweden.se/glamping-vreta-kloster</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://goglampingsweden.se/romantisk-weekend-ostergotland</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://goglampingsweden.se/bokningsvillkor</loc>
-    <lastmod>2026-04-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
