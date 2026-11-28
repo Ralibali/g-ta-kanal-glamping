@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ShieldCheck, CalendarCheck, MailCheck, ChevronDown, ArrowRight, Mail } from "lucide-react";
+import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ShieldCheck, CalendarCheck, MailCheck, ChevronDown, ArrowRight, Mail, Users } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
+import StarRow from "@/components/StarRow";
+import VisitorCentreNotice from "@/components/VisitorCentreNotice";
 import { LanguageProvider, type Lang } from "@/i18n/LanguageContext";
 import { bookingConfig } from "@/lib/booking-provider";
-import heroImg from "@/assets/glamping-sunset.jpg";
-import editorialA from "@/assets/glamping-exterior-deck.jpg";
-import editorialB from "@/assets/glamping-interior-beds.jpg";
-import editorialC from "@/assets/glamping-night-lights.jpg";
+import { BUSINESS, fromPriceLabel, ratingLabel } from "@/config/business";
+import { TENTS } from "@/data/tents";
+import heroDesktop from "@/assets/glamping-entrance-dusk.webp";
+import heroMobile from "@/assets/glamping-exterior-deck.webp";
+import editorialA from "@/assets/glamping-exterior-deck.webp";
+import editorialB from "@/assets/glamping-interior-beds.webp";
+import editorialC from "@/assets/glamping-night-lights.webp";
 
 const PALETTE = {
   primary: "#617457",
@@ -45,11 +49,13 @@ const COPY = {
     stickyCta: "Se lediga datum",
     stickyCall: "Mejla oss",
     stickyStrap: "Direktbokning · Bästa pris · Bekräftelse direkt",
-    heroEyebrow: "Glamping vid Göta kanal",
+    heroEyebrow: "Boka glamping vid Bergs slussar · Göta kanal",
     heroTitle1: "Sov mjukt.",
     heroTitle2: "Vakna vid vattnet.",
     heroLead: "Ombonade glampingtält med bäddade sängar, värme och el – mitt vid Bergs slussar, 15 minuter från Linköping.",
-    heroPrice: "Från 1\u00a0595 kr/natt – allt ingår",
+    heroPrice: `${fromPriceLabel("sv")} – allt ingår`,
+    soldOut: BUSINESS.lastSeasonSoldOut.value ? `Sommaren ${BUSINESS.lastSeasonSoldOut.year} blev fullbokad – boka ${BUSINESS.seasonYear} i god tid` : "",
+    heroMail: "Frågor? Mejla oss",
     heroCta: "Se lediga datum",
     heroChip1: "Bäddade sängar",
     heroChip2: "Privat uteplats",
@@ -67,7 +73,7 @@ const COPY = {
     benefitsTitle: "Allt för ett lugnare dygn",
     benefits: [
       { title: "Riktiga bäddade sängar", text: "Mjuka madrasser, rena lakan och varma täcken – redo när ni kliver in." },
-      { title: "Värme och el i tältet", text: "Behaglig temperatur året om och uttag för det ni behöver." },
+      { title: "Värme och el i tältet", text: "Behaglig temperatur även svala kvällar och uttag för det ni behöver." },
       { title: "Handdukar och sänglinne ingår", text: "Inget att packa eller bära – allt finns på plats när ni anländer." },
       { title: "Egen uteplats", text: "Sitt ute med en kopp kaffe och låt morgonen vakna i lugn och ro." },
       { title: "Frukost kan läggas till", text: "Lägg till en god frukost vid bokningen och börja dagen ostressat.", stayboost: { title: "Frukost när den erbjuds", text: "Se vilka tillval som är tillgängliga för dina datum i bokningen." } },
@@ -76,6 +82,8 @@ const COPY = {
     editorialEyebrow: "Tre tält",
     editorialTitle: "Tre tält. En alldeles särskild plats.",
     editorialLead: "Här bor ni nära både naturen, kanalen och Bergs slussars restauranger och promenadstråk. Tälten är ombonade för en bekväm vistelse utan att känslan av natur försvinner.",
+    tentLabel: "Tält",
+    guests: (n: number) => `Upp till ${n} gäster`,
     editorialCta: "Kontrollera tillgänglighet",
     stepsEyebrow: "Så går det till",
     stepsTitle: "Enkel bokning från början till slut",
@@ -96,6 +104,9 @@ const COPY = {
       { q: "Finns det värme och el?", a: "Ja, alla tält har värme och eluttag så att vistelsen blir behaglig oavsett väder." },
       { q: "Hur fungerar incheckningen?", a: "Incheckningen är digital. Ni får en kod via e-post i god tid innan ankomst och kan checka in själva när det passar er." },
       { q: "Finns parkering?", a: "Ni parkerar enklast på den allmänna parkeringen vid Berg (liten avgift). Vill ni parkera gratis finns en pendlarparkering precis vid infarten till Berg." },
+      { q: "Vad gäller vid avbokning?", a: "Kostnadsfri avbokning mer än 5 dagar före ankomst. 3–5 dagar före ankomst återbetalas 50 %, därefter ingen återbetalning. Med avbokningsskydd (399 kr) får ni full återbetalning ända fram till ankomstdagen." },
+      { q: "Pågår det byggarbeten i närheten?", a: "Göta kanalbolag bygger ett besökscentrum med utställning, restaurang och café vid Bergs slussar som planeras öppna sommaren 2027. Fram till dess pågår arbeten i närheten och utsikten kan tillfälligt begränsas av en arbetsväg, men själva arbetet stör inte vistelsen." },
+      { q: "Kan man köpa presentkort?", a: "Ja, på vår presentkortssida väljer du belopp och får ett presentkort att ge bort. Mottagaren väljer själv datum under säsongen." },
     ],
     faqCta: "Boka glamping vid Göta kanal",
     metaTitle: "Boka glamping vid Göta kanal | Bergs Slussar Glamping",
@@ -114,11 +125,13 @@ const COPY = {
     stickyCta: "See available dates",
     stickyCall: "Email us",
     stickyStrap: "Direct booking · Best price · Instant confirmation",
-    heroEyebrow: "Glamping by the Göta Canal",
+    heroEyebrow: "Book glamping at Bergs Locks · Göta Canal",
     heroTitle1: "Sleep softly.",
     heroTitle2: "Wake up by the water.",
     heroLead: "Cosy glamping tents with made-up beds, heating and electricity – right by Bergs Locks, 15 minutes from Linköping.",
-    heroPrice: "From 1\u00a0595 SEK/night – everything included",
+    heroPrice: `${fromPriceLabel("en")} – everything included`,
+    soldOut: BUSINESS.lastSeasonSoldOut.value ? `Summer ${BUSINESS.lastSeasonSoldOut.year} sold out – book ${BUSINESS.seasonYear} early` : "",
+    heroMail: "Questions? Email us",
     heroCta: "See available dates",
     heroChip1: "Made-up beds",
     heroChip2: "Private terrace",
@@ -136,7 +149,7 @@ const COPY = {
     benefitsTitle: "Everything for a calmer stay",
     benefits: [
       { title: "Real made-up beds", text: "Soft mattresses, clean linens and warm duvets – ready the moment you step in." },
-      { title: "Heating & electricity", text: "Comfortable temperature year-round and outlets for what you need." },
+      { title: "Heating & electricity", text: "Comfortable even on cool evenings, with outlets for what you need." },
       { title: "Towels and linens included", text: "Nothing to pack or carry – it's all waiting for you on arrival." },
       { title: "Private terrace", text: "Sit outside with a cup of coffee and let the morning wake up in peace." },
       { title: "Breakfast can be added", text: "Add a lovely breakfast at booking and start the day without a rush.", stayboost: { title: "Breakfast when available", text: "See which extras are available for your dates in the booking form." } },
@@ -145,6 +158,8 @@ const COPY = {
     editorialEyebrow: "Three tents",
     editorialTitle: "Three tents. One very special place.",
     editorialLead: "You stay close to nature, the canal and the restaurants and walking paths of Bergs Locks. The tents are cosy for a comfortable stay without losing the feeling of being outdoors.",
+    tentLabel: "Tent",
+    guests: (n: number) => `Up to ${n} guests`,
     editorialCta: "Check availability",
     stepsEyebrow: "How it works",
     stepsTitle: "Simple booking from start to finish",
@@ -165,6 +180,8 @@ const COPY = {
       { q: "Is there heating and electricity?", a: "Yes, every tent has heating and power outlets so your stay stays comfortable in any weather." },
       { q: "How does check-in work?", a: "Check-in is digital. You'll get a code by email in good time before arrival and can check in yourself whenever suits you." },
       { q: "Is there parking?", a: "The easiest option is the public parking at Berg (small fee). If you'd rather park for free, there's a commuter lot right at the entrance to Berg." },
+      { q: "What is the cancellation policy?", a: "Free cancellation more than 5 days before arrival. 3–5 days before arrival 50% is refunded; after that there is no refund. With cancellation protection (399 SEK) you get a full refund up to the day of arrival." },
+      { q: "Is there construction nearby?", a: "The Göta Canal Company is building a visitor centre with an exhibition, restaurant and café at Bergs Locks, scheduled to open in summer 2027. Until then there is construction nearby and the view may be partly limited by a work road, but the work does not disturb your stay." },
     ],
     faqCta: "Book glamping by the Göta Canal",
     metaTitle: "Book glamping by the Göta Canal | Bergs Slussar Glamping",
@@ -183,11 +200,13 @@ const COPY = {
     stickyCta: "Verfügbare Daten ansehen",
     stickyCall: "Schreiben Sie uns",
     stickyStrap: "Direktbuchung · Bester Preis · Sofortige Bestätigung",
-    heroEyebrow: "Glamping am Göta-Kanal",
+    heroEyebrow: "Glamping an den Bergs-Schleusen buchen · Göta-Kanal",
     heroTitle1: "Weich schlafen.",
     heroTitle2: "Am Wasser aufwachen.",
     heroLead: "Gemütliche Glamping-Zelte mit bezogenen Betten, Heizung und Strom – direkt an den Schleusen von Berg, 15 Minuten von Linköping entfernt.",
-    heroPrice: "Ab 1\u00a0595 SEK/Nacht – alles inklusive",
+    heroPrice: `${fromPriceLabel("de")} – alles inklusive`,
+    soldOut: BUSINESS.lastSeasonSoldOut.value ? `Sommer ${BUSINESS.lastSeasonSoldOut.year} ausgebucht – ${BUSINESS.seasonYear} frühzeitig buchen` : "",
+    heroMail: "Fragen? Schreiben Sie uns",
     heroCta: "Verfügbare Daten ansehen",
     heroChip1: "Bezogene Betten",
     heroChip2: "Private Terrasse",
@@ -205,7 +224,7 @@ const COPY = {
     benefitsTitle: "Alles für einen ruhigeren Aufenthalt",
     benefits: [
       { title: "Echte bezogene Betten", text: "Weiche Matratzen, saubere Laken und warme Decken – bereit, wenn Sie eintreten." },
-      { title: "Heizung & Strom im Zelt", text: "Angenehme Temperatur das ganze Jahr über und Steckdosen für alles, was Sie brauchen." },
+      { title: "Heizung & Strom im Zelt", text: "Angenehm warm auch an kühlen Abenden, mit Steckdosen für alles, was Sie brauchen." },
       { title: "Handtücher und Bettwäsche inklusive", text: "Nichts zu packen oder zu tragen – alles ist bei Ihrer Ankunft vorbereitet." },
       { title: "Eigene Terrasse", text: "Sitzen Sie draußen mit einer Tasse Kaffee und lassen Sie den Morgen in Ruhe erwachen." },
       { title: "Frühstück kann hinzugefügt werden", text: "Fügen Sie ein leckeres Frühstück bei der Buchung hinzu und starten Sie den Tag entspannt.", stayboost: { title: "Frühstück nach Verfügbarkeit", text: "Im Buchungsformular sehen Sie, welche Extras für Ihre Reisedaten verfügbar sind." } },
@@ -214,6 +233,8 @@ const COPY = {
     editorialEyebrow: "Drei Zelte",
     editorialTitle: "Drei Zelte. Ein ganz besonderer Ort.",
     editorialLead: "Sie wohnen nah an der Natur, am Kanal und an den Restaurants und Spazierwegen der Schleusen von Berg. Die Zelte sind gemütlich für einen komfortablen Aufenthalt, ohne dass das Naturgefühl verloren geht.",
+    tentLabel: "Zelt",
+    guests: (n: number) => `Bis zu ${n} Gäste`,
     editorialCta: "Verfügbarkeit prüfen",
     stepsEyebrow: "So funktioniert es",
     stepsTitle: "Einfache Buchung von Anfang bis Ende",
@@ -234,6 +255,8 @@ const COPY = {
       { q: "Gibt es Heizung und Strom?", a: "Ja, jedes Zelt hat Heizung und Steckdosen, damit Ihr Aufenthalt bei jedem Wetter angenehm bleibt." },
       { q: "Wie funktioniert der Check-in?", a: "Der Check-in ist digital. Sie erhalten einen Code per E-Mail rechtzeitig vor der Ankunft und können selbst einchecken, wann es Ihnen passt." },
       { q: "Gibt es Parkplätze?", a: "Am einfachsten ist der öffentliche Parkplatz in Berg (kleine Gebühr). Wenn Sie kostenlos parken möchten, gibt es einen Pendlerparkplatz direkt an der Einfahrt zu Berg." },
+      { q: "Wie sind die Stornierungsbedingungen?", a: "Kostenlose Stornierung mehr als 5 Tage vor Anreise. 3–5 Tage vorher werden 50 % erstattet, danach keine Erstattung. Mit Stornoschutz (399 SEK) erhalten Sie den vollen Betrag bis zum Anreisetag zurück." },
+      { q: "Wird in der Nähe gebaut?", a: "Die Göta-Kanal-Gesellschaft baut an den Bergs-Schleusen ein Besucherzentrum mit Ausstellung, Restaurant und Café, das im Sommer 2027 eröffnen soll. Bis dahin wird in der Nähe gebaut und die Aussicht kann durch eine Baustraße eingeschränkt sein – die Arbeiten stören Ihren Aufenthalt jedoch nicht." },
     ],
     faqCta: "Glamping am Göta-Kanal buchen",
     metaTitle: "Glamping am Göta-Kanal buchen | Bergs Slussar Glamping",
@@ -243,7 +266,26 @@ const COPY = {
 
 type Copy = typeof COPY.sv;
 
-const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: BokaLang) => void }) => {
+const LANG_PATHS: Record<BokaLang, string> = { sv: "/boka", en: "/en/boka", de: "/de/boka" };
+
+const LangSwitch = ({ lang, color, size }: { lang: BokaLang; color: string; size: "sm" | "xs" }) => (
+  <div className={`flex items-center gap-1 ${size === "sm" ? "text-xs" : "text-[11px]"}`} style={{ color }}>
+    {(["sv", "en", "de"] as BokaLang[]).map((l) => (
+      <Link
+        key={l}
+        to={LANG_PATHS[l]}
+        hrefLang={l}
+        aria-current={lang === l ? "page" : undefined}
+        className={`${size === "sm" ? "px-2" : "px-1.5"} py-0.5 rounded-full border ${lang === l ? "font-semibold" : "opacity-70"}`}
+        style={{ borderColor: `${color}55` }}
+      >
+        {l.toUpperCase()}
+      </Link>
+    ))}
+  </div>
+);
+
+const Header = ({ t, lang }: { t: Copy; lang: BokaLang }) => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -268,7 +310,7 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between" style={{ paddingTop: scrolled ? 14 : 22, paddingBottom: scrolled ? 14 : 22, transition: "padding 300ms" }}>
         <Link to={lang === "en" ? "/en" : lang === "de" ? "/de" : "/"} className="flex items-center gap-2.5" style={{ color: textColor }}>
           <Leaf size={20} strokeWidth={1.6} />
-          <span className="font-serif text-lg md:text-xl tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500 }}>
+          <span className="font-serif text-base sm:text-lg md:text-xl tracking-tight whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500 }}>
             Bergs Slussar Glamping
           </span>
         </Link>
@@ -279,17 +321,7 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
               {l.label}
             </a>
           ))}
-          <div className="flex items-center gap-1 text-xs" style={{ color: textColor }}>
-            {(["sv", "en", "de"] as BokaLang[]).map((l) => (
-              <button
-                key={l}
-                onClick={() => onLang(l)}
-                className={`px-2 py-0.5 rounded-full border ${lang === l ? "font-semibold" : "opacity-70"}`}
-                style={{ borderColor: `${textColor}55` }}
-                aria-pressed={lang === l}
-              >{l.toUpperCase()}</button>
-            ))}
-          </div>
+          <LangSwitch lang={lang} color={textColor} size="sm" />
           <a
             href="#boka"
             className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition-all hover:brightness-110"
@@ -300,10 +332,8 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
         </nav>
 
         <div className="md:hidden flex items-center gap-2">
-          <div className="flex items-center gap-1 text-[11px]" style={{ color: textColor }}>
-            {(["sv", "en", "de"] as BokaLang[]).map((l) => (
-              <button key={l} onClick={() => onLang(l)} className={`px-1.5 py-0.5 rounded-full border ${lang === l ? "font-semibold" : "opacity-70"}`} style={{ borderColor: `${textColor}55` }} aria-pressed={lang === l}>{l.toUpperCase()}</button>
-            ))}
+          <div className="hidden sm:block">
+            <LangSwitch lang={lang} color={textColor} size="xs" />
           </div>
           <a href="#boka" className="rounded-full px-4 py-2 text-sm font-medium" style={{ background: PALETTE.primary, color: PALETTE.white }}>
             {t.navBookShort}
@@ -333,6 +363,7 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
                 {l.label}
               </a>
             ))}
+            <LangSwitch lang={lang} color={PALETTE.text} size="sm" />
           </div>
         </div>
       )}
@@ -395,17 +426,20 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
   );
 };
 
-const Hero = ({ t }: { t: Copy }) => (
+const Hero = ({ t, lang }: { t: Copy; lang: BokaLang }) => (
   <section className="relative w-full min-h-[88vh] md:min-h-[92vh]">
-    <img
-      src={heroImg}
-      alt={t.heroEyebrow}
-      width={1920}
-      height={1280}
-      fetchPriority="high"
-      decoding="async"
-      className="absolute inset-0 w-full h-full object-cover"
-    />
+    <picture>
+      <source media="(min-width: 768px)" srcSet={heroDesktop} />
+      <img
+        src={heroMobile}
+        alt={t.heroEyebrow}
+        width={1080}
+        height={1080}
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+    </picture>
     <div
       className="absolute inset-0"
       style={{
@@ -414,14 +448,19 @@ const Hero = ({ t }: { t: Copy }) => (
     />
 
     <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8 pt-32 md:pt-44 pb-28 md:pb-56" style={{ color: PALETTE.white }}>
-      <p className="boka-eyebrow mb-5" style={{ color: PALETTE.sand }}>
+      <h1 className="boka-eyebrow mb-5" style={{ color: PALETTE.sand, fontFamily: "'Manrope', system-ui, sans-serif", fontWeight: 600, letterSpacing: "0.22em" }}>
         {t.heroEyebrow}
-      </p>
-      <h1 className="text-[2.75rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.02] max-w-3xl mb-6" style={{ color: PALETTE.white }}>
+      </h1>
+      {t.soldOut && (
+        <p className="inline-flex rounded-full px-4 py-1.5 text-xs md:text-sm font-semibold mb-5" style={{ background: "rgba(255,253,248,0.14)", border: "1px solid rgba(255,253,248,0.3)", color: PALETTE.white }}>
+          {t.soldOut}
+        </p>
+      )}
+      <p className="text-[2.75rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.02] max-w-3xl mb-6" style={{ color: PALETTE.white, fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", fontWeight: 500, letterSpacing: "-0.01em" }}>
         {t.heroTitle1}
         <br />
         <em className="not-italic" style={{ fontStyle: "italic", color: PALETTE.white }}>{t.heroTitle2}</em>
-      </h1>
+      </p>
       <p className="text-base md:text-lg max-w-xl leading-relaxed mb-7" style={{ color: "#FFFDF8e0" }}>
         {t.heroLead}
       </p>
@@ -451,9 +490,20 @@ const Hero = ({ t }: { t: Copy }) => (
           style={{ borderColor: `${PALETTE.white}66`, color: PALETTE.white, minHeight: 56, background: "rgba(255,253,248,0.08)", backdropFilter: "blur(6px)" }}
         >
           <Mail size={17} strokeWidth={1.6} />
-          info@auroramedia.se
+          {t.heroMail}
         </a>
       </div>
+
+      <a
+        href={BUSINESS.googleReviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-6 inline-flex items-center gap-2 text-sm hover:underline underline-offset-4"
+        style={{ color: "#FFFDF8e6" }}
+      >
+        <StarRow className="w-4 h-4" />
+        {ratingLabel(lang)}
+      </a>
 
       <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm" style={{ color: "#FFFDF8cc" }}>
         <span className="inline-flex items-center gap-2"><BedDouble size={16} strokeWidth={1.5} /> {t.heroChip1}</span>
@@ -539,7 +589,7 @@ const Benefits = ({ t }: { t: Copy }) => {
   );
 };
 
-const Editorial = ({ t }: { t: Copy }) => (
+const Editorial = ({ t, lang }: { t: Copy; lang: BokaLang }) => (
   <section id="talten" className="py-24 md:py-32" style={{ background: PALETTE.white }}>
     <div className="max-w-6xl mx-auto px-6 md:px-8">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end">
@@ -560,16 +610,29 @@ const Editorial = ({ t }: { t: Copy }) => (
 
         <div className="md:col-span-7 grid grid-cols-6 gap-4 md:gap-5">
           <div className="col-span-6">
-            <img src={editorialA} alt={t.editorialTitle} loading="lazy" width={1200} height={800} className="w-full h-[280px] md:h-[420px] object-cover rounded-[20px]" />
+            <img src={editorialA} alt={t.editorialTitle} loading="lazy" decoding="async" width={1080} height={1080} className="w-full h-[280px] md:h-[420px] object-cover rounded-[20px]" />
           </div>
           <div className="col-span-3">
-            <img src={editorialB} alt={t.heroChip1} loading="lazy" width={800} height={800} className="w-full h-[180px] md:h-[260px] object-cover rounded-[20px]" />
+            <img src={editorialB} alt={t.heroChip1} loading="lazy" decoding="async" width={900} height={1200} className="w-full h-[180px] md:h-[260px] object-cover rounded-[20px]" />
           </div>
           <div className="col-span-3">
-            <img src={editorialC} alt={t.editorialTitle} loading="lazy" width={800} height={800} className="w-full h-[180px] md:h-[260px] object-cover rounded-[20px]" />
+            <img src={editorialC} alt={t.editorialTitle} loading="lazy" decoding="async" width={1080} height={1080} className="w-full h-[180px] md:h-[260px] object-cover rounded-[20px]" />
           </div>
         </div>
       </div>
+
+      <ul className="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-5">
+        {TENTS.map((tent) => (
+          <li key={tent.id} className="rounded-[20px] p-6 border" style={{ borderColor: `${PALETTE.sand}99`, background: PALETTE.cream }}>
+            <p className="boka-eyebrow mb-2" style={{ color: PALETTE.gold }}>{t.tentLabel} {tent.id}</p>
+            <h3 className="text-2xl mb-2">{tent.name[lang]}</h3>
+            <p className="text-[15px] leading-relaxed mb-4" style={{ color: "#3a4a3d" }}>{tent.summary[lang]}</p>
+            <p className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: PALETTE.primary }}>
+              <Users size={16} strokeWidth={1.6} /> {t.guests(tent.maxGuests)}
+            </p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );
@@ -601,10 +664,18 @@ const Steps = ({ t }: { t: Copy }) => (
   </section>
 );
 
-const FAQ = ({ t }: { t: Copy }) => {
+const FAQ = ({ t, lang }: { t: Copy; lang: BokaLang }) => {
   const [open, setOpen] = useState<number | null>(0);
+  const answer = (f: Copy["faqs"][number]) => (bookingConfig.provider === "stayboost" ? (f.stayboostAnswer ?? f.a) : f.a);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: t.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: answer(f) } })),
+  };
   return (
     <section id="faq" className="py-24 md:py-32" style={{ background: PALETTE.cream }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="max-w-3xl mx-auto px-6 md:px-8">
         <p className="boka-eyebrow mb-4" style={{ color: PALETTE.gold }}>{t.faqEyebrow}</p>
         <h2 className="text-4xl md:text-5xl mb-12">{t.faqTitle}</h2>
@@ -633,14 +704,16 @@ const FAQ = ({ t }: { t: Copy }) => {
                     }}
                   />
                 </button>
-                {isOpen && (
-                  <p className="pb-6 text-[15px] leading-relaxed" style={{ color: "#3a4a3d" }}>
-                    {bookingConfig.provider === "stayboost" ? (f.stayboostAnswer ?? f.a) : f.a}
-                  </p>
-                )}
+                <p className="pb-6 text-[15px] leading-relaxed" hidden={!isOpen} style={{ color: "#3a4a3d" }}>
+                  {answer(f)}
+                </p>
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-12">
+          <VisitorCentreNotice />
         </div>
 
         <div className="mt-14 text-center">
@@ -661,65 +734,29 @@ interface BokaProps {
   lang?: Lang;
 }
 
+// Titel, beskrivning, canonical och hreflang för /boka sätts centralt i src/seo/routes.ts.
 const Boka = ({ lang: initialLang }: BokaProps = {}) => {
-  const [lang, setLang] = useState<BokaLang>(
-    initialLang === "en" ? "en" : initialLang === "de" ? "de" : "sv"
-  );
+  const lang: BokaLang = initialLang === "en" ? "en" : initialLang === "de" ? "de" : "sv";
   const t = COPY[lang];
 
-  useEffect(() => {
-    const id = "boka-font-link";
-    if (!document.getElementById(id)) {
-      const link = document.createElement("link");
-      link.id = id;
-      link.rel = "stylesheet";
-      link.href = "/fonts/site-fonts.css";
-      document.head.appendChild(link);
-    }
-  }, []);
-
-  const canonical =
-    lang === "en" ? "https://goglampingsweden.se/en/boka"
-    : lang === "de" ? "https://goglampingsweden.se/de/boka"
-    : "https://goglampingsweden.se/boka";
-  const ogLocale = lang === "en" ? "en_US" : lang === "de" ? "de_DE" : "sv_SE";
-
   return (
-    <HelmetProvider>
-      <LanguageProvider value={lang}>
-        <Helmet>
-          <html lang={lang} />
-          <title>{t.metaTitle}</title>
-          <meta name="description" content={t.metaDesc} />
-          <link rel="canonical" href={canonical} />
-          <link rel="alternate" hrefLang="sv" href="https://goglampingsweden.se/boka" />
-          <link rel="alternate" hrefLang="en" href="https://goglampingsweden.se/en/boka" />
-          <link rel="alternate" hrefLang="de" href="https://goglampingsweden.se/de/boka" />
-          <link rel="alternate" hrefLang="x-default" href="https://goglampingsweden.se/boka" />
-          <meta property="og:title" content={t.metaTitle} />
-          <meta property="og:description" content={t.metaDesc} />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content={canonical} />
-          <meta property="og:image" content="https://goglampingsweden.se/og-image.jpg" />
-          <meta property="og:locale" content={ogLocale} />
-        </Helmet>
-        <style>{FONT_STYLES}</style>
+    <LanguageProvider value={lang}>
+      <style dangerouslySetInnerHTML={{ __html: FONT_STYLES }} />
 
-        <div className="boka-page">
-          <Header t={t} lang={lang} onLang={setLang} />
-          <main>
-            <Hero t={t} />
-            <BookingCard t={t} />
-            <Benefits t={t} />
-            <Editorial t={t} />
-            <Steps t={t} />
-            <FAQ t={t} />
-          </main>
-          <Footer />
-          <StickyMobileCTA t={t} />
-        </div>
-      </LanguageProvider>
-    </HelmetProvider>
+      <div className="boka-page">
+        <Header t={t} lang={lang} />
+        <main>
+          <Hero t={t} lang={lang} />
+          <BookingCard t={t} />
+          <Benefits t={t} />
+          <Editorial t={t} lang={lang} />
+          <Steps t={t} />
+          <FAQ t={t} lang={lang} />
+        </main>
+        <Footer />
+        <StickyMobileCTA t={t} />
+      </div>
+    </LanguageProvider>
   );
 };
 

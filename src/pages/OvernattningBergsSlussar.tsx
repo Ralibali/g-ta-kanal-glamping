@@ -104,7 +104,7 @@ const OvernattningBergsSlussar = () => {
               <p>
                 En övernattning räcker långt om du planerar lite. Promenera
                 längs slusstrappan, ta en cykeltur längs kanalen, prova
-                paddleboard på Roxen eller vandra upp till Stjärnorps
+                paddleboard på Roxen eller besök Stjärnorps
                 slottsruin. På kvällen kan du grilla på området, äta på
                 någon av närliggande restaurangerna eller bara sätta dig
                 ute med en kopp te.

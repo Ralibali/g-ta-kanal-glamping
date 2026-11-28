@@ -15,7 +15,7 @@ const BoendeGotaKanal = () => {
             Boende vid Göta kanal innebär för många en romantisk dröm – en
             kanal som slingrar sig genom landskapet, slussar i trä och sten
             och en tystnad som är svår att hitta i städer. Hos oss vid Bergs
-            Slussar bor du i ombonade glampingtält bara några meter från
+            Slussar bor du i ombonade glampingtält en kort promenad från
             själva kanalen, mitt i ett av Östergötlands mest älskade
             kanalpartier.
           </p>
@@ -111,7 +111,7 @@ Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats
               <p>
                 Östergötland är en av Sveriges mest mångsidiga regioner
                 naturmässigt. Från Bergs Slussar når du Roxen på några
-                minuter, Stjärnorpsravinen ligger inom promenadavstånd och
+                minuter, Stjärnorpsravinen ligger en kort bilresa bort och
                 Ombergs ekopark vid Vättern är en perfekt dagsutflykt. Det
                 gör vårt boende till en bra utgångspunkt om du vill se mer
                 än bara kanalen.

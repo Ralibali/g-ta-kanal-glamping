@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { Menu, X, Leaf } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLang, type Lang } from "@/i18n/LanguageContext";
@@ -33,6 +32,7 @@ const Navbar = () => {
         { label: "Tälten", href: sectionHref("talten") },
         { label: "Aktiviteter", href: sectionHref("aktiviteter") },
         { label: "Hitta hit", href: sectionHref("kontakt") },
+        { label: "Presentkort", href: "/presentkort" },
       ];
 
   const openChat = () => window.dispatchEvent(new CustomEvent("open-chat"));
@@ -53,10 +53,11 @@ const Navbar = () => {
   const LANGS: Lang[] = ["sv", "en", "de"];
   const contactLabel = lang === "en" ? "Contact us" : lang === "de" ? "Kontakt" : "Kontakta oss";
   const bookLabel = lang === "en" ? "Book now" : lang === "de" ? "Jetzt buchen" : "Boka nu";
+  const mobileBookLabel = lang === "en" ? "Book" : lang === "de" ? "Buchen" : "Boka";
 
   return (
     <nav
-      aria-label={lang === "en" ? "Main navigation" : "Huvudmeny"}
+      aria-label={lang === "en" ? "Main navigation" : lang === "de" ? "Hauptmenü" : "Huvudmeny"}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-white/90 backdrop-blur-md border-b border-border/50 shadow-sm py-3"
@@ -64,9 +65,9 @@ const Navbar = () => {
       }`}
     >
       <div className="container flex items-center justify-between">
-        <Link to={homePath} aria-label={lang === "en" ? "Go to the homepage" : "Gå till startsidan"} className="flex items-center gap-2">
-          <Leaf className={`${scrolled ? "text-primary" : "text-white"} transition-colors`} size={20} aria-hidden="true" />
-          <span className={`font-serif text-xl font-bold tracking-tight ${scrolled ? "text-foreground" : "text-white"} transition-colors`}>
+        <Link to={homePath} aria-label={lang === "en" ? "Go to the homepage" : lang === "de" ? "Zur Startseite" : "Gå till startsidan"} className="flex items-center gap-2">
+          <Leaf className={`hidden sm:block ${scrolled ? "text-primary" : "text-white"} transition-colors`} size={20} aria-hidden="true" />
+          <span className={`font-serif text-base sm:text-xl font-bold tracking-tight whitespace-nowrap ${scrolled ? "text-foreground" : "text-white"} transition-colors`}>
             Bergs Slussar Glamping
           </span>
         </Link>
@@ -113,21 +114,27 @@ const Navbar = () => {
           >
             {contactLabel}
           </button>
-          <motion.a
+          <a
             href={bookingPath}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-accent text-accent-foreground px-6 py-2.5 rounded-full text-sm font-semibold shadow-sm"
+            data-track="nav_book"
+            className="bg-accent text-accent-foreground px-6 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
             {bookLabel}
-          </motion.a>
+          </a>
         </div>
 
-        <div className="flex lg:hidden items-center gap-3">
+        <div className="flex lg:hidden items-center gap-2.5">
+          <a
+            href={bookingPath}
+            data-track="nav_book_mobile"
+            className="bg-accent text-accent-foreground px-4 py-2 rounded-full text-sm font-semibold shadow-sm"
+          >
+            {mobileBookLabel}
+          </a>
           <div
             role="group"
             aria-label="Language"
-            className={`inline-flex items-center gap-0.5 rounded-full border px-1 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+            className={`hidden sm:inline-flex items-center gap-0.5 rounded-full border px-1 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
               scrolled ? "border-border text-foreground" : "border-white/30 text-white"
             }`}
           >
@@ -159,12 +166,9 @@ const Navbar = () => {
       </div>
 
       {menuOpen && (
-        <motion.div
+        <div
           id="mobile-navigation"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
-          className="lg:hidden bg-white/98 backdrop-blur-md border-t border-border"
+          className="lg:hidden bg-white/98 backdrop-blur-md border-t border-border animate-in fade-in slide-in-from-top-2 duration-200"
         >
           <div className="container py-6 flex flex-col gap-4">
             {navLinks.map((link) => (
@@ -187,6 +191,17 @@ const Navbar = () => {
             >
               {contactLabel}
             </button>
+            <div role="group" aria-label="Language" className="flex gap-2 pt-1">
+              {LANGS.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => pickLang(l)}
+                  aria-pressed={lang === l}
+                  className={`px-4 py-2 rounded-full border text-sm font-semibold uppercase ${lang === l ? "bg-primary text-primary-foreground border-primary" : "border-border text-foreground"}`}
+                >{l}</button>
+              ))}
+            </div>
             <a
               href={bookingPath}
               onClick={() => setMenuOpen(false)}
@@ -195,7 +210,7 @@ const Navbar = () => {
               {bookLabel}
             </a>
           </div>
-        </motion.div>
+        </div>
       )}
     </nav>
   );

@@ -1,113 +1,101 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { MapPin, ArrowRight, Mountain, Waves, TreePine } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { LanguageProvider } from "@/i18n/LanguageContext";
+import { Mountain, Waves, TreePine, MapPin } from "lucide-react";
+import SeoLanding from "@/components/SeoLanding";
+import heroImage from "@/assets/glamping-sunset.webp";
 
-const GlampingOstergotland = () => {
-  useEffect(() => {
-    document.title = "Glamping i Östergötland – Bergs Slussar vid Göta kanal";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "Boka glamping i Östergötland vid Bergs Slussar. Naturskön utsikt, ombonade tält och enkel transport från hela regionen.");
-  }, []);
+const HIGHLIGHTS = [
+  { icon: Waves, title: "Sjön Roxen", text: "Bad, fiske och fågelliv alldeles intill Berg." },
+  { icon: TreePine, title: "Stjärnorpsravinen", text: "Vandring och slottsruin en kort bilresa bort." },
+  { icon: Mountain, title: "Ombergs ekopark", text: "Bokskog och utsikt över Vättern – cirka 45 minuter västerut." },
+];
 
-  return (
-    <LanguageProvider value="sv">
-      <Navbar />
-      <main className="pt-24">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "name": "Glamping i Östergötland – Bergs Slussar vid Göta kanal",
-          "url": "https://goglampingsweden.se/glamping-ostergotland",
-          "breadcrumb": {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://goglampingsweden.se/" },
-              { "@type": "ListItem", "position": 2, "name": "Glamping i Östergötland", "item": "https://goglampingsweden.se/glamping-ostergotland" }
-            ]
-          }
-        })}} />
+const DISTANCES = [
+  { city: "Linköping", time: "cirka 15 min med bil" },
+  { city: "Motala", time: "cirka 30 min med bil" },
+  { city: "Mjölby", time: "cirka 30 min med bil" },
+  { city: "Norrköping", time: "cirka 45 min med bil" },
+];
 
-        <article className="container max-w-3xl py-12 md:py-20">
-          <nav className="text-sm text-muted-foreground mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">Hem</Link>
-            <span className="mx-2">›</span>
-            <span className="text-foreground">Glamping i Östergötland</span>
-          </nav>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-              Glamping i Östergötland – Bergs Slussar Glamping
-            </h1>
-
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Östergötland är en av Sveriges mest mångsidiga regioner för naturturism. Från Göta kanal och sjön Roxen till Ombergs ekopark och historiska slottsruiner – landskapet bjuder på upplevelser för alla smaker. Och mitt i allt detta ligger Bergs Slussar Glamping, ditt perfekta basläger för att utforska regionen.
+const GlampingOstergotland = () => (
+  <SeoLanding
+    title="Glamping i Östergötland – Bergs slussar och Göta kanal"
+    description="Upptäck glamping i Östergötland vid Bergs slussar och Göta kanal."
+    canonical="https://goglampingsweden.se/glamping-ostergotland"
+    breadcrumbLabel="Glamping i Östergötland"
+    h1="Glamping i Östergötland – vid Bergs slussar och Göta kanal"
+    image={{ src: heroImage, alt: "Solnedgång över ängarna vid Roxen nära Bergs slussar i Östergötland" }}
+    intro={
+      <p>
+        Östergötland är en av Sveriges mest mångsidiga regioner för naturturism – Göta kanal, sjön Roxen, Ombergs ekopark och historiska kloster och slott. Mitt i allt detta ligger Bergs Slussar Glamping: tre ombonade tält vid slusstrappan i Berg, en bekväm bas för att upptäcka regionen.
+      </p>
+    }
+    sections={[
+      {
+        h2: "Östergötland som resmål",
+        body: (
+          <>
+            <p>
+              Göta kanal slingrar sig genom landskapet med båtliv, slussar och cykelled längs dragvägarna. Roxen, en av Östergötlands största sjöar, lockar med badplatser, fiske och fågelskådning. Ombergs ekopark vid Vättern är ett av Sveriges mest spektakulära naturområden.
             </p>
-
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Östergötland som resmål</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Östergötland har en rik blandning av natur, kultur och historia. Göta kanal slingrar sig genom landskapet och erbjuder allt från båtresor till cykelturer längs dragvägarna. Sjön Roxen, en av Östergötlands största sjöar, lockar med badplatser, fiske och fågelskådning. Ombergs ekopark vid Vättern är ett av Sveriges mest spektakulära naturområden med utsiktspunkter, grottor och urskogsliknande miljöer.
+            <p>
+              Regionen är också rik på historia: Vreta klosters ruin ligger nära Berg, och Linköpings domkyrka, Gamla Linköping och Flygvapenmuseum når du på en kvart med bil.
             </p>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Regionen är också känd för sina historiska platser – från Vadstena slott och kloster till Stjärnorps slottsruin, som ligger bara en kort promenad från Bergs Slussar. Linköpings domkyrka, Gamla Linköping och Flygvapenmuseum är andra populära utflyktsmål som alla ligger inom bekvämt avstånd.
-            </p>
-
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Varför glamping är det perfekta sättet att uppleva regionen</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Glamping ger dig närheten till naturen som camping erbjuder, men med den komfort du förväntar dig av ett hotell. Våra tält vid Bergs Slussar är utrustade med dubbelsängar, värme, minikylskåp och el. Sänglinne, handdukar och städning ingår alltid, och frukost kan bokas som tillval. Det betyder att du kan fokusera helt på upplevelsen – vare sig det är en solnedgång över kanalen, en morgonpromenad i skogen eller ett dopp i Roxen.
-            </p>
-
-            <div className="grid sm:grid-cols-3 gap-4 mb-8">
-              {[
-                { icon: Mountain, title: "Ombergs ekopark", text: "Urskogar, grottor och utsikt – 45 min västerut" },
-                { icon: Waves, title: "Sjön Roxen", text: "Bad, fiske och fågelskådning alldeles intill" },
-                { icon: TreePine, title: "Stjärnorpsravinen", text: "Vandring och slottsruin på gångavstånd" },
-              ].map((a) => (
-                <div key={a.title} className="bg-sand rounded-xl p-5 text-center">
-                  <a.icon className="text-primary mx-auto mb-3" size={28} />
-                  <h3 className="font-serif font-bold text-foreground mb-1 text-sm">{a.title}</h3>
-                  <p className="text-muted-foreground text-xs leading-relaxed">{a.text}</p>
+            <div className="grid sm:grid-cols-3 gap-4 pt-2">
+              {HIGHLIGHTS.map((item) => (
+                <div key={item.title} className="bg-sand rounded-xl p-5 text-center">
+                  <item.icon className="text-primary mx-auto mb-3" size={28} aria-hidden="true" />
+                  <h3 className="font-serif font-bold text-foreground mb-1 text-sm">{item.title}</h3>
+                  <p className="text-muted-foreground text-xs leading-relaxed">{item.text}</p>
                 </div>
               ))}
             </div>
-
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Avstånd från städer i regionen</h2>
-            <div className="bg-sand rounded-2xl p-6 mb-8">
-              <div className="space-y-3">
-                {[
-                  { city: "Linköping", time: "~15 min med bil" },
-                  { city: "Norrköping", time: "~45 min med bil" },
-                  { city: "Mjölby", time: "~30 min med bil" },
-                  { city: "Motala", time: "~30 min med bil" },
-                ].map((d) => (
-                  <div key={d.city} className="flex items-center gap-3">
-                    <MapPin className="text-primary shrink-0" size={16} />
-                    <span className="text-foreground font-medium">{d.city}</span>
-                    <span className="text-muted-foreground text-sm ml-auto">{d.time}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <p className="text-muted-foreground leading-relaxed mb-8">
-              Oavsett var i Östergötland du befinner dig är Bergs Slussar lätt att nå. Vill du veta mer om hur du tar dig hit från Linköping? Läs om{" "}
-              <Link to="/glamping-linkoping" className="text-primary hover:underline font-medium">glamping nära Linköping</Link>.
-            </p>
-
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
-              <Link to="/boka" className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg">
-                Boka glamping vid Bergs Slussar
-                <ArrowRight size={20} />
+          </>
+        ),
+      },
+      {
+        h2: "Därför passar glamping för att uppleva regionen",
+        body: (
+          <p>
+            Glamping ger dig naturkänslan från campingen men komforten från ett hotell. Tälten vid Bergs slussar har dubbelsängar, värme, minikylskåp och el. Sänglinne, handdukar och städning ingår alltid och frukost kan läggas till – så att du kan lägga tiden på solnedgången över kanalen, en morgonpromenad eller ett dopp i Roxen.
+          </p>
+        ),
+      },
+      {
+        h2: "Avstånd från städer i regionen",
+        body: (
+          <>
+            <ul className="bg-sand rounded-2xl p-6 space-y-3">
+              {DISTANCES.map((distance) => (
+                <li key={distance.city} className="flex items-center gap-3">
+                  <MapPin className="text-primary shrink-0" size={16} aria-hidden="true" />
+                  <span className="text-foreground font-medium">{distance.city}</span>
+                  <span className="text-muted-foreground text-sm ml-auto">{distance.time}</span>
+                </li>
+              ))}
+            </ul>
+            <p>
+              Kommer du från Linköping? Läs om{" "}
+              <Link to="/glamping-linkoping" className="text-primary hover:underline font-medium">
+                glamping nära Linköping
               </Link>
-            </motion.div>
-          </motion.div>
-        </article>
-      </main>
-      <Footer />
-    </LanguageProvider>
-  );
-};
+              .
+            </p>
+          </>
+        ),
+      },
+    ]}
+    faqs={[
+      { q: "Var i Östergötland ligger glampingen?", a: "Vid Bergs slussar i Vreta Kloster, där Göta kanal möter sjön Roxen – cirka 15 minuter norr om Linköping." },
+      { q: "Vilken säsong har ni öppet?", a: "Glampingen har säsong från maj till september. Juni och slutet av augusti är lugnare, juli mest efterfrågad." },
+      { q: "Passar glampingen barnfamiljer?", a: "Ja. Tält 1 och 2 har plats för upp till fyra gäster med dubbelsäng och bäddsoffa, och barn upp till 12 år har rabatterat pris." },
+      { q: "Vad finns att göra i närheten?", a: "Slusstrappan i Berg, SUP på kanalen, cykelleden längs Göta kanal, bad i Roxen, Vreta klosterruin och Stjärnorpsravinen." },
+    ]}
+    cta={{
+      heading: "Upptäck Östergötland från ett glampingtält",
+      text: "Bäddat, varmt och nära både kanalen och Linköping. Se lediga datum och pris för din vistelse.",
+      button: "Se lediga datum",
+    }}
+  />
+);
 
 export default GlampingOstergotland;

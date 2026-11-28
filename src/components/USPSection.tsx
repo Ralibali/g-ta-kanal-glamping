@@ -1,43 +1,47 @@
-import { motion } from "framer-motion";
 import { BedDouble, Zap, MapPin } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
+import ScrollReveal from "./ScrollReveal";
+
+const USPS = {
+  sv: [
+    { icon: BedDouble, title: "Bäddat och klart", text: "Riktiga sängar med sänglinne och handdukar – inget att packa." },
+    { icon: Zap, title: "Allt ingår i priset", text: "El, värme, kylskåp, kaffe, te och städning." },
+    { icon: MapPin, title: "15 min från Linköping", text: "Mitt vid slusstrappan i Berg, Roxen och cykelleden." },
+  ],
+  en: [
+    { icon: BedDouble, title: "Beds made, ready to go", text: "Real beds with linen and towels – nothing to pack." },
+    { icon: Zap, title: "Everything included", text: "Electricity, heating, fridge, coffee, tea and cleaning." },
+    { icon: MapPin, title: "15 min from Linköping", text: "Right by the Berg lock staircase, Lake Roxen and the canal cycle path." },
+  ],
+  de: [
+    { icon: BedDouble, title: "Betten bezogen", text: "Echte Betten mit Bettwäsche und Handtüchern – nichts mitzubringen." },
+    { icon: Zap, title: "Alles inklusive", text: "Strom, Heizung, Kühlschrank, Kaffee, Tee und Endreinigung." },
+    { icon: MapPin, title: "15 Min. von Linköping", text: "Direkt an der Schleusentreppe von Berg, am Roxen-See und am Kanalradweg." },
+  ],
+};
+
+const HEADING = { sv: "Därför väljer gästerna oss", en: "Why guests choose us", de: "Warum Gäste uns wählen" };
 
 const USPSection = () => {
   const lang = useLang();
 
-  const usps = lang === "en"
-    ? [
-        { icon: BedDouble, title: "Double bed & extra beds", text: "Made beds, bed linen and towels included." },
-        { icon: Zap, title: "Everything included", text: "Electricity, heating, fridge, coffee, tea & water." },
-        { icon: MapPin, title: "15 min from Linköping", text: "Parking available. Cycling distance to the canal locks." },
-      ]
-    : [
-        { icon: BedDouble, title: "Dubbelsäng & extra bäddar", text: "Bäddade sängar, sänglinne och handdukar ingår." },
-        { icon: Zap, title: "Allt ingår i priset", text: "El, värme, kylskåp, kaffe, te & vatten." },
-        { icon: MapPin, title: "15 min från Linköping", text: "Parkering finns. Cykelavstånd till kanalslussarna." },
-      ];
-
   return (
-    <section className="py-16 bg-white">
+    <section className="py-14 md:py-16 bg-white">
       <div className="container">
+        <h2 className="sr-only">{HEADING[lang]}</h2>
         <div className="grid md:grid-cols-3 gap-8">
-          {usps.map((usp, i) => (
-            <motion.div
-              key={usp.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex items-start gap-4 text-center md:text-left md:flex-row flex-col md:items-start items-center"
-            >
-              <div className="shrink-0 w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <usp.icon className="text-primary" size={24} />
+          {USPS[lang].map((usp, index) => (
+            <ScrollReveal key={usp.title} delay={index * 100}>
+              <div className="flex md:flex-row flex-col items-center md:items-start gap-4 text-center md:text-left">
+                <div className="shrink-0 w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
+                  <usp.icon className="text-primary" size={24} aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-foreground mb-1">{usp.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{usp.text}</p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-serif text-lg font-bold text-foreground mb-1">{usp.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{usp.text}</p>
-              </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

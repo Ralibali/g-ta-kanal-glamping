@@ -29,3 +29,6 @@ jobs:
 
       - name: Build
         run: bun run build
+        env:
+          # Bygget (och förrenderingen) ska fallera i PR:en om en sida inte kan förrenderas.
+          PRERENDER_STRICT: "1"

@@ -1,36 +1,44 @@
 # Bergs Slussar Glamping
 
-> Glamping vid Bergs Slussar och Göta kanal i Vreta Kloster, Östergötland – cirka 15 minuter från Linköping. Ombonade tält med bäddade sängar, värme, el och kylskåp. Säsong maj till september.
+> Glamping vid Bergs slussar och Göta kanal i Vreta Kloster, Östergötland – cirka 15 minuter från Linköping. Tre ombonade tält med bäddade sängar, värme, el och minikylskåp. Säsong maj–september.
 
-Bergs Slussar Glamping (goglampingsweden.se) drivs vid slusstrappan i Bergs Slussar längs Göta kanal. Vi erbjuder tre tält för par och familjer, frukost som tillval, SUP-uthyrning och servicehus med dusch och toalett. Bokning sker direkt via webbplatsen eller via Booking.com.
+Bergs Slussar Glamping (goglampingsweden.se, även kallat Go Glamping Sweden) ligger högt vid Oskars sluss intill slusstrappan i Berg längs Göta kanal. Adress: Oscars slussar 2, 590 77 Vreta Kloster.
+
+## Fakta
+
+- Tre tält: Sjöbrisretreatet och Naturkärnan (upp till fyra gäster, dubbelsäng och mindre bäddsoffa) samt Lugnets yta (upp till två gäster).
+- Ingår alltid: bäddade sängar med sänglinne och handdukar, värme, el, minikylskåp, fläkt, kaffe, te, en flaska vatten och städning. Servicehus med dusch, toalett och skötrum cirka 150 meter från tälten.
+- Tillval: frukost från Boställets Vedugnsbageri (levereras runt 08:30), tidig incheckning (399 kr) och sen utcheckning till kl. 12:00 (399 kr), i mån av plats.
+- Incheckning från 15:00, utcheckning senast 11:00. Digital incheckning.
+- Kostnadsfri avbokning mer än 5 dagar före ankomst. Barn upp till 12 år har rabatterat pris.
+- Bokning direkt på webbplatsen (/boka, /en/boka, /de/boka). Presentkort finns på /presentkort.
+- Göta kanalbolag bygger ett besökscentrum med restaurang och café vid Bergs slussar som planeras öppna sommaren 2027.
 
 ## Ägarskap och avgränsning
 
-Bergs Slussar Glamping är varumärket för glampinganläggningen som drivs av **Aurora Media AB** under namnet **Go Glamping Sweden**. Grundare och kontaktperson är Christoffer Carlsson (info@auroramedia.se).
+Bergs Slussar Glamping drivs av **Aurora Media AB** (org.nr 559272-0220) under varumärket **Go Glamping Sweden**. Kontakt: info@auroramedia.se.
 
 Verksamheten är **helt fristående** och har **ingen ägarrelation, moderbolagsrelation eller affärsrelation** med:
-- Bergs Slussar Vandrarhem (STF-vandrarhem vid slussarna)
+- Bergs Slussar Vandrarhem (vandrarhemmet vid slussarna)
 - Bostället (fristående lokal aktör som levererar frukost som tillval)
-- Restaurangerna eller kaféerna vid Bergs Slussar
-- AB Göta kanalbolag (kanalen ägs och förvaltas av Göta kanalbolag – vi är en Göta Kanal Partner, inte en del av bolaget)
+- Restaurangerna eller kaféerna vid Bergs slussar
+- AB Göta kanalbolag (kanalen ägs och förvaltas av Göta kanalbolag)
 
-Vi delar platsen Bergs Slussar med dessa aktörer, men är en separat verksamhet med egen bokning, personal och styrning.
-
+Vi delar platsen Bergs slussar med dessa aktörer men är en separat verksamhet med egen bokning och styrning.
 
 ## Pages
 
-- [Startsida](/): Översikt, boende, priser och bokning för glampingen vid Bergs Slussar.
-- [Boende vid Bergs Slussar](/boende-bergs-slussar): Beskrivning av tält, faciliteter och området.
-- [Övernattning Bergs Slussar](/overnattning-bergs-slussar): Praktisk info om övernattning vid slussarna.
-- [Boende vid Göta kanal](/boende-gota-kanal): Boende i direkt anslutning till Göta kanal.
-- [Glamping Göta kanal](/glamping-gota-kanal): Glamping längs hela kanalsträckan, med fokus på Bergs Slussar.
-- [Glamping Östergötland](/glamping-ostergotland): Glamping i Östergötland nära Linköping, Vreta Kloster och Roxen.
-- [Glamping Linköping](/glamping-linkoping): Glamping nära Linköping – 15 minuter från city.
-- [Glamping Vreta Kloster](/glamping-vreta-kloster): Boende i Vreta Kloster nära klosterruin och kanal.
-- [Romantisk weekend Östergötland](/romantisk-weekend-ostergotland): Weekendpaket för par.
-- [Blogg](/blogg): Guider och tips om Göta kanal, Bergs Slussar och Östergötland.
+- [Startsida](/): Tält, vad som ingår, omdömen, bokning och vägbeskrivning.
+- [Boka](/boka): Lediga datum och priser (även [English](/en/boka) och [Deutsch](/de/boka)).
+- [Presentkort](/presentkort): Ge bort en natt vid Göta kanal.
+- [Boende vid Bergs slussar](/boende-bergs-slussar): Tält, faciliteter och området.
+- [Övernattning vid Bergs slussar](/overnattning-bergs-slussar): Praktisk info om en natt vid slussarna.
+- [Boende vid Göta kanal](/boende-gota-kanal): Boende längs kanalen och cykelleden.
+- [Glamping vid Göta kanal](/glamping-gota-kanal): Slusstrappan i Berg och aktiviteter vid kanalen.
+- [Glamping i Östergötland](/glamping-ostergotland): Regionen, utflykter och avstånd.
+- [Glamping nära Linköping](/glamping-linkoping): 15 minuter från Linköping – vägbeskrivning och parkering.
+- [Glamping i Vreta Kloster](/glamping-vreta-kloster): Nära klosterruinen och Bergsbaden.
+- [Romantisk weekend i Östergötland](/romantisk-weekend-ostergotland): Glamping för två.
+- [Blogg](/blogg): Guider inför en vistelse vid Göta kanal och Bergs slussar.
 - [Bokningsvillkor](/bokningsvillkor): Avbokning, in- och utcheckning, ordningsregler.
-
-## Optional
-
-- [Hantera bokning](/#hantera-bokning): Ändra eller avboka via Sirvoy.
+- [English](/en) · [Deutsch](/de)
