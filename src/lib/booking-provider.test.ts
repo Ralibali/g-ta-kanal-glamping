@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   allowedCheckoutUrl,
+  bookingBar,
+  frameFillsScreen,
   frameHeight,
   frameScrollOffset,
   resolveBookingConfig,
@@ -49,5 +51,21 @@ describe("StayBoost booking provider", () => {
     expect(visibleFrameArea({ top: -1900, bottom: 100 }, 800)).toEqual({ top: 1900, height: 100 });
     expect(visibleFrameArea({ top: 900, bottom: 2000 }, 800)).toBeNull();
     expect(visibleFrameArea({ top: -2100, bottom: -100 }, 800)).toBeNull();
+  });
+
+  it("accepts only short plain texts for the booking bar", () => {
+    const bar = { label: "9–12 juni · 3 nätter", total: "från 4 710 kr", action: "Visa lediga boenden" };
+    expect(bookingBar(bar)).toEqual(bar);
+    expect(bookingBar({ ...bar, extra: "<b>x</b>" })).toEqual(bar);
+    for (const value of [null, "text", 5, [], { ...bar, total: "" }, { ...bar, action: 7 }, { ...bar, label: "x".repeat(121) }]) {
+      expect(bookingBar(value)).toBeNull();
+    }
+  });
+
+  it("keeps the booking bar to when the form fills much of the screen", () => {
+    expect(frameFillsScreen({ height: 800 }, 800)).toBe(true);
+    expect(frameFillsScreen({ height: 320 }, 800)).toBe(true);
+    expect(frameFillsScreen({ height: 319 }, 800)).toBe(false);
+    expect(frameFillsScreen(null, 800)).toBe(false);
   });
 });

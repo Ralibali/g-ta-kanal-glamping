@@ -4,12 +4,15 @@ import { trackEvent } from "@/lib/analytics";
 import {
   allowedCheckoutUrl,
   BOOKING_CONTACT,
+  bookingBar,
   bookingConfig,
+  frameFillsScreen,
   frameHeight,
   frameScrollOffset,
   STAYBOOST_ORIGIN,
   stayboostBookingUrl,
   visibleFrameArea,
+  type BookingBar,
 } from "@/lib/booking-provider";
 
 // Before StayBoost reports its content height the frame keeps the previous fixed
@@ -32,10 +35,14 @@ function StayboostFrame({ slug }: { slug: string }) {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
   const [height, setHeight] = useState(INITIAL_FRAME_HEIGHT);
+  // The booking's total and next step, kept at the bottom of a phone screen.
+  const [bar, setBar] = useState<BookingBar | null>(null);
+  const [frameInView, setFrameInView] = useState(false);
 
   useEffect(() => {
     setStatus("loading");
     setHeight(INITIAL_FRAME_HEIGHT);
+    setBar(null);
     const timeout = window.setTimeout(() => setStatus("error"), 20000);
     let viewportRequest = 0;
     const sendViewport = () => {
@@ -44,6 +51,7 @@ function StayboostFrame({ slug }: { slug: string }) {
       const target = element?.contentWindow;
       if (!element || !target) return;
       const area = visibleFrameArea(element.getBoundingClientRect(), window.innerHeight);
+      setFrameInView(frameFillsScreen(area, window.innerHeight));
       if (area) target.postMessage({ type: "stayboost:viewport", ...area }, STAYBOOST_ORIGIN);
     };
     const scheduleViewport = () => {
@@ -73,6 +81,7 @@ function StayboostFrame({ slug }: { slug: string }) {
           window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
         }
       }
+      if (data.type === "stayboost:bar") setBar(bookingBar(data.bar));
       if (data.type === "stayboost:checkout") {
         const url = allowedCheckoutUrl(data.url);
         if (url) window.location.assign(url);
@@ -109,6 +118,28 @@ function StayboostFrame({ slug }: { slug: string }) {
       onError={() => setStatus("error")}
     />
     <p className="p-4 text-center text-sm text-foreground"><a href={stayboostBookingUrl(slug, lang, false)} target="_blank" rel="noopener noreferrer" className="underline">{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>
+    {status === "ready" && bar && frameInView && (
+      <div
+        role="region"
+        aria-label={t(lang, "Din bokning", "Your booking", "Ihre Buchung")}
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card/95 px-4 pt-3 shadow-[0_-12px_32px_rgba(23,35,29,0.08)] backdrop-blur-lg md:hidden"
+        style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
+      >
+        <div className="mx-auto flex max-w-xl items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-medium text-muted-foreground">{bar.label}</p>
+            <p className="truncate font-serif text-lg font-semibold text-foreground">{bar.total}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => frame.current?.contentWindow?.postMessage({ type: "stayboost:bar-action" }, STAYBOOST_ORIGIN)}
+            className="min-h-12 shrink-0 rounded-full bg-[#173D2E] px-5 text-[15px] font-semibold text-white"
+          >
+            {bar.action}
+          </button>
+        </div>
+      </div>
+    )}
   </div>;
 }
 

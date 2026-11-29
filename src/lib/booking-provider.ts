@@ -69,3 +69,21 @@ export function visibleFrameArea(
   if (!Number.isFinite(visible) || visible <= 0) return null;
   return { top: Math.round(Math.max(0, -rect.top)), height: Math.round(visible) };
 }
+
+/** The total and next step StayBoost asks to show at the bottom of a phone screen. */
+export type BookingBar = { label: string; total: string; action: string };
+
+const barText = (value: unknown): value is string =>
+  typeof value === "string" && value.trim().length > 0 && value.length <= 120;
+
+/** Short plain texts only; anything else hides the bar. */
+export function bookingBar(value: unknown): BookingBar | null {
+  if (!value || typeof value !== "object") return null;
+  const { label, total, action } = value as Record<string, unknown>;
+  return barText(label) && barText(total) && barText(action) ? { label, total, action } : null;
+}
+
+/** The bar belongs to the form, so it shows only while the form fills much of the screen. */
+export function frameFillsScreen(area: { height: number } | null, windowHeight: number): boolean {
+  return Boolean(area && area.height >= windowHeight * 0.4);
+}

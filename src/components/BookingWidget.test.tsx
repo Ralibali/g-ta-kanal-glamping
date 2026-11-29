@@ -142,6 +142,44 @@ describe("StayBoost website integration", () => {
     expect(post).toHaveBeenCalledExactlyOnceWith({ type: "stayboost:viewport", top: 250, height: 800 }, "https://stayboost.se");
   });
 
+  it("keeps the booking's total and next step at the bottom of the screen while the form is in view", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    vi.stubGlobal("innerHeight", 800);
+    render(<BookingWidget />);
+    const iframe = openForm();
+    const post = vi.spyOn(iframe.contentWindow!, "postMessage");
+    const rect = vi.spyOn(iframe, "getBoundingClientRect");
+    rect.mockReturnValue({ top: -250, bottom: 1850, height: 2100 } as DOMRect);
+    const flush = () => act(() => frames.splice(0).forEach((callback) => callback(0)));
+    const bar = { label: "9–12 juni · 3 nätter", total: "från 4 710 kr", action: "Visa lediga boenden" };
+
+    send(iframe, { type: "stayboost:bar", bar });
+    expect(screen.queryByRole("region", { name: "Din bokning" })).not.toBeInTheDocument();
+    send(iframe, { type: "stayboost:ready" });
+    flush();
+    expect(screen.getByRole("region", { name: "Din bokning" })).toHaveTextContent("från 4 710 kr");
+
+    post.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: "Visa lediga boenden" }));
+    expect(post).toHaveBeenCalledExactlyOnceWith({ type: "stayboost:bar-action" }, "https://stayboost.se");
+
+    // Scrolled away from the form, the bar steps aside.
+    rect.mockReturnValue({ top: -1900, bottom: 200, height: 2100 } as DOMRect);
+    act(() => window.dispatchEvent(new Event("scroll")));
+    flush();
+    expect(screen.queryByRole("region", { name: "Din bokning" })).not.toBeInTheDocument();
+
+    rect.mockReturnValue({ top: -250, bottom: 1850, height: 2100 } as DOMRect);
+    act(() => window.dispatchEvent(new Event("scroll")));
+    flush();
+    send(iframe, { type: "stayboost:bar", bar: { ...bar, action: "Fortsätt" } }, "https://evil.example");
+    expect(screen.getByRole("button", { name: "Visa lediga boenden" })).toBeInTheDocument();
+    send(iframe, { type: "stayboost:bar", bar: null });
+    expect(screen.queryByRole("region", { name: "Din bokning" })).not.toBeInTheDocument();
+  });
+
   it("shows the contact fallback for an invalid StayBoost setting", () => {
     config.provider = "unavailable";
     render(<BookingWidget />);
