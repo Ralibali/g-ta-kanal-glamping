@@ -1,5 +1,5 @@
-// Pure helpers for syncing breakfast/fikapase flags between
-// Sirvoy CSV imports (tent_stays) and online tillvals-beställningar (addon_orders).
+// Pure helpers for syncing breakfast/fikapase flags between booking-system
+// imports (tent_stays, today from StayBoost) and online tillvals-beställningar (addon_orders).
 // Both sides must coexist without overwriting each other.
 
 export type StayFlags = { breakfast?: boolean; fikapase?: boolean };
@@ -31,7 +31,7 @@ export function buildTentStayPatchFromAddonSlugs(slugs: string[]): StayFlags {
 }
 
 /**
- * Reverse re-apply: after a full Sirvoy CSV import wipes & rewrites tent_stays,
+ * Reverse re-apply: after a booking-system import rewrites tent_stays,
  * merge the still-active online addon orders back on top so paid breakfast /
  * fika_bag orders aren't lost.
  *
