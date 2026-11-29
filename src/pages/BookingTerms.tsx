@@ -47,7 +47,7 @@ const BookingTerms = () => {
             <li><strong className="text-foreground">Utebliven ankomst (no-show):</strong> Ingen återbetalning.</li>
             <li><strong className="text-foreground">Sjukdom/olycka:</strong> Kostnadsfri avbokning mot uppvisande av läkarintyg.</li>
             <li><strong className="text-foreground">Avbokningsskydd:</strong> Köp avbokningsskydd för 399 kr vid bokning – då får du full återbetalning oavsett anledning, ända fram till ankomstdagen.</li>
-            <li>Avbokning görs via e-post till <a href="mailto:info@auroramedia.se" className="text-accent font-medium hover:underline">info@auroramedia.se</a> eller via bokningssystemet.</li>
+            <li>Avbokning görs via gästlänken i bokningsbekräftelsen, där du ser vad som återbetalas innan du bekräftar, eller via e-post till <a href="mailto:info@auroramedia.se" className="text-accent font-medium hover:underline">info@auroramedia.se</a>.</li>
           </ul>
         </section>
 

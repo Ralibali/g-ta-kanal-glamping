@@ -16,8 +16,8 @@ const ManageBookingSection = () => {
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
             {lang === "en"
-              ? "Use the guest link in your booking confirmation to view your stay. Contact us to change or cancel a booking, or if you cannot find your confirmation."
-              : "Öppna gästlänken i din bokningsbekräftelse för att se din vistelse. Kontakta oss om du vill ändra eller avboka, eller om du saknar din bekräftelse."}
+              ? "Open the guest link in your booking confirmation to see your stay and receipt. You can also cancel there under the cancellation terms. Contact us to change a booking or if you cannot find your confirmation."
+              : "Öppna gästlänken i din bokningsbekräftelse för att se din vistelse och ditt kvitto. Där kan du också avboka själv enligt avbokningsvillkoren. Kontakta oss om du vill ändra bokningen eller saknar din bekräftelse."}
           </p>
         </div>
         <p className="text-center"><a href={`mailto:${BOOKING_CONTACT}`} className="underline">{BOOKING_CONTACT}</a></p>
