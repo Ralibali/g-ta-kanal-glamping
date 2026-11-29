@@ -104,6 +104,8 @@ function StayboostFrame({ slug }: { slug: string }) {
       style={{ height }}
       hidden={status === "error"}
       referrerPolicy="strict-origin-when-cross-origin"
+      // Lets the guest copy the Swish number, payment reference and guest link.
+      allow="clipboard-write"
       onError={() => setStatus("error")}
     />
     <p className="p-4 text-center text-sm text-foreground"><a href={stayboostBookingUrl(slug, lang, false)} target="_blank" rel="noopener noreferrer" className="underline">{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>

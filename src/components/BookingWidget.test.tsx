@@ -75,6 +75,8 @@ describe("StayBoost website integration", () => {
     render(<LanguageProvider value="de"><BookingWidget /></LanguageProvider>);
     fireEvent.click(screen.getByRole("button", { name: "Buchungsformular öffnen" }));
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("src", "https://stayboost.se/boka/example?lang=de&embed=goglamping");
+    expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("allow", "clipboard-write");
+    expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     expect(screen.getByRole("link", { name: "Buchung in einem eigenen Fenster öffnen" })).toHaveAttribute("href", "https://stayboost.se/boka/example?lang=de");
   });
 
