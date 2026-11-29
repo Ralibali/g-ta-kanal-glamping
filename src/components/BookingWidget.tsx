@@ -128,7 +128,7 @@ function StayboostFrame({ slug }: { slug: string }) {
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-medium text-muted-foreground">{bar.label}</p>
-            <p className="truncate font-serif text-lg font-semibold text-foreground">{bar.total}</p>
+            <p className="truncate text-lg font-bold tabular-nums text-foreground">{bar.total}</p>
           </div>
           <button
             type="button"
