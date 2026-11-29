@@ -1,5 +1,6 @@
 import { useLang } from "@/i18n/LanguageContext";
 import { MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 const openChat = (lang: string) => {
@@ -11,8 +12,31 @@ const openChat = (lang: string) => {
   window.dispatchEvent(new CustomEvent("open-chat"));
 };
 
+/** On a phone the button would cover booking fields, so it steps aside while the form is on screen. */
+function coversBookingForm(): boolean {
+  if (window.innerWidth >= 768) return false;
+  const booking = document.getElementById("boka");
+  if (!booking) return false;
+  const rect = booking.getBoundingClientRect();
+  return rect.top < window.innerHeight && rect.bottom > 0;
+}
+
 const FloatingBookButton = () => {
   const lang = useLang();
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const update = () => setHidden(coversBookingForm());
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  if (hidden) return null;
 
   return (
     <button
