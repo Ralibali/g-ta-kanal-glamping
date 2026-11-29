@@ -1,13 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { allowedCheckoutUrl, resolveBookingConfig, stayboostBookingUrl } from "./booking-provider";
+import {
+  allowedCheckoutUrl,
+  frameHeight,
+  frameScrollOffset,
+  resolveBookingConfig,
+  stayboostBookingUrl,
+  STAYBOOST_PROPERTY_SLUG,
+  visibleFrameArea,
+} from "./booking-provider";
 
-describe("booking provider cutover", () => {
-  it("keeps Sirvoy as default and requires an explicit valid StayBoost configuration", () => {
-    expect(resolveBookingConfig()).toEqual({ provider: "sirvoy" });
-    expect(resolveBookingConfig("sirvoy", "unused")).toEqual({ provider: "sirvoy" });
-    expect(resolveBookingConfig("stayboost", "anlaggning-c96440")).toEqual({ provider: "stayboost", slug: "anlaggning-c96440" });
-    for (const [provider, slug] of [["stayboost", undefined], ["stayboost", "../../other"], ["typo", "example"], ["stayboost", "example?x=1"]]) {
-      expect(resolveBookingConfig(provider, slug)).toEqual({ provider: "unavailable" });
+describe("StayBoost booking provider", () => {
+  it("uses StayBoost by default and accepts only a plain slug override", () => {
+    expect(STAYBOOST_PROPERTY_SLUG).toBe("anlaggning-c96440");
+    expect(resolveBookingConfig()).toEqual({ provider: "stayboost", slug: "anlaggning-c96440" });
+    expect(resolveBookingConfig("  ")).toEqual({ provider: "stayboost", slug: "anlaggning-c96440" });
+    expect(resolveBookingConfig("annan-anlaggning")).toEqual({ provider: "stayboost", slug: "annan-anlaggning" });
+    for (const slug of ["../../other", "example?x=1", "Example", "a--b"]) {
+      expect(resolveBookingConfig(slug)).toEqual({ provider: "unavailable" });
     }
   });
 
@@ -22,5 +31,23 @@ describe("booking provider cutover", () => {
     for (const url of [undefined, {}, "/relative", "javascript:alert(1)", "http://checkout.stripe.com/c/pay/example", "https://checkout.stripe.com.evil.example/pay", "https://checkout.stripe.com@evil.example/pay", "https://user:pass@checkout.stripe.com/pay", "https://checkout.stripe.com:444/pay", "https://stripe.com/pay"]) {
       expect(allowedCheckoutUrl(url)).toBeNull();
     }
+  });
+
+  it("bounds frame heights and scroll offsets", () => {
+    expect(frameHeight(700.2)).toBe(701);
+    expect(frameHeight(5)).toBe(480);
+    expect(frameHeight(50_000)).toBe(12000);
+    for (const value of [0, -1, "700", null, Number.POSITIVE_INFINITY]) expect(frameHeight(value)).toBeNull();
+    expect(frameScrollOffset(120.6, 900)).toBe(121);
+    expect(frameScrollOffset(5000, 900)).toBe(900);
+    for (const value of [-1, "10", Number.NaN]) expect(frameScrollOffset(value, 900)).toBeNull();
+  });
+
+  it("computes the visible part of the frame", () => {
+    expect(visibleFrameArea({ top: 100, bottom: 2000 }, 800)).toEqual({ top: 0, height: 700 });
+    expect(visibleFrameArea({ top: -600, bottom: 1400 }, 800)).toEqual({ top: 600, height: 800 });
+    expect(visibleFrameArea({ top: -1900, bottom: 100 }, 800)).toEqual({ top: 1900, height: 100 });
+    expect(visibleFrameArea({ top: 900, bottom: 2000 }, 800)).toBeNull();
+    expect(visibleFrameArea({ top: -2100, bottom: -100 }, 800)).toBeNull();
   });
 });

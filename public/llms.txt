@@ -33,4 +33,4 @@ Vi delar platsen Bergs Slussar med dessa aktörer, men är en separat verksamhet
 
 ## Optional
 
-- [Hantera bokning](/#hantera-bokning): Ändra eller avboka via Sirvoy.
+- [Hantera bokning](/#hantera-bokning): Gästlänken i bokningsbekräftelsen och kontaktuppgifter för ändring eller avbokning.

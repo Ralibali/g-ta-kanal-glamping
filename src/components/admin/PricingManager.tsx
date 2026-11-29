@@ -63,9 +63,11 @@ export const PricingManager = () => {
       <Card className="border-dashed">
         <CardContent className="p-8 text-center">
           <Tent className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-          <h3 className="font-semibold mb-1">Priser hanteras via Sirvoy</h3>
+          <h3 className="font-semibold mb-1">Priser hanteras i StayBoost</h3>
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
-            De faktiska priserna och tillgängligheten styrs av ditt bokningssystem Sirvoy. Ändra priser där för att de ska uppdateras i bokningswidgeten.
+            De faktiska priserna och tillgängligheten styrs av StayBoost. Ändra priser, stängda datum och minsta antal nätter under{" "}
+            <a href="https://stayboost.se/app/prisregler" target="_blank" rel="noopener noreferrer" className="underline">Pris &amp; regler</a>{" "}
+            så uppdateras bokningsformuläret direkt.
           </p>
         </CardContent>
       </Card>
