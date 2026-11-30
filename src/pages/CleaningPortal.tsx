@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Sparkles,
   Sunrise,
-  Upload,
   UserRound,
   Users,
 } from "lucide-react";
@@ -685,7 +684,7 @@ export default function CleaningPortal() {
           </CardContent>
         </Card>
 
-        {/* Datavarningar: bokningar där tent_stays inte matchar Sirvoy */}
+        {/* Datavarningar: bokningar där tent_stays inte matchar bokningen */}
         {roomMismatches.length > 0 && (
           <Card className="border-amber-500/60 bg-amber-500/5">
             <CardHeader className="pb-2">
@@ -696,12 +695,12 @@ export default function CleaningPortal() {
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="text-xs text-amber-900/80 dark:text-amber-100/80">
-                Sirvoy anger fler tält eller gäster än vi har importerat. Importera Booking content-CSV:en igen för att fylla i det saknade tältet, annars kan städaren tro att tältet står tomt.
+                Bokningen anger fler tält eller gäster än städlistan har. Kör StayBoost-synken under Bokningar och kontrollera bokningen i StayBoost, annars kan städaren tro att tältet står tomt.
               </p>
               <Button asChild size="sm" variant="outline" className="border-amber-500/60 text-amber-900 hover:bg-amber-500/10 dark:text-amber-100">
                 <Link to="/admin/bookings">
-                  <Upload className="mr-1.5 h-3.5 w-3.5" />
-                  Öppna Sirvoy-import
+                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
+                  Öppna bokningar och synk
                 </Link>
               </Button>
               <ul className="space-y-1.5 text-sm">

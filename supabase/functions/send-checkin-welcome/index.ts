@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { reportStayBoostCheckIn } from '../_shared/stayboost-checkin.ts'
 
 function normalizePhone(raw: string | null | undefined): string | null {
   if (!raw) return null
@@ -124,13 +125,28 @@ Deno.serve(async (req) => {
 
   const { data: b } = await supabase
     .from('bookings')
-    .select('id, public_token, guest_first_name, guest_name, phone, language')
+    .select('id, public_token, guest_first_name, guest_name, phone, language, raw')
     .eq('booking_number', bookingNumber)
     .maybeSingle()
 
   if (!b) {
     return new Response(JSON.stringify({ status: 'booking_not_found' }), {
       status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+  // Mark the same stays as checked in in StayBoost, but only right after a
+  // check-in on this website: the check-in page saves check_ins first.
+  const { data: recentCheckIn } = await supabase
+    .from('check_ins')
+    .select('id')
+    .eq('booking_number', bookingNumber)
+    .gte('checked_in_at', new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString())
+    .limit(1)
+  if (recentCheckIn?.length) {
+    await reportStayBoostCheckIn(b.raw, {
+      token: Deno.env.get('STAYBOOST_FEED_TOKEN'),
+      feedUrl: Deno.env.get('STAYBOOST_FEED_URL'),
     })
   }
 

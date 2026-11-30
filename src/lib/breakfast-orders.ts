@@ -144,6 +144,27 @@ export function parseExplicitBreakfastDays(text: string): number | null {
 
 type PlannedPart = { date: string; csv: number; addon: number; warning: string | null };
 
+export type BreakfastScheduleDay = { date: string; quantity: number };
+
+/**
+ * Exact delivery days that StayBoost recorded for breakfast booked with the stay.
+ * Stored by the StayBoost sync in `bookings.raw.stayboost.breakfast_schedule`.
+ */
+export function stayboostBreakfastSchedule(raw: unknown): BreakfastScheduleDay[] | null {
+  const schedule = asRecord(asRecord(raw)?.stayboost)?.breakfast_schedule;
+  if (!Array.isArray(schedule) || schedule.length === 0) return null;
+  const days: BreakfastScheduleDay[] = [];
+  for (const entry of schedule) {
+    const day = asRecord(entry);
+    const quantity = Number(day?.quantity);
+    if (typeof day?.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isInteger(quantity) || quantity <= 0) {
+      return null;
+    }
+    days.push({ date: day.date, quantity });
+  }
+  return days;
+}
+
 export function planBreakfastDates(args: {
   checkin: string;
   checkout: string;
@@ -151,8 +172,10 @@ export function planBreakfastDates(args: {
   csvQuantity: number;
   addonQuantity: number;
   notes: string;
+  /** Exact days from the booking system; used only when it accounts for every portion. */
+  csvSchedule?: BreakfastScheduleDay[] | null;
 }): PlannedPart[] {
-  const { checkin, checkout, totalGuests, csvQuantity, addonQuantity, notes } = args;
+  const { checkin, checkout, totalGuests, csvQuantity, addonQuantity, notes, csvSchedule } = args;
   const nights = dateDiff(checkin, checkout);
   const byDate = new Map<string, PlannedPart>();
   const add = (date: string, source: "csv" | "addon", quantity: number, warning: string | null = null) => {
@@ -163,7 +186,15 @@ export function planBreakfastDates(args: {
     byDate.set(date, current);
   };
 
-  if (csvQuantity > 0) {
+  const exactSchedule = csvSchedule?.length &&
+    csvSchedule.every((day) => day.date > checkin && day.date <= checkout) &&
+    csvSchedule.reduce((sum, day) => sum + day.quantity, 0) === csvQuantity
+    ? csvSchedule
+    : null;
+
+  if (csvQuantity > 0 && exactSchedule) {
+    for (const day of exactSchedule) add(day.date, "csv", day.quantity);
+  } else if (csvQuantity > 0) {
     const explicitDays = parseExplicitBreakfastDays(notes);
     const days = explicitDays && explicitDays <= nights ? explicitDays : null;
 
@@ -226,6 +257,7 @@ export function buildBreakfastOrders(
       csvQuantity: csvBreakfast,
       addonQuantity: addonBreakfast,
       notes: notes.combined,
+      csvSchedule: stayboostBreakfastSchedule(booking?.raw),
     })) {
       orders.push({
         key: `${first.booking_number}|${part.date}|breakfast`,

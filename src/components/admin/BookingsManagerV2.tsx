@@ -1,23 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import Papa from "papaparse";
-import { FileCheck2, FileSpreadsheet, Loader2, RefreshCw, Search, Upload } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { AlertTriangle, CheckCircle2, ExternalLink, Loader2, Mail, Phone, Plus, RefreshCw, Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { STAYBOOST_ADMIN_BOOKINGS_URL, stayboostManageUrl, stayboostNewBookingUrl } from "@/lib/booking-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import {
-  detectSirvoyFile,
-  mergeDietaryIntoStays,
-  parseBasicInfo,
-  parseBookingContent,
-  type CsvRow,
-  type ParsedBooking,
-  type SavedDietary,
-  type SirvoyFileKind,
-} from "@/lib/sirvoy-import";
 
 type BookingRow = {
   id: string;
@@ -28,6 +18,7 @@ type BookingRow = {
   checkin_date: string | null;
   checkout_date: string | null;
   lang: string | null;
+  raw: Record<string, unknown> | null;
 };
 
 type StaySummary = {
@@ -37,16 +28,21 @@ type StaySummary = {
   fika: number;
 };
 
-type ParsedFile = {
-  name: string;
-  kind: SirvoyFileKind;
-  rows: CsvRow[];
-};
-
-type ImportLog = {
-  file: string;
-  kind: Exclude<SirvoyFileKind, "unknown">;
-  message: string;
+type SyncStatus = {
+  ok?: boolean;
+  at?: string;
+  finishedAt?: string;
+  error?: string;
+  bookings?: number;
+  created?: number;
+  updated?: number;
+  linked?: number;
+  cancelled?: number;
+  unchanged?: number;
+  waiting?: number;
+  skipped?: string[];
+  warnings?: string[];
+  errors?: string[];
 };
 
 const TENT_LABELS: Record<string, string> = {
@@ -55,71 +51,47 @@ const TENT_LABELS: Record<string, string> = {
   lugnetsyta: "Tält 3",
 };
 
-function parseFile(file: File): Promise<ParsedFile> {
-  return new Promise((resolve, reject) => {
-    Papa.parse<CsvRow>(file, {
-      header: true,
-      skipEmptyLines: true,
-      transformHeader: (header) => header.replace(/^\uFEFF/, "").trim(),
-      complete: (result) => {
-        if (result.errors.some((error) => error.type === "Quotes")) {
-          reject(new Error(`${file.name}: CSV-filen innehåller felaktiga citattecken.`));
-          return;
-        }
-        resolve({
-          name: file.name,
-          kind: detectSirvoyFile(result.meta.fields ?? []),
-          rows: result.data,
-        });
-      },
-      error: (error) => reject(error),
-    });
-  });
+function stayboostStatus(raw: BookingRow["raw"]): string | null {
+  const link = raw && typeof raw === "object" ? (raw as { stayboost?: { status?: unknown } }).stayboost : null;
+  return typeof link?.status === "string" ? link.status : null;
 }
 
-function toDatabaseBooking(booking: ParsedBooking) {
-  return {
-    booking_number: booking.booking_number,
-    sirvoy_booking_no: booking.sirvoy_booking_no ?? booking.booking_number,
-    guest_name: booking.guest_name ?? null,
-    guest_first_name: booking.guest_first_name ?? null,
-    email: booking.email ?? null,
-    phone: booking.phone ?? null,
-    address: booking.address ?? null,
-    country_code: booking.country_code ?? null,
-    checkin_date: booking.checkin_date ?? null,
-    checkout_date: booking.checkout_date ?? null,
-    tent_id: booking.tent_id ?? null,
-    tent_name: booking.tent_name ?? null,
-    amount: booking.amount ?? null,
-    lang: booking.lang ?? "sv",
-    language: booking.language ?? booking.lang ?? "sv",
-    nights: booking.nights ?? null,
-    raw: booking.raw ?? null,
-    updated_at: new Date().toISOString(),
-  };
+function shortDate(value: string) {
+  return new Date(`${value}T12:00:00Z`).toLocaleDateString("sv-SE", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
-async function runInBatches<T>(items: T[], worker: (item: T) => Promise<void>, size = 12) {
-  for (let index = 0; index < items.length; index += size) {
-    await Promise.all(items.slice(index, index + size).map(worker));
-  }
+function formatStay(checkin: string | null, checkout: string | null) {
+  if (!checkin || !checkout) return "Datum saknas";
+  return `${shortDate(checkin)} – ${shortDate(checkout)}`;
+}
+
+function formatTime(value: string | undefined) {
+  if (!value) return "—";
+  return new Date(value).toLocaleString("sv-SE", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Stockholm" });
 }
 
 export function BookingsManagerV2() {
-  const inputRef = useRef<HTMLInputElement>(null);
   const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [summaries, setSummaries] = useState<Record<string, StaySummary>>({});
   const [loading, setLoading] = useState(true);
-  const [importing, setImporting] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [status, setStatus] = useState<SyncStatus | null>(null);
   const [search, setSearch] = useState("");
-  const [logs, setLogs] = useState<ImportLog[]>([]);
+
+  const loadStatus = async () => {
+    const { data } = await supabase
+      .from("app_settings")
+      .select("value")
+      .eq("key", "stayboost_sync_status")
+      .maybeSingle();
+    setStatus((data?.value as SyncStatus | null | undefined) ?? null);
+  };
 
   const load = async () => {
     setLoading(true);
-    const { data: bookingRows, error } = await (supabase as any)
+    const { data: bookingRows, error } = await supabase
       .from("bookings")
-      .select("id, booking_number, guest_name, email, phone, checkin_date, checkout_date, lang")
+      .select("id, booking_number, guest_name, email, phone, checkin_date, checkout_date, lang, raw")
       .order("checkin_date", { ascending: true, nullsFirst: false })
       .limit(1000);
 
@@ -129,13 +101,13 @@ export function BookingsManagerV2() {
       return;
     }
 
-    const rows = (bookingRows ?? []) as BookingRow[];
+    const rows = (bookingRows ?? []) as unknown as BookingRow[];
     setBookings(rows);
     const bookingNumbers = rows.map((row) => row.booking_number);
     const next: Record<string, StaySummary> = {};
 
     if (bookingNumbers.length > 0) {
-      const { data: stayRows } = await (supabase as any)
+      const { data: stayRows } = await supabase
         .from("tent_stays")
         .select("booking_number, tent_id, guests, breakfast_csv_quantity, breakfast_addon_quantity, fikapase_csv_quantity, fikapase_addon_quantity")
         .in("booking_number", bookingNumbers);
@@ -158,196 +130,26 @@ export function BookingsManagerV2() {
 
   useEffect(() => {
     void load();
+    void loadStatus();
   }, []);
 
-  const importFiles = async (files: File[]) => {
-    if (files.length === 0) return;
-    setImporting(true);
-    setLogs([]);
-
+  const syncNow = async () => {
+    setSyncing(true);
     try {
-      const parsedFiles = await Promise.all(files.map(parseFile));
-      const unknown = parsedFiles.filter((file) => file.kind === "unknown");
-      if (unknown.length > 0) {
-        throw new Error(`Okänt Sirvoy-format: ${unknown.map((file) => file.name).join(", ")}`);
+      const { data, error } = await supabase.functions.invoke("sync-stayboost-bookings", { method: "POST" });
+      if (error) {
+        const detail = await (error as { context?: Response }).context?.json?.().catch(() => null);
+        throw new Error(detail?.detail ?? detail?.error ?? error.message);
       }
-
-      const basicFiles = parsedFiles.filter((file) => file.kind === "basic_info");
-      const contentFiles = parsedFiles.filter((file) => file.kind === "booking_content");
-      const basicRows = basicFiles.flatMap((file) => file.rows);
-      const contentRows = contentFiles.flatMap((file) => file.rows);
-      const basic = basicRows.length > 0 ? parseBasicInfo(basicRows) : null;
-
-      let contacts = basic?.contacts ?? new Map<string, ParsedBooking>();
-      let initialContent = contentRows.length > 0 ? parseBookingContent(contentRows, contacts) : null;
-      const allBookingNumbers = Array.from(new Set([
-        ...(basic?.bookings.map((booking) => booking.booking_number) ?? []),
-        ...(initialContent?.bookingNumbers ?? []),
-      ]));
-
-      const existingByNumber = new Map<string, any>();
-      if (allBookingNumbers.length > 0) {
-        const { data: existingRows } = await (supabase as any)
-          .from("bookings")
-          .select("*")
-          .in("booking_number", allBookingNumbers);
-        for (const row of existingRows ?? []) existingByNumber.set(row.booking_number, row);
-      }
-
-      // Om Booking content laddas utan Basic info använder vi redan sparade kontakter.
-      if (!basic && initialContent) {
-        contacts = new Map(
-          Array.from(existingByNumber.entries()).map(([bookingNumber, row]) => [bookingNumber, {
-            booking_number: bookingNumber,
-            guest_name: row.guest_name,
-            guest_first_name: row.guest_first_name,
-            email: row.email,
-            phone: row.phone,
-            address: row.address,
-            country_code: row.country_code,
-            lang: row.lang ?? row.language ?? "sv",
-            language: row.language ?? row.lang ?? "sv",
-          } satisfies ParsedBooking]),
-        );
-        initialContent = parseBookingContent(contentRows, contacts);
-      }
-
-      const newLogs: ImportLog[] = [];
-
-      if (basic) {
-        const mergedRows = basic.bookings.map((booking) => {
-          const existing = existingByNumber.get(booking.booking_number);
-          return toDatabaseBooking({
-            ...booking,
-            // Tomma värden i Basic info får aldrig radera fungerande kontaktuppgifter.
-            phone: booking.phone ?? existing?.phone ?? null,
-            email: booking.email ?? existing?.email ?? null,
-            address: booking.address ?? existing?.address ?? null,
-            tent_id: existing?.tent_id ?? booking.tent_id ?? null,
-            tent_name: existing?.tent_name ?? booking.tent_name ?? null,
-            raw: { ...(existing?.raw ?? {}), ...(booking.raw ?? {}) },
-          });
-        });
-
-        const { error } = await (supabase as any)
-          .from("bookings")
-          .upsert(mergedRows, { onConflict: "booking_number" });
-        if (error) throw new Error(`Basic info: ${error.message}`);
-
-        await runInBatches(basic.bookings, async (booking) => {
-          const patch: Record<string, unknown> = {
-            guest_name: booking.guest_name ?? undefined,
-            lang: booking.lang ?? undefined,
-          };
-          if (booking.phone) patch.phone = booking.phone;
-          if (booking.email) patch.email = booking.email;
-          const { error: stayError } = await (supabase as any)
-            .from("tent_stays")
-            .update(patch)
-            .eq("booking_number", booking.booking_number);
-          if (stayError) throw stayError;
-        });
-
-        newLogs.push({
-          file: basicFiles.map((file) => file.name).join(" + "),
-          kind: "basic_info",
-          message: `${basic.bookings.length} bokningar • ${basic.validPhones} giltiga telefonnummer • ${basic.missingPhones} saknar telefon`,
-        });
-      }
-
-      if (initialContent) {
-        // Basic info importerades först, så bygg om en gång till med de senaste kontakterna.
-        const content = parseBookingContent(contentRows, basic?.contacts ?? contacts);
-        const bookingRows = content.bookings.map((booking) => {
-          const existing = existingByNumber.get(booking.booking_number);
-          const contact = basic?.contacts.get(booking.booking_number);
-          return toDatabaseBooking({
-            ...booking,
-            guest_name: contact?.guest_name ?? booking.guest_name ?? existing?.guest_name ?? null,
-            guest_first_name: contact?.guest_first_name ?? booking.guest_first_name ?? existing?.guest_first_name ?? null,
-            phone: contact?.phone ?? existing?.phone ?? null,
-            email: contact?.email ?? existing?.email ?? null,
-            address: contact?.address ?? existing?.address ?? null,
-            country_code: contact?.country_code ?? existing?.country_code ?? null,
-            lang: contact?.lang ?? booking.lang ?? existing?.lang ?? "sv",
-            language: contact?.language ?? booking.language ?? existing?.language ?? "sv",
-            raw: { ...(existing?.raw ?? {}), ...(booking.raw ?? {}) },
-          });
-        });
-
-        const { error: bookingError } = await (supabase as any)
-          .from("bookings")
-          .upsert(bookingRows, { onConflict: "booking_number" });
-        if (bookingError) throw new Error(`Booking content/bokningar: ${bookingError.message}`);
-
-        // Radera aldrig hela framtiden. Ersätt bara bokningsnummer som faktiskt finns i filen.
-        // Men först: gästernas specialkost (vald på /stay eller vid incheckning) finns
-        // bara på tent_stays — säkra den så den inte försvinner vid om-import.
-        const { data: existingDietaryRows } = await (supabase as any)
-          .from("tent_stays")
-          .select("booking_number, tent_id, dietary, dietary_note")
-          .in("booking_number", content.bookingNumbers);
-
-        const dietaryByStay = new Map<string, SavedDietary>();
-        const dietaryByBooking = new Map<string, SavedDietary>();
-        for (const row of existingDietaryRows ?? []) {
-          const dietary = Array.isArray(row.dietary)
-            ? (row.dietary as unknown[]).filter((d): d is string => typeof d === "string")
-            : [];
-          const note = typeof row.dietary_note === "string" && row.dietary_note.trim() ? row.dietary_note : null;
-          if (dietary.length === 0 && !note) continue;
-          dietaryByStay.set(`${row.booking_number}|${row.tent_id}`, { dietary, note });
-          const prev = dietaryByBooking.get(row.booking_number) ?? { dietary: [] as string[], note: null as string | null };
-          dietaryByBooking.set(row.booking_number, {
-            dietary: Array.from(new Set([...prev.dietary, ...dietary])),
-            note: prev.note ?? note,
-          });
-        }
-
-        const { error: deleteError } = await (supabase as any)
-          .from("tent_stays")
-          .delete()
-          .in("booking_number", content.bookingNumbers);
-        if (deleteError) throw new Error(`Booking content/rensning: ${deleteError.message}`);
-
-        // Slå ihop CSV-tolkad kost med den sparade webbkosten (aldrig skriv över webben)
-        const staysToInsert = mergeDietaryIntoStays(content.stays, dietaryByStay, dietaryByBooking);
-
-        if (staysToInsert.length > 0) {
-          const { error: stayError } = await (supabase as any)
-            .from("tent_stays")
-            .insert(staysToInsert);
-          if (stayError) throw new Error(`Booking content/tältvistelser: ${stayError.message}`);
-        }
-
-        // Lägg tillbaka aktiva webb-tillägg efter att CSV-raderna har ersatts.
-        const { error: syncError } = await (supabase as any).rpc(
-          "recalculate_operations_for_booking_numbers",
-          { p_booking_numbers: content.bookingNumbers },
-        );
-        if (syncError) throw new Error(`Tilläggssynk: ${syncError.message}`);
-
-        newLogs.push({
-          file: contentFiles.map((file) => file.name).join(" + "),
-          kind: "booking_content",
-          message: `${content.bookings.length} bokningar • ${content.stays.length} tältvistelser • ${content.breakfastPortions} frukostportioner • ${content.fikaBags} fikapåsar${content.warnings.length ? ` • ${content.warnings.length} varningar` : ""}`,
-        });
-
-        if (content.warnings.length > 0) {
-          console.warn("Sirvoy import warnings", content.warnings);
-          toast.warning(content.warnings[0]);
-        }
-      }
-
-      setLogs(newLogs);
-      toast.success("Sirvoy-filerna importerades och synkades.");
+      const result = data as SyncStatus;
+      if (result.errors?.length) toast.warning(`Synken klar med ${result.errors.length} fel. Se detaljerna nedan.`);
+      else toast.success("Bokningarna är synkade med StayBoost.");
       await load();
     } catch (error) {
-      console.error(error);
-      toast.error(error instanceof Error ? error.message : "Importen misslyckades.");
+      toast.error(error instanceof Error ? error.message : "Synken misslyckades.");
     } finally {
-      setImporting(false);
-      if (inputRef.current) inputRef.current.value = "";
+      await loadStatus();
+      setSyncing(false);
     }
   };
 
@@ -362,66 +164,143 @@ export function BookingsManagerV2() {
     ].some((value) => value?.toLowerCase().includes(query)));
   }, [bookings, search]);
 
+  const problems = [...(status?.errors ?? []), ...(status?.skipped ?? [])];
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-bold">Bokningar & Sirvoy-import</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Båda Sirvoy-formaten känns igen automatiskt. Det spelar ingen roll i vilken ordning filerna väljs.</p>
+          <h1 className="font-serif text-3xl font-bold">Bokningar</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Bokningarna hämtas från StayBoost. Städ, frukost och ankomstutskick använder samma uppgifter.</p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading || importing}>
-          <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Uppdatera
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading || syncing}>
+            <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Uppdatera listan
+          </Button>
+          <Button size="sm" asChild>
+            <a href={stayboostNewBookingUrl()} target="_blank" rel="noopener noreferrer">
+              <Plus className="mr-2 h-4 w-4" /> Ny bokning
+            </a>
+          </Button>
+        </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Upload className="h-5 w-5" /> Importera Sirvoy</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            {status?.ok === false ? <AlertTriangle className="h-5 w-5 text-destructive" /> : <CheckCircle2 className="h-5 w-5 text-emerald-600" />}
+            StayBoost-synk
+          </CardTitle>
           <CardDescription>
-            Välj gärna båda filerna samtidigt. <strong>Booking content</strong> styr tält, datum, gäster, barn och exakta antal tillval från <em>Units</em>. <strong>Basic info</strong> styr telefon, e-post, språk och adress.
+            Synken körs automatiskt. Nya bokningar, ändrade datum och avbokningar i StayBoost förs över hit. Bokningar som väntar på betalning visas först när de är betalda.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Input
-            ref={inputRef}
-            type="file"
-            accept=".csv,text/csv"
-            multiple
-            disabled={importing}
-            onChange={(event) => void importFiles(Array.from(event.target.files ?? []))}
-          />
-          <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-lg border bg-muted/30 p-3 text-sm">
-              <div className="mb-1 flex items-center gap-2 font-medium"><FileSpreadsheet className="h-4 w-4" /> Booking content</div>
-              <p className="text-xs text-muted-foreground">Känns igen på Type, Specification, Room ID och Units. Bara bokningarna i filen ersätts.</p>
-            </div>
-            <div className="rounded-lg border bg-muted/30 p-3 text-sm">
-              <div className="mb-1 flex items-center gap-2 font-medium"><FileCheck2 className="h-4 w-4" /> Basic info</div>
-              <p className="text-xs text-muted-foreground">Känns igen på Phone, Email och Number of guests. Telefon normaliseras till internationellt +format.</p>
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={() => void syncNow()} disabled={syncing}>
+              {syncing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
+              Synka nu
+            </Button>
+            <a href={STAYBOOST_ADMIN_BOOKINGS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm underline">
+              Öppna bokningarna i StayBoost <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
-          {importing && <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Kontrollerar och importerar…</div>}
-          {logs.map((log) => (
-            <div key={`${log.kind}-${log.file}`} className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm">
-              <div className="font-medium">✓ {log.kind === "basic_info" ? "Basic info" : "Booking content"}</div>
-              <div className="text-xs text-muted-foreground break-all">{log.file}</div>
-              <div className="mt-1">{log.message}</div>
+          <div className="rounded-lg border bg-muted/30 p-3 text-sm">
+            {!status && <p className="text-muted-foreground">Ingen synk har körts ännu.</p>}
+            {status && (
+              <div className="space-y-1">
+                <p>Senaste synk: <strong>{formatTime(status.finishedAt ?? status.at)}</strong>{status.ok === false && <span className="text-destructive"> · misslyckades</span>}</p>
+                {status.error && <p className="text-destructive">{status.error}</p>}
+                {status.bookings !== undefined && (
+                  <p className="text-muted-foreground">
+                    {status.bookings} vistelser i StayBoost · {status.created ?? 0} nya · {status.updated ?? 0} ändrade · {status.cancelled ?? 0} avbokade · {status.linked ?? 0} kopplade från Sirvoy · {status.waiting ?? 0} väntar på betalning
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+          {problems.length > 0 && (
+            <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm">
+              <p className="mb-1 font-medium">Behöver åtgärdas</p>
+              <ul className="list-disc space-y-0.5 pl-5">{problems.map((problem) => <li key={problem}>{problem}</li>)}</ul>
             </div>
-          ))}
+          )}
+          {!!status?.warnings?.length && (
+            <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
+              <p className="mb-1 font-medium">Kontrollera</p>
+              <ul className="list-disc space-y-0.5 pl-5">{status.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>
+            </div>
+          )}
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Importerade bokningar</CardTitle>
-          <CardDescription>Telefon visas i samma +landsnummer-format som används för SMS.</CardDescription>
+          <CardTitle>Bokningar</CardTitle>
+          <CardDescription>
+            Tryck på Hantera för att checka in, ändra, ta betalt eller avboka i StayBoost. Ändringen syns här efter nästa synk. Telefon visas i samma +landsnummer-format som används för SMS.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="relative max-w-md">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Sök namn, bokningsnummer, telefon eller e-post" />
           </div>
-          <div className="overflow-x-auto rounded-lg border">
+          <ul className="space-y-2 md:hidden" aria-label="Bokningar">
+            {filtered.map((booking) => {
+              const summary = summaries[booking.booking_number];
+              const cancelled = stayboostStatus(booking.raw) === "cancelled";
+              const manageUrl = stayboostManageUrl(booking.raw);
+              return (
+                <li key={booking.id} className={`rounded-lg border bg-card p-4 ${cancelled ? "opacity-60" : ""}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{booking.guest_name ?? "Namn saknas"}</p>
+                      <p className="text-sm text-muted-foreground">{formatStay(booking.checkin_date, booking.checkout_date)}</p>
+                      <p className="mt-0.5 font-mono text-xs text-muted-foreground">{booking.booking_number}</p>
+                    </div>
+                    {cancelled && <Badge variant="destructive" className="shrink-0">Avbokad</Badge>}
+                  </div>
+                  {summary && (
+                    <div className="mt-3 flex flex-wrap gap-1">
+                      {summary.tents.map((tent) => <Badge key={tent} variant="outline">{TENT_LABELS[tent] ?? tent}</Badge>)}
+                      <Badge variant="secondary">{summary.guests} gäster</Badge>
+                      {!!summary.breakfast && <Badge>{summary.breakfast} frukost</Badge>}
+                      {!!summary.fika && <Badge variant="secondary">{summary.fika} fika</Badge>}
+                    </div>
+                  )}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {manageUrl && (
+                      <Button size="sm" className="h-10" asChild>
+                        <a href={manageUrl} target="_blank" rel="noopener noreferrer" aria-label={`Hantera bokning ${booking.booking_number} i StayBoost`}>
+                          Hantera <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+                        </a>
+                      </Button>
+                    )}
+                    {booking.phone && (
+                      <Button size="icon" variant="outline" className="h-10 w-10" asChild>
+                        <a href={`tel:${booking.phone.replace(/[^\d+]/g, "")}`} aria-label={`Ring ${booking.guest_name ?? booking.phone}`} title={booking.phone}>
+                          <Phone className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    )}
+                    {booking.email && (
+                      <Button size="icon" variant="outline" className="h-10 w-10" asChild>
+                        <a href={`mailto:${booking.email}`} aria-label={`Mejla ${booking.guest_name ?? booking.email}`} title={booking.email}>
+                          <Mail className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    )}
+                  </div>
+                  {!booking.phone && <p className="mt-2 text-xs text-destructive">Telefon saknas – inga sms går ut.</p>}
+                </li>
+              );
+            })}
+            {!loading && filtered.length === 0 && (
+              <li className="rounded-lg border py-8 text-center text-sm text-muted-foreground">Inga bokningar hittades.</li>
+            )}
+          </ul>
+          <div className="hidden overflow-x-auto rounded-lg border md:block">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -437,9 +316,26 @@ export function BookingsManagerV2() {
               <TableBody>
                 {filtered.map((booking) => {
                   const summary = summaries[booking.booking_number];
+                  const linked = stayboostStatus(booking.raw);
+                  const manageUrl = stayboostManageUrl(booking.raw);
                   return (
-                    <TableRow key={booking.id}>
-                      <TableCell className="font-mono font-medium">{booking.booking_number}</TableCell>
+                    <TableRow key={booking.id} className={linked === "cancelled" ? "opacity-60" : undefined}>
+                      <TableCell className="font-mono font-medium">
+                        {booking.booking_number}
+                        {linked === "cancelled" && <Badge variant="destructive" className="ml-2">Avbokad</Badge>}
+                        {manageUrl && (
+                          <Button variant="outline" size="sm" className="mt-1.5 flex h-8 w-fit font-sans" asChild>
+                            <a
+                              href={manageUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Hantera bokning ${booking.booking_number} i StayBoost`}
+                            >
+                              Hantera <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+                            </a>
+                          </Button>
+                        )}
+                      </TableCell>
                       <TableCell>{booking.guest_name ?? "—"}</TableCell>
                       <TableCell className="whitespace-nowrap text-xs">{booking.checkin_date ?? "—"}<br />{booking.checkout_date ?? "—"}</TableCell>
                       <TableCell>
@@ -455,8 +351,24 @@ export function BookingsManagerV2() {
                           {!summary?.breakfast && !summary?.fika && "—"}
                         </div>
                       </TableCell>
-                      <TableCell className="whitespace-nowrap font-mono text-xs">{booking.phone ?? <span className="text-destructive">Saknas</span>}</TableCell>
-                      <TableCell className="max-w-[220px] truncate text-xs" title={booking.email ?? ""}>{booking.email ?? "—"}</TableCell>
+                      <TableCell className="whitespace-nowrap font-mono text-xs">
+                        {booking.phone ? (
+                          <a href={`tel:${booking.phone.replace(/[^\d+]/g, "")}`} className="underline-offset-2 hover:underline">
+                            {booking.phone}
+                          </a>
+                        ) : (
+                          <span className="text-destructive">Saknas</span>
+                        )}
+                      </TableCell>
+                      <TableCell className="max-w-[220px] truncate text-xs" title={booking.email ?? ""}>
+                        {booking.email ? (
+                          <a href={`mailto:${booking.email}`} className="underline-offset-2 hover:underline">
+                            {booking.email}
+                          </a>
+                        ) : (
+                          "—"
+                        )}
+                      </TableCell>
                     </TableRow>
                   );
                 })}

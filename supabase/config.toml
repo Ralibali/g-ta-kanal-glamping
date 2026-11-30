@@ -18,3 +18,7 @@ verify_jwt = false
 # Stripe anropar utan JWT — säkerheten ligger i webhook-signaturen istället.
 [functions.stripe-webhook]
 verify_jwt = false
+
+# Cron (service role) eller inloggad admin; rollen kontrolleras även i funktionen.
+[functions.sync-stayboost-bookings]
+verify_jwt = true

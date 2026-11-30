@@ -75,11 +75,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Sirvoy widget styling */
-.sirvoy-widget-container iframe {
-  border-radius: 0.75rem;
-}
-
 /* A11y: honor reduced-motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

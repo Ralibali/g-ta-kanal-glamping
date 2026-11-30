@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
-  AlertTriangle, ArrowRight, CalendarDays, CheckCircle2, CreditCard,
+  AlertTriangle, ArrowRight, CalendarDays, CheckCircle2, CreditCard, ExternalLink,
   LogIn, LogOut, RefreshCw, Sparkles, Sunrise, UserRound, Users, Wallet,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,6 +11,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TodayGuests } from "@/components/admin/TodayGuests";
+import { stayboostBookingAdminUrl } from "@/lib/booking-provider";
+import { todayGuests, type TodayCheckIn, type TodayStay } from "@/lib/today-guests";
 
 function addDays(date: string, amount: number): string {
   const value = new Date(`${date}T12:00:00`);
@@ -21,15 +24,7 @@ function addDays(date: string, amount: number): string {
 const svDay = (date: string) =>
   new Date(`${date}T12:00:00`).toLocaleDateString("sv-SE", { weekday: "short", day: "numeric", month: "short" });
 
-type Stay = {
-  booking_number: string;
-  tent_id: string;
-  checkin_date: string;
-  checkout_date: string;
-  guests: number | null;
-  children: number | null;
-  guest_name: string | null;
-};
+type Stay = TodayStay;
 
 type Session = { tent_id: string; cleaning_date: string; status: string };
 type Order = {
@@ -51,10 +46,12 @@ export function OperationsOverview() {
     queryKey: ["admin-operations-overview", today],
     refetchInterval: 60_000,
     queryFn: async () => {
-      const [staysRes, sessionsRes, assignRes, selfRes, ordersRes, earlyRes, namesRes] = await Promise.all([
+      const [staysRes, sessionsRes, assignRes, selfRes, ordersRes, earlyRes, namesRes, checkInsRes] = await Promise.all([
         (supabase as any)
           .from("tent_stays")
-          .select("booking_number, tent_id, checkin_date, checkout_date, guests, children, guest_name")
+          .select(
+            "booking_number, tent_id, checkin_date, checkout_date, adults, guests, children, guest_name, phone, note, late_checkout, late_checkout_addon, late_checkout_csv, raw",
+          )
           .or(
             `and(checkin_date.lte.${weekAhead},checkout_date.gt.${weekAgo}),and(checkin_date.gte.${weekAgo},checkin_date.lte.${weekAhead})`,
           ),
@@ -86,8 +83,13 @@ export function OperationsOverview() {
           .gte("date", today)
           .lte("date", tomorrow),
         (supabase as any).rpc("list_cleaner_display_names"),
+        // Guests' own digital check-ins on the website.
+        supabase
+          .from("check_ins")
+          .select("booking_number, checked_in_at")
+          .gte("checked_in_at", `${weekAgo}T00:00:00Z`),
       ]);
-      for (const res of [staysRes, sessionsRes, assignRes, selfRes, ordersRes, earlyRes, namesRes]) {
+      for (const res of [staysRes, sessionsRes, assignRes, selfRes, ordersRes, earlyRes, namesRes, checkInsRes]) {
         if (res.error) console.error("OperationsOverview query failed", res.error);
       }
       return {
@@ -100,6 +102,7 @@ export function OperationsOverview() {
         cleanerNames: new Map<string, string>(
           ((namesRes.data ?? []) as { user_id: string; display_name: string }[]).map((r) => [r.user_id, r.display_name]),
         ),
+        checkIns: (checkInsRes.data ?? []) as TodayCheckIn[],
       };
     },
   });
@@ -150,6 +153,7 @@ export function OperationsOverview() {
       arrivalsToday, departuresToday, onSite, guestsOnSite, overdue, swishWaiting, stripeStuck,
       unstaffed, upcoming, earlyToday, earlyTomorrow, todayCleaner, sessionByKey, doneKeys,
       selfCleanToday: selfClean.has(today),
+      guests: todayGuests(stays, data?.checkIns ?? [], today),
     };
   }, [data, today, tomorrow, weekAhead]);
 
@@ -195,7 +199,9 @@ export function OperationsOverview() {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h2 className="text-2xl font-bold font-serif">Driftöversikt</h2>
-          <p className="text-sm text-muted-foreground capitalize">{svDay(today)} · uppdateras automatiskt var minut</p>
+          <p className="text-sm text-muted-foreground">
+            {svDay(today).replace(/^./, (first) => first.toUpperCase())} · uppdateras automatiskt var minut
+          </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => void refetch()} disabled={isFetching}>
           <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? "animate-spin" : ""}`} /> Uppdatera
@@ -291,6 +297,8 @@ export function OperationsOverview() {
         ))}
       </div>
 
+      <TodayGuests {...model.guests} />
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Dagens städning */}
         <Card className="border-border/50">
@@ -373,15 +381,32 @@ export function OperationsOverview() {
               <p className="text-xs text-muted-foreground py-2">Inga ankomster inbokade kommande veckan.</p>
             ) : (
               <div className="space-y-1.5">
-                {model.upcoming.map((s) => (
-                  <div key={`${s.booking_number}|${s.tent_id}`} className="flex items-center gap-2 text-xs">
-                    <span className="w-20 shrink-0 font-medium capitalize">{svDay(s.checkin_date)}</span>
-                    <span className="truncate">{s.guest_name ?? "Gäst"}</span>
-                    <span className="text-muted-foreground ml-auto shrink-0">
-                      {TENT_BY_ID[s.tent_id]?.name ?? s.tent_id} · {Number(s.guests ?? 0)} gäster
-                    </span>
-                  </div>
-                ))}
+                {model.upcoming.map((s) => {
+                  const manageUrl = stayboostBookingAdminUrl((s.raw as { stayboost_id?: unknown } | null)?.stayboost_id);
+                  return (
+                    <div key={`${s.booking_number}|${s.tent_id}`} className="flex items-center gap-2 text-xs">
+                      <span className="w-20 shrink-0 font-medium capitalize">{svDay(s.checkin_date)}</span>
+                      <span className="truncate">{s.guest_name ?? "Gäst"}</span>
+                      <span className="text-muted-foreground ml-auto shrink-0">
+                        {TENT_BY_ID[s.tent_id]?.name ?? s.tent_id} · {Number(s.guests ?? 0)} gäster
+                      </span>
+                      {manageUrl ? (
+                        <a
+                          href={manageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="-my-1 shrink-0 rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                          aria-label={`Hantera bokningen för ${s.guest_name ?? "gästen"} i StayBoost`}
+                          title="Hantera i StayBoost"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="w-[22px] shrink-0" aria-hidden />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             )}
             {model.unstaffed.length > 0 && (
@@ -400,7 +425,7 @@ export function OperationsOverview() {
       {/* Snabblänkar */}
       <div className="flex flex-wrap gap-2">
         <Button asChild variant="outline" size="sm"><Link to="/stad"><Sparkles className="mr-1.5 h-3.5 w-3.5" /> Städportal</Link></Button>
-        <Button asChild variant="outline" size="sm"><Link to="/admin/bookings"><CalendarDays className="mr-1.5 h-3.5 w-3.5" /> Bokningar & import</Link></Button>
+        <Button asChild variant="outline" size="sm"><Link to="/admin/bookings"><CalendarDays className="mr-1.5 h-3.5 w-3.5" /> Bokningar</Link></Button>
         <Button asChild variant="outline" size="sm"><Link to="/admin/addon-orders"><Wallet className="mr-1.5 h-3.5 w-3.5" /> Tillvalsordrar</Link></Button>
         <Button asChild variant="outline" size="sm"><Link to="/admin/checkins"><LogIn className="mr-1.5 h-3.5 w-3.5" /> Incheckningar</Link></Button>
       </div>

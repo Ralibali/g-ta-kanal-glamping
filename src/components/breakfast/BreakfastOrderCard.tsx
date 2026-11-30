@@ -46,7 +46,7 @@ export function BreakfastOrderCard({ order, onDeliver }: { order: BreakfastOrder
             <div><div className="text-xs uppercase tracking-wide text-muted-foreground">Leverera detta datum</div><div className="text-3xl font-bold">{order.quantity}</div></div>
           </div>
           <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
-            {order.csvQuantity > 0 && <Badge variant="outline">Sirvoy CSV: {order.csvQuantity}</Badge>}
+            {order.csvQuantity > 0 && <Badge variant="outline">Bokning: {order.csvQuantity}</Badge>}
             {order.addonQuantity > 0 && <Badge variant="outline">Webbtillägg: {order.addonQuantity}</Badge>}
           </div>
         </div>

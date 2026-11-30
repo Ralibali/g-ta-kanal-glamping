@@ -7,7 +7,6 @@ import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, Shi
 import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
 import { LanguageProvider, type Lang } from "@/i18n/LanguageContext";
-import { bookingConfig } from "@/lib/booking-provider";
 import heroImg from "@/assets/glamping-sunset.jpg";
 import editorialA from "@/assets/glamping-exterior-deck.jpg";
 import editorialB from "@/assets/glamping-interior-beds.jpg";
@@ -522,8 +521,8 @@ const Benefits = ({ t }: { t: Copy }) => {
           {t.benefits.map((it, i) => (
             <div key={it.title} className="border-t pt-6" style={{ borderColor: `${PALETTE.primary}33` }}>
               <div style={{ color: PALETTE.primary }} className="mb-4">{icons[i]}</div>
-              <h3 className="text-2xl mb-2">{bookingConfig.provider === "stayboost" ? (it.stayboost?.title ?? it.title) : it.title}</h3>
-              <p className="text-[15px] leading-relaxed" style={{ color: "#3a4a3d" }}>{bookingConfig.provider === "stayboost" ? (it.stayboost?.text ?? it.text) : it.text}</p>
+              <h3 className="text-2xl mb-2">{it.stayboost?.title ?? it.title}</h3>
+              <p className="text-[15px] leading-relaxed" style={{ color: "#3a4a3d" }}>{it.stayboost?.text ?? it.text}</p>
             </div>
           ))}
         </div>
@@ -604,7 +603,7 @@ const FAQ = ({ t }: { t: Copy }) => {
         <div className="divide-y" style={{ borderColor: `${PALETTE.primary}33` }}>
           {t.faqs.map(f => <details key={f.q} className="border-b py-5">
             <summary className="cursor-pointer font-serif text-xl">{f.q}</summary>
-            <p className="pt-4 leading-relaxed">{bookingConfig.provider === "stayboost" ? (f.stayboostAnswer ?? f.a) : f.a}</p>
+            <p className="pt-4 leading-relaxed">{f.stayboostAnswer ?? f.a}</p>
           </details>)}
         </div>
 

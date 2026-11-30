@@ -1,26 +1,8 @@
-import { useEffect, useRef, useState } from "react";
 import { useLang, t } from "@/i18n/LanguageContext";
-import { Calendar, ChevronDown } from "lucide-react";
-import { trackEvent } from "@/lib/analytics";
-import { bookingConfig } from "@/lib/booking-provider";
 import BookingWidget from "./BookingWidget";
 
 const BookingSection = () => {
   const lang = useLang();
-  const usesSirvoy = bookingConfig.provider === "sirvoy";
-  const availabilityRef = useRef<HTMLDivElement>(null);
-  const [showAvailability, setShowAvailability] = useState(false);
-
-  useEffect(() => {
-    if (usesSirvoy && showAvailability && availabilityRef.current && !availabilityRef.current.querySelector("script")) {
-      const script = document.createElement("script");
-      script.async = true;
-      script.setAttribute("data-form-id", "9482eece181add59");
-      script.setAttribute("data-widget", "calendar");
-      script.src = "https://secured.sirvoy.com/widget/sirvoy.js";
-      availabilityRef.current.appendChild(script);
-    }
-  }, [showAvailability, usesSirvoy]);
 
   return (
     <section id="boka" className="py-20 md:py-28 bg-primary">
@@ -37,11 +19,7 @@ const BookingSection = () => {
           </p>
         </div>
 
-        <div className="bg-card text-foreground rounded-2xl p-6 shadow-2xl">
-          <BookingWidget />
-        </div>
-
-
+        <BookingWidget />
 
         <p className="text-center text-primary-foreground/70 text-sm mt-4">
           {t(lang, "Läs om ändring, avbokning och tider för din vistelse.", "Check the terms for changes, cancellations and arrival times.", "Hier finden Sie die Bedingungen für Änderungen, Stornierungen und Anreise.")}{" "}
@@ -49,46 +27,12 @@ const BookingSection = () => {
 
         </p>
 
-        {usesSirvoy && <div className="text-center mt-6">
-          <button
-            type="button"
-            onClick={() => {
-              setShowAvailability((v) => {
-                const next = !v;
-                if (next) {
-                  trackEvent("Booking Search", {
-                    product_category: "booking",
-                    language: lang,
-                    source: "availability_calendar",
-                  });
-                }
-                return next;
-              });
-            }}
-            className="inline-flex items-center gap-2 text-primary-foreground/90 hover:text-primary-foreground underline-offset-4 hover:underline font-medium"
-          >
-            <Calendar className="h-4 w-4" />
-            {showAvailability
-              ? t(lang, "Dölj tillgänglighet", "Hide availability", "Kalender schließen")
-              : t(lang, "Visa tillgänglighet", "Show availability", "Verfügbarkeit anzeigen")}
-            <ChevronDown className={`h-4 w-4 transition-transform ${showAvailability ? "rotate-180" : ""}`} />
-          </button>
-        </div>}
-
-        {usesSirvoy && showAvailability && (
-          <div className="mt-6">
-            <div ref={availabilityRef} className="bg-card rounded-2xl p-6 md:p-8 shadow-2xl min-h-[300px]" />
-          </div>
-        )}
-
         <div className="text-center mt-10">
           <a href="#hantera-bokning" className="inline-block border-2 border-primary-foreground/40 text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary-foreground/10 transition-colors">
             {t(lang, "Hantera din bokning", "Manage your booking", "Buchung verwalten")}
           </a>
           <p className="text-primary-foreground/40 text-sm mt-3">
-            {usesSirvoy
-              ? t(lang, "Ändra, avboka eller se detaljer för en befintlig bokning", "Change, cancel or view details of an existing booking", "Buchungsdetails ansehen, ändern oder stornieren")
-              : t(lang, "Hitta dina bokningsuppgifter och kontakta oss", "Find your booking details and contact us", "Buchungsdetails finden und Kontakt aufnehmen")}
+            {t(lang, "Hitta dina bokningsuppgifter och kontakta oss", "Find your booking details and contact us", "Buchungsdetails finden und Kontakt aufnehmen")}
           </p>
         </div>
       </div>
