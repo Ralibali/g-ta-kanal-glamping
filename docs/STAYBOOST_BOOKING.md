@@ -76,6 +76,14 @@ guests in, edits, takes payment or cancels. **Ny bokning** opens StayBoost's for
 for phone and drop-in bookings (`?create=true`). A logged-out host logs in first
 and lands on the booking.
 
+## Check-in
+
+When a guest checks in on this website, `send-checkin-welcome` also tells
+StayBoost (`operations-checkin`, with `STAYBOOST_FEED_TOKEN`). StayBoost then marks
+the stays as checked in, but only confirmed stays that include today and are still
+expected, so the host's own choices are never overwritten. The admin dashboard's
+**Dagens gäster** shows the time of each guest's check-in.
+
 ## Guest access on the Glamping site
 
 Deploy migration `20261130001500_guest_access_details.sql` and the updated `send-checkin-welcome` and `record-purchase` functions to the Glamping backend. Rotate previously published tent and SUP lock codes at the locks and change the guest Wi-Fi password. Enter each tent's replacement details in **Admin → Inställningar → Lås och wifi för tältet**. Give the SUP code directly to the renter once the payment has been verified.
