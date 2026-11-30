@@ -1,18 +1,12 @@
-import { useEffect } from "react";
+import PageHead from "@/components/SiteMetaManager";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const BookingTerms = () => {
-  useEffect(() => {
-    document.title = "Bokningsvillkor – Bergs Slussar Glamping";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute("content", "Läs våra bokningsvillkor för glamping vid Bergs Slussar. Information om avbokning, incheckning, utcheckning och ordningsregler.");
-    }
-  }, []);
 
   return (
     <div className="min-h-screen bg-background">
+      <PageHead title="Bokningsvillkor" description="Villkor för din vistelse vid Bergs slussar. Läs om betalning, avbokning, incheckning, utcheckning och vad som ingår i boendet." />
       {/* Header */}
       <div className="bg-primary text-primary-foreground py-16">
         <div className="container max-w-3xl">
@@ -21,7 +15,7 @@ const BookingTerms = () => {
             Tillbaka till startsidan
           </Link>
           <h1 className="font-serif text-3xl md:text-4xl font-bold">Bokningsvillkor</h1>
-          <p className="text-primary-foreground/70 mt-2">Bergs Slussar Glamping – GoGlamping Sweden</p>
+          <p className="text-primary-foreground/70 mt-2">Bergs Slussar Glamping</p>
         </div>
       </div>
 
@@ -97,6 +91,12 @@ const BookingTerms = () => {
             <li>Bergs Slussar Glamping ansvarar inte för förlust eller stöld av personliga tillhörigheter.</li>
             <li>Vid force majeure (naturkatastrofer, myndighetsförbud etc.) erbjuds ombokning eller full återbetalning.</li>
           </ul>
+        </section>
+
+        <section>
+          <h2 className="font-serif text-xl font-bold mb-3">Hitta uppgifterna för just din bokning</h2>
+          <p className="text-muted-foreground leading-relaxed">Datum, antal gäster, bokat tält och de tillval du har valt står i bekräftelsen. Läs igenom den när du har bokat. Om ni reser i flera sällskap med olika bokningsnummer, kontrollera uppgifterna för varje bokning så att alla vet var de ska bo och vilka måltider de har beställt.</p>
+          <p className="mt-3 text-muted-foreground leading-relaxed">Den personliga informationen inför ankomst skickas separat. Spara meddelandet så att du kan hitta det på resan. För frågor om att ta sig till tältet, parkera eller packa finns guiden <Link to="/blogg/infor-din-vistelse" className="underline">Inför din vistelse</Link>. Behöver du hjälp att hitta en bekräftelse, använd vår <Link to="/kontakt" className="underline">kontaktsida</Link> och ange datumet du planerar att komma.</p>
         </section>
 
         {/* Kontakt */}

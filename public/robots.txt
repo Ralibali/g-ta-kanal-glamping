@@ -1,20 +1,5 @@
 User-agent: *
 Allow: /
 
-# Interna verktyg och personliga gästlänkar
-Disallow: /admin
-Disallow: /stad
-Disallow: /cleaning
-Disallow: /jobb
-Disallow: /frukost
-Disallow: /breakfast
-Disallow: /checkin
-Disallow: /checka-in
-Disallow: /chat
-Disallow: /unsubscribe
-Disallow: /stay/
-Disallow: /under-vistelsen
-Disallow: /during-your-stay
-Disallow: /s/
-
+# Gästadresser måste kunna läsas för att noindex ska få effekt.
 Sitemap: https://goglampingsweden.se/sitemap.xml

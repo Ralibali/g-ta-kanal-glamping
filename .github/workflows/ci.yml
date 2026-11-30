@@ -12,6 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -29,3 +33,6 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      - name: Check public HTML and redirects
+        run: bun run test:seo

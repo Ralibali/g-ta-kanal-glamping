@@ -1,5 +1,6 @@
+import { GuestAccess } from "@/components/GuestAccess";
 import { useEffect, useState } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link, useLocation } from "react-router-dom";
 import { CheckCircle, MapPin, KeyRound, ArrowRight, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -10,11 +11,6 @@ const VALID_TENT_IDS: TentId[] = ["sjobris", "naturkarnan", "lugnetsyta"];
 
 const TENT_NO: Record<TentId, number> = { sjobris: 1, naturkarnan: 2, lugnetsyta: 3 };
 
-const LOCK_CODES: Record<TentId, string> = {
-  sjobris: "2018",
-  naturkarnan: "2018",
-  lugnetsyta: "2026",
-};
 
 const TENT_INFO: Record<Lang, Record<TentId, { name: string; position: string; directions: string }>> = {
   sv: {
@@ -73,7 +69,7 @@ const TENT_INFO: Record<Lang, Record<TentId, { name: string; position: string; d
 const T: Record<Lang, Record<string, string>> = {
   sv: {
     done: "Incheckning klar!",
-    subtitle: "Här är ditt tält och din låskod.",
+    subtitle: "Här hittar du ditt tält.",
     tentWord: "Tält",
     tents: "Dina tält",
     position: "Placering",
@@ -87,7 +83,7 @@ const T: Record<Lang, Record<string, string>> = {
   },
   en: {
     done: "Check-in complete!",
-    subtitle: "Here is your tent and your lock code.",
+    subtitle: "Here are your tent directions.",
     tentWord: "Tent",
     tents: "Your tents",
     position: "Location",
@@ -101,7 +97,7 @@ const T: Record<Lang, Record<string, string>> = {
   },
   de: {
     done: "Check-in abgeschlossen!",
-    subtitle: "Hier sind Ihr Zelt und Ihr Schlosscode.",
+    subtitle: "So finden Sie Ihr Zelt.",
     tentWord: "Zelt",
     tents: "Ihre Zelte",
     position: "Lage",
@@ -117,12 +113,13 @@ const T: Record<Lang, Record<string, string>> = {
 
 const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
   const [params] = useSearchParams();
+  const { state } = useLocation();
 
   const langParam = (params.get("lang") ?? "") as Lang;
   const lang: Lang = ["sv", "en", "de"].includes(langParam) ? langParam : initialLang;
   const t = T[lang];
 
-  const urlTents = (params.get("tents") ?? "")
+  const urlTents = (Array.isArray(state?.tents) ? state.tents.join(",") : params.get("tents") ?? "")
     .split(",")
     .map((s) => s.trim())
     .filter((s): s is TentId => VALID_TENT_IDS.includes(s as TentId));
@@ -166,9 +163,6 @@ const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
       </div>
     );
   }
-
-  const codes = Array.from(new Set(tents.map((tid) => LOCK_CODES[tid])));
-  const sameCode = codes.length === 1;
 
   return (
     <div className="min-h-screen bg-primary px-4 py-10">
@@ -214,28 +208,11 @@ const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
               </p>
               <p className="text-xs text-muted-foreground mt-2">{t.signHint}</p>
 
-              {/* Lock code */}
-              <div className="mt-5 rounded-2xl bg-primary px-6 py-7 text-center">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <KeyRound className="text-accent" size={16} />
-                  <p className="text-[11px] uppercase tracking-[0.25em] text-primary-foreground/80">
-                    {t.lockCode}
-                  </p>
-                </div>
-                <p className="font-mono text-6xl font-bold text-primary-foreground tracking-[0.25em]">
-                  {LOCK_CODES[tid]}
-                </p>
-              </div>
             </div>
           ))}
         </div>
 
-        {tents.length > 1 && (
-          <p className="text-primary-foreground/70 text-xs text-center mt-4">
-            {sameCode ? t.sameCode : t.ownCode}
-          </p>
-        )}
-
+        <div className="mt-4 rounded-xl bg-card p-5"><GuestAccess lang={lang} /></div>
         <div className="mt-6 space-y-3">
           <Link
             to={stayPath}

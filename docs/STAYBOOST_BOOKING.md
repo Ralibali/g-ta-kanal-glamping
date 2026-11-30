@@ -51,3 +51,9 @@ Rolling back to Sirvoy is another inventory cutover: reconcile any bookings acce
 ## Evidence, 5 October 2026
 
 Before this change the connected website source was `7039b3fc20480d4ca79c052a2d60f1b24eacd641` in `Ralibali/g-ta-kanal-glamping`, and the public bundle used Sirvoy form `9482eece181add59`. The public StayBoost booking bundle contained the embed protocol but its configured Glamping slug was compiled as `undefined`. These observations are not a completed cutover or payment verification.
+
+## Guest access on the Glamping site
+
+Deploy migration `20261130001500_guest_access_details.sql` and the updated `send-checkin-welcome` and `record-purchase` functions to the Glamping backend. Rotate previously published tent and SUP lock codes at the locks and change the guest Wi-Fi password. Enter each tent's replacement details in **Admin → Inställningar → Lås och wifi för tältet**. Give the SUP code directly to the renter once the payment has been verified.
+
+The private guest link sent to the booking's phone displays the assigned tent's details during its stay window in Stockholm time. Before arrival, after checkout, or when no codes have been entered, guests see the host's contact information. Legacy check-in links continue to work while Sirvoy is active and redirect to the booking page after the StayBoost switch.

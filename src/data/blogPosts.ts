@@ -1,3 +1,6 @@
+import entrancePhoto from "@/assets/img_9376.webp";
+import pathPhoto from "@/assets/img_9374.webp";
+import eveningPhoto from "@/assets/img_9375.webp";
 import editorialArticles from '../content/editorial/articles.json';
 import glampingSunset from "@/assets/glamping-sunset.jpg";
 import glampingExterior from "@/assets/glamping-exterior-deck.jpg";
@@ -14,8 +17,11 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   date: string;
+  updated?: string;
   readTime: string;
   heroImage: string;
+  heroAlt?: string;
+  imageAlts?: string[];
   content: string;
   images: string[];
   metaDescription: string;
@@ -231,7 +237,7 @@ Men det fungerar lika bra för en grupp vänner som vill umgås på ett annat s�
 
 En av de största fördelarna med glamping är hur lite ni behöver tänka på inför resan. Sängarna är bäddade. Sänglinne och handdukar finns. El, värme, fläkt och minikylskåp är på plats. Kaffe och te står framme. Servicehuset ligger nära.
 
-Det betyder att ni kan packa en liten väska, kasta in den i bilen och åka. Mer om vad som ingår finns på sidan om [övernattning vid Bergs Slussar](/overnattning-bergs-slussar).
+Det betyder att ni kan packa en liten väska, kasta in den i bilen och åka. Mer om vad som ingår finns på sidan om [övernattning vid Bergs Slussar](/boende-bergs-slussar).
 
 ## När är bäst att åka
 
@@ -360,7 +366,7 @@ Ett glamping-tält hos oss vid Bergs Slussar är inte en traditionell tältplats
 - **Fläkt** – för varma sommardagar.
 - **Kaffe, te och en flaska vatten** – framställda när du kommer.
 
-Servicehuset med dusch och toalett ligger ungefär hundrafemtio meter bort. Mer detaljer finns på sidan om [övernattning vid Bergs Slussar](/overnattning-bergs-slussar).
+Servicehuset med dusch och toalett ligger ungefär hundrafemtio meter bort. Mer detaljer finns på sidan om [övernattning vid Bergs Slussar](/boende-bergs-slussar).
 
 ## Vad camping kräver av dig
 
@@ -524,6 +530,14 @@ Oavsett om du planerar en romantisk weekend, ett äventyr med barnen eller en av
 
 Området kring Bergs Slussar erbjuder dessutom massor av aktiviteter: vandring, cykling, fiske och kulturhistoriska upplevelser. Linköping ligger bara en kort bilresa bort om du vill kombinera naturupplevelsen med ett stadsbesök.
 
+## Välj stopp längs kanalen
+
+Med en natt i Berg kan du lägga cykelturen före ankomsten och gå längs vattnet efter middagen. Går du mot Roxen får du en backe på väg tillbaka. Åt andra hållet kan du följa dragvägen mot Ljungsbro i din egen takt. I [guiden till slussområdet](/blogg/bergs-slussar-guide) finns förslag för både en kort promenad och en längre utflykt.
+
+## Praktiskt för dig som reser lätt
+
+Handdukar och sänglinne finns i tältet. Lämna därför sovsäcken hemma och använd platsen i väskan till ett ombyte och en jacka för regn eller sval vind. Kommer du med buss är det bra att kontrollera hemresans hållplats och avgång redan vid bokningen. Om du vill äta ute efter ankomst, kontrollera öppettiden innan du lämnar stan. Den kan skilja mellan vardag och helg.
+
 ## Boka din glampingupplevelse
 
 Säsongen är begränsad och platserna fylls snabbt. Om du drömmer om en natt under stjärnorna – fast med en riktig madrass under ryggen – är det dags att boka. Vi ser fram emot att välkomna dig till Bergs Slussar.
@@ -531,43 +545,44 @@ Säsongen är begränsad och platserna fylls snabbt. Om du drömmer om en natt u
   },
   {
     slug: "bergs-slussar-guide",
-    title: "Bergs Slussar – din kompletta guide till Göta kanals pärla",
-    excerpt:
-      "Bergs Slussar är en av Göta kanals mest imponerande platser. Med sju sammanhängande slussar, fantastisk natur och ett rikt kulturarv är det ett besöksmål du inte vill missa.",
+    title: "Bergs slussar – guide till slussning, parkering och mat",
+    excerpt: "Följ en båt från Roxen till gästhamnen, hitta besöksparkeringen och välj en promenad som passar tiden du har.",
     date: "2025-05-20",
-    readTime: "5 min",
-    heroImage: glampingView,
-    metaDescription:
-      "Guide till Bergs Slussar vid Göta kanal. Sju slussar, historia, aktiviteter och glamping i Östergötland nära Linköping. Allt du behöver veta.",
-    images: [glampingNight, glampingPersonDeck],
+    updated: "2026-11-30",
+    readTime: "4 min",
+    heroImage: entrancePhoto,
+    heroAlt: "Gångvägen till tälten vid Oscars sluss i Berg",
+    metaDescription: "Besök Bergs slussar. Se varför området har elva slussar, hur lång tid en båt tar genom trappan och var du kan parkera, äta och promenera.",
+    images: [pathPhoto, eveningPhoto],
+    imageAlts: ["Stigen genom ängen till glampingen", "Kvällsljus över kanalen sett från tältområdet"],
     content: `
-## Sju slussar – ett ingenjörskonstverk
+## Hur många slussar finns i Berg?
 
-Bergs Slussar, beläget strax utanför Linköping i Vreta Kloster, är en av de mest spektakulära platserna längs hela Göta kanal. Här finns sju sammanhängande slussar som lyfter båtarna hela elva meter – ett imponerande ingenjörskonstverk från tidigt 1800-tal som fortfarande fungerar precis som det var tänkt.
+Berg har elva slussar. De sju som sitter ihop nere vid sjön Roxen heter Carl Johans slusstrappa. Längre västerut ligger Oscars och Bergs dubbelslussar med två kammare vardera. Det är därför du kan läsa både sju och elva på skyltar och kartor. De sju stegen i trappan tar båtarna ungefär 19 meter upp eller ner. Genom hela området skiljer det närmare 29 meter i vattennivå.
 
-Att stå vid slussarna och se en båt sakta lyftas uppåt, steg för steg, är en upplevelse i sig. Det är fascinerande teknik och samtidigt otroligt avkopplande att betrakta.
+## Hur lång tid tar slussningen för en båt?
 
-## Historia och kulturarv
+Avsätt drygt en timme om du vill följa en båt genom hela Carl Johans trappa. Det är ett riktmärke. Trafik, båtarnas storlek och väntan på mötande båtar påverkar tiden. Har du bara en kort stund, välj en kammare där en båt är på väg in och stanna tills nästa port öppnas. Då hinner du se hela förändringen i vattennivå.
 
-Göta kanal började byggas 1810 under ledning av Baltzar von Platen, och Bergs Slussar stod klara 1823. Kanalen kallades för "Sveriges största byggnadsverk" och sysselsatte tiotusentals arbetare under byggtiden.
+En lugn morgon eller kväll passar bra för en promenad. Vill du se båtar är den bästa tiden i stället när det faktiskt är trafik. Under för- och eftersäsong skiljer sig tiderna från sommaren. Kontrollera [Göta kanalbolagets information om slussning](https://www.gotakanal.se/sv/se-gora/titta-pa-slussning) inför besöket.
 
-Idag är Bergs Slussar ett levande kulturminne. Här kan du vandra längs dragvägarna där hästar en gång drog båtar, besöka det charmiga kaféet vid slussarna eller bara sitta och njuta av atmosfären vid vattnet.
+## Parkering, buss och sista biten
 
-## Vad finns att göra vid Bergs Slussar?
+Använd de skyltade besöksparkeringarna vid Bergs gästhamn och slussområde. Läs avgiften och sluttiden på plats, särskilt om du tänker lämna bilen över natten. Från parkeringen går du till gästhamnsbassängen där du kan välja väg mot sjön eller upp längs kanalen. Att vistas vid slussarna kräver ingen båtbiljett. Med kollektivtrafik söker du en resa till Bergs slussar hos Östgötatrafiken. Här finns [vägbeskrivningen från Linköping](/glamping-linkoping).
 
-Förutom att beundra själva slussarna finns det massor att göra i området:
+## Var kan man äta eller fika?
 
-- **Vandring och cykling** – Göta kanal-leden erbjuder vackra vandringsstigar och cykelleder längs kanalens sträckning
-- **Fiske** – Sjön Roxen, som ligger alldeles intill, är känd för sitt fina fiske med gädda, abborre och gös
-- **Kanalbåtar** – Under sommaren kan du åka med på en nostalgisk tur med kanalbåt
-- **Vreta Klosters kyrka** – En av Sveriges äldsta klosterkyrkor ligger bara några minuter bort
-- **Linköping** – Domkyrkan, Gamla Linköping och Flygvapenmuseum nås på under tjugo minuter med bil
+Vid gästhamnen finns Bergs Slussars vandrarhems café och bistro. Vid Loggvägen ligger Food Truck Corner med sittplatser under tak. Kontrollera öppettider för rätt dag hos [vandrarhemmet](https://www.bergsslussar.com/) eller se [Visit Linköpings information om Food Truck Corner](https://visitlinkoping.se/ata-dricka/food-truck-corner/). Utbudet varierar över säsongen. Med egen matsäck kan du fortsätta ner mot Roxen och stanna när det passar.
 
-## Bo vid Bergs Slussar
+## Två promenader med olika tempo
 
-Om du vill uppleva Bergs Slussar på riktigt räcker det inte med ett dagsbesök. Att vakna upp här, med morgondimman över ängarna och tystnaden som bara bryts av fågelkvitter, är något alldeles speciellt.
+För en kort tur, börja vid bassängen och följ trappan ner till Roxen. På vägen tillbaka får du utsikt över de olika vattennivåerna. Med barn kan en enda slussport vara ett bättre mål än sjön. Stanna gärna en stund och låt barnen gissa åt vilket håll vattnet ska röra sig när nästa båt kommer.
 
-Vår glamping ligger i direkt anslutning till slussområdet. Du sover i ombonade tält med riktiga sängar, har tillgång till servicehus och kan njuta av platsen när dagsbesökarna har åkt hem. Det är då magin verkligen infinner sig.
+För mer cykling eller en längre promenad följer du dragvägen västerut mot Ljungsbro. Håll till sidan när du stannar för att fotografera så att cyklar och gående kommer förbi. [Göta kanalledens etapp mellan Berg och Borensberg](https://www.gotakanal.se/sv/tour/goeta-kanalleden-etapp-5-borensberg-berg_801997277) hjälper dig välja en vändpunkt innan ni ger er av.
+
+## Stanna när dagsbesökarna åker hem
+
+Våra glampingtält står vid Oscars sluss en kort promenad från gästhamnen. På sidan om [boende vid Bergs slussar](/boende-bergs-slussar) ser du hur många som ryms, var duschen finns och vad som ingår. I [direktbokningen](/boka) hittar du datum och pris för just din natt.
     `,
   },
   {

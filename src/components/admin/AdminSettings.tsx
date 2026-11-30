@@ -1,3 +1,4 @@
+import { TentAccessSettings } from "./TentAccessSettings";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ export const AdminSettings = () => {
         <p className="text-muted-foreground mt-1">Generella inställningar för hemsidan</p>
       </div>
 
+      <TentAccessSettings />
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Globe className="h-4 w-4" /> Webbplats</CardTitle>
@@ -53,7 +55,7 @@ export const AdminSettings = () => {
           <div className="space-y-2">
             <Label>Google Search Console</Label>
             <div className="flex items-center gap-2">
-              <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Verifierad</span>
+              <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Verifieringstagg</span>
               <span className="text-xs text-muted-foreground">TyB3XoBEw128FkpGKG1o4Wrq_GNjZYEXBTKj7oM02rU</span>
             </div>
           </div>

@@ -10,7 +10,8 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import ChatWidget from "@/components/ChatWidget";
 import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/glamping-sunset.jpg";
-import { lockCodeFor } from "@/cleaning/config";
+import { GuestAccess } from "@/components/GuestAccess";
+import { useSearchParams } from "react-router-dom";
 
 const SWISH = "1230628289";
 const LATE_CHECKOUT_URL = `https://app.swish.nu/1/p/sw/?sw=${SWISH}&amt=399&cur=SEK&msg=${encodeURIComponent("Sen utcheckning")}&src=qr`;
@@ -36,6 +37,8 @@ interface UnderVistelsenProps {
 }
 
 export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenProps = {}) {
+  const [query] = useSearchParams();
+  const guestToken = query.get("t") || query.get("token");
   const [lang, setLang] = useState<UvLang>(initialLang);
   // Existing copy is Swedish/English only; DE currently falls back to English wording.
   const isSv = lang === "sv";
@@ -56,13 +59,13 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
 
   // Personalize via ?t=<public_token>
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const token = params.get("t") || params.get("token");
-    if (!token) return;
+    let active = true;
+    setPersonal(null);
+    if (!guestToken) return;
     (async () => {
       try {
-        const { data, error } = await supabase.rpc("get_stay_by_token", { p_token: token });
-        if (error || !data) return;
+        const { data, error } = await supabase.rpc("get_stay_by_token", { p_token: guestToken });
+        if (!active || error || !data) return;
         const booking = (data as any).booking;
         if (!booking) return;
         const tentIds: string[] = Array.isArray(booking.tent_ids) && booking.tent_ids.length > 0
@@ -85,8 +88,8 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
         console.error("personalize failed", e);
       }
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    return () => { active = false; };
+  }, [guestToken, initialLang]);
 
 
   // På desktop: QR-kod som gästen scannar med mobilen — öppnar Swish förifylld
@@ -113,7 +116,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
         body: { kind: "late_checkout", quantity: 1, public_token: token },
       }).catch(() => {});
     } catch {}
-    toast.success(isSv ? "Tack! Sen utcheckning bokad." : "Thanks! Late check-out booked.");
+    toast.info(isSv ? "Värden bekräftar sen utcheckning efter betalning." : "The host confirms late check-out after payment.");
     window.open(LATE_CHECKOUT_URL, "_blank", "noopener,noreferrer");
   };
 
@@ -336,23 +339,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
                 {t.lockCode}
               </div>
-              {(() => {
-                const ids = personal?.tentIds && personal.tentIds.length > 0 ? personal.tentIds : [];
-                const codes = Array.from(new Set(ids.map((id) => lockCodeFor(id))));
-                if (ids.length === 0 || codes.length === 1) {
-                  return <div className="font-mono text-2xl tracking-widest text-foreground mt-0.5">{codes[0] ?? "2018"}</div>;
-                }
-                return (
-                  <div className="mt-0.5 space-y-1">
-                    {ids.map((id) => (
-                      <div key={id} className="flex items-center justify-between gap-3">
-                        <span className="text-sm text-muted-foreground">{TENT_NAMES[id] || id}</span>
-                        <span className="font-mono text-2xl tracking-widest text-foreground">{lockCodeFor(id)}</span>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })()}
+              <GuestAccess key={guestToken} token={guestToken} lang={lang} />
             </div>
           </CardContent>
         </Card>

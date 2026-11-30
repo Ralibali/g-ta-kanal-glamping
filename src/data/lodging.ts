@@ -1,0 +1,30 @@
+import type { Lang } from "@/i18n/LanguageContext";
+
+export const siteOrigin = "https://goglampingsweden.se";
+export const brand = "Bergs Slussar Glamping";
+export const nightlyRate = 1595;
+export const rate = (lang: Lang = "sv") => new Intl.NumberFormat(
+  { sv: "sv-SE", en: "en-GB", de: "de-DE" }[lang],
+).format(nightlyRate);
+export const homeUrl = (lang: Lang) => lang === "sv" ? "/" : "/" + lang;
+export const bookUrl = (lang: Lang) => lang === "sv" ? "/boka" : "/" + lang + "/boka";
+
+// Destination Göta kanal's location for the glamping site at Oscars slussar.
+export const geo = { latitude: 58.4856051, longitude: 15.5305586 };
+export const mapQuery = geo.latitude + "," + geo.longitude;
+export const mapUrl = "https://maps.google.com/?q=" + mapQuery;
+export const reviewsUrl = "https://www.trustindex.io/reviews/goglampingsweden.se";
+export const rating = { value: 4.6, count: 49 };
+
+export const lodgingSchema = {
+  "@context": "https://schema.org", "@type": "LodgingBusiness", "@id": siteOrigin + "/#lodging",
+  name: brand, alternateName: "Go Glamping Sweden", url: siteOrigin + "/",
+  parentOrganization: { "@type": "Organization", name: "Aurora Media AB" },
+  address: { "@type": "PostalAddress", streetAddress: "Oscars Slussar 2", postalCode: "590 77", addressLocality: "Vreta Kloster", addressRegion: "Östergötland", addressCountry: "SE" },
+  geo: { "@type": "GeoCoordinates", ...geo }, hasMap: mapUrl,
+  priceRange: "SEK " + nightlyRate + "+", currenciesAccepted: "SEK",
+  checkinTime: "15:00", checkoutTime: "11:00", email: "info@auroramedia.se",
+  image: siteOrigin + "/og-image.jpg",
+  aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, reviewCount: rating.count, bestRating: 5, url: reviewsUrl },
+  sameAs: ["https://www.instagram.com/bergsslussar.glamping/", "https://www.facebook.com/goglampingsweden"],
+};

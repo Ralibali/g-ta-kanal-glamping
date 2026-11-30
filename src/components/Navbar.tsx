@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Leaf } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useLang, type Lang } from "@/i18n/LanguageContext";
 
-const Navbar = () => {
+const Navbar = ({ solid = false }: { solid?: boolean }) => {
   const lang = useLang();
-  const navigate = useNavigate();
-  const [scrolled, setScrolled] = useState(false);
+  const [pastTop, setScrolled] = useState(false);
+  const scrolled = solid || pastTop;
   const [menuOpen, setMenuOpen] = useState(false);
 
   const homePath = lang === "en" ? "/en" : lang === "de" ? "/de" : "/";
@@ -35,7 +35,7 @@ const Navbar = () => {
         { label: "Hitta hit", href: sectionHref("kontakt") },
       ];
 
-  const openChat = () => window.dispatchEvent(new CustomEvent("open-chat"));
+
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -45,9 +45,8 @@ const Navbar = () => {
   }, []);
 
   const pickLang = (target: Lang) => {
-    localStorage.setItem("lang-choice", target);
+    try { localStorage.setItem("lang-choice", target); } catch { /* URL works without storage. */ }
     setMenuOpen(false);
-    navigate(target === "en" ? "/en" : target === "de" ? "/de" : "/");
   };
 
   const LANGS: Lang[] = ["sv", "en", "de"];
@@ -91,28 +90,23 @@ const Navbar = () => {
             }`}
           >
             {LANGS.map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => pickLang(l)}
-                aria-pressed={lang === l}
+              <a key={l} href={l === "sv" ? "/" : "/" + l} hrefLang={l}
+                onClick={() => pickLang(l)} aria-current={lang === l ? "page" : undefined}
                 className={`px-2 py-0.5 rounded-full transition-colors ${
                   lang === l
                     ? scrolled ? "bg-primary text-primary-foreground" : "bg-white text-primary"
                     : "opacity-70 hover:opacity-100"
                 }`}
-              >{l}</button>
+              >{l}</a>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={openChat}
+          <a href="/kontakt"
             className={`text-sm font-medium transition-all hover:opacity-80 ${
               scrolled ? "text-foreground" : "text-white/90"
             }`}
           >
             {contactLabel}
-          </button>
+          </a>
           <motion.a
             href={bookingPath}
             whileHover={{ scale: 1.02 }}
@@ -132,17 +126,14 @@ const Navbar = () => {
             }`}
           >
             {LANGS.map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => pickLang(l)}
-                aria-pressed={lang === l}
+              <a key={l} href={l === "sv" ? "/" : "/" + l} hrefLang={l}
+                onClick={() => pickLang(l)} aria-current={lang === l ? "page" : undefined}
                 className={`px-1.5 py-0.5 rounded-full transition-colors ${
                   lang === l
                     ? scrolled ? "bg-primary text-primary-foreground" : "bg-white text-primary"
                     : "opacity-70"
                 }`}
-              >{l}</button>
+              >{l}</a>
             ))}
           </div>
           <button
@@ -177,16 +168,7 @@ const Navbar = () => {
                 {link.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                openChat();
-              }}
-              className="text-foreground text-lg font-medium py-2 border-b border-border/50 text-left"
-            >
-              {contactLabel}
-            </button>
+            <a href="/kontakt" className="text-foreground text-lg font-medium py-2 border-b border-border/50 text-left">{contactLabel}</a>
             <a
               href={bookingPath}
               onClick={() => setMenuOpen(false)}

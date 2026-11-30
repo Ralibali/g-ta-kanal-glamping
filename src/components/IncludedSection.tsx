@@ -29,14 +29,14 @@ const IncludedSection = () => {
     <section className="py-20 md:py-28 bg-sand">
       <div className="container max-w-4xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            {lang === "en" ? "Always included in the price" : "Vad som ingår i glamping-priset"}
+            {lang === "en" ? "Always included in the price" : "Vad som ingår"}
           </h2>
         </motion.div>
 
@@ -44,7 +44,7 @@ const IncludedSection = () => {
           {items.map((item, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: -10 }}
+              initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
@@ -57,7 +57,7 @@ const IncludedSection = () => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}

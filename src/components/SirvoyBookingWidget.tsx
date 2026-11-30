@@ -1,3 +1,4 @@
+import { t, useLang } from "@/i18n/LanguageContext";
 import { useEffect, useRef, useState } from "react";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 const SCRIPT_SRC = "https://secured.sirvoy.com/widget/sirvoy.js";
 
 const SirvoyBookingWidget = ({ formId = "9482eece181add59", className }: Props) => {
+  const lang = useLang();
   const [enabled, setEnabled] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -46,9 +48,9 @@ const SirvoyBookingWidget = ({ formId = "9482eece181add59", className }: Props) 
 
   if (!enabled) return <div className={className}>
     <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 rounded-xl border p-6 text-center">
-      <p className="max-w-md text-sm">Bokningen hanteras av Sirvoy. När du öppnar bokningsformuläret ansluter din webbläsare till Sirvoy, som får din IP-adress och webbläsarinformation.</p>
-      <a href="/integritet" className="text-sm underline">Läs vår integritetspolicy</a>
-      <button type="button" onClick={() => setEnabled(true)} className="rounded-full bg-[#617457] px-6 py-3 text-sm font-medium text-white">Öppna bokningsformuläret</button>
+      <p className="max-w-md text-sm">{t(lang, "Bokningen hanteras av Sirvoy. När du öppnar bokningsformuläret ansluter din webbläsare till Sirvoy, som får din IP-adress och webbläsarinformation.", "Opening the booking form connects your browser to Sirvoy and shares your IP address and browser information.", "Beim Öffnen des Buchungsformulars verbindet sich Ihr Browser mit Sirvoy und übermittelt Ihre IP-Adresse und Browserinformationen.")}</p>
+      <a href="/integritet" className="text-sm underline">{t(lang, "Läs vår integritetspolicy", "Read our privacy policy", "Datenschutzerklärung lesen")}</a>
+      <button type="button" onClick={() => setEnabled(true)} className="rounded-full bg-[#617457] px-6 py-3 text-sm font-medium text-white">{t(lang, "Öppna bokningsformuläret", "Open booking form", "Buchungsformular öffnen")}</button>
     </div>
   </div>;
 
@@ -63,7 +65,7 @@ const SirvoyBookingWidget = ({ formId = "9482eece181add59", className }: Props) 
           <div className="absolute inset-0 flex items-center justify-center text-[#5e6b5a]">
             <div className="flex flex-col items-center gap-3">
               <div className="h-8 w-8 rounded-full border-2 border-[#617457]/30 border-t-[#617457] animate-spin" />
-              <p className="text-sm font-sans">Laddar bokningen…</p>
+              <p className="text-sm font-sans">{t(lang, "Laddar bokningen…", "Loading booking…", "Buchung wird geladen…")}</p>
             </div>
           </div>
         )}

@@ -1,5 +1,44 @@
 [
   {
+    "slug": "infor-din-vistelse",
+    "title": "Inför din vistelse vid Bergs slussar",
+    "metaDescription": "Packa rätt och planera mat, vägen till tältet och hemresan. Här finns incheckning, parkering och tips för sällskap med flera bokningar.",
+    "intro": "Sängarna är bäddade och handdukarna ligger i tältet när du kommer. Det som är värt att planera hemma är resan sista biten, första måltiden och vad ni vill hinna göra innan det är dags att åka igen.",
+    "sections": [
+      {
+        "heading": "Bestäm datum och hur ni vill bo",
+        "content": "En natt räcker för en kvällspromenad och en morgon vid kanalen. Med två nätter kan du lämna packningen i tältet en hel dag och ta dig till Ljungsbro eller in till Linköping. I direktbokningen ser du vilka tält som är lediga båda nätterna.\n\nReser ni flera familjer eller vänner med var sin bokning, jämför datum och tält innan ni åker. Bestäm en mötesplats vid gästhamnen om ni kommer olika tider. Varje bokning har sin egen bekräftelse och sina tillval. Låt den som gjorde bokningen kontrollera dem och behålla den personliga gästlänken."
+      },
+      {
+        "heading": "Vägen från parkeringen eller bussen",
+        "content": "Sök på Oscars Slussar 2 i Vreta Kloster. Från besöksparkeringen går ni sista biten till fots. Det är skönt att ha en väska som en person kan bära på gräs och gångväg medan den andra tar hand om barn eller matkassar. Läs [vägbeskrivningen från Linköping](/glamping-linkoping) om ni kommer med buss eller cykel. Spara återresans avgång före avfärd.\n\nIncheckning börjar klockan 15. Läs ankomstinformationen före resan och följ anvisningen för det tält som står i meddelandet. Om länken saknas eller ni behöver hjälp på plats, [kontakta värden](/kontakt)."
+      },
+      {
+        "heading": "Packlista för en natt vid vattnet",
+        "content": "- Ta med en varm tröja och en jacka som står emot vind för kvällen på uteplatsen.\n- Packa skor för vått gräs, regnkläder och en liten lampa till servicehuset.\n- Lägg tandborste, mediciner, laddare och personliga saker i en liten väska.\n- Lämna sänglinne och handdukar hemma. Båda ingår, liksom städningen vid avresa.\n\nSka ni cykla vidare, packa regnskydd till väskorna. När vädret växlar är en kort tur längs slussarna enkel att avbryta. En längre utflykt kan vänta tills ni sett hur vinden ligger över Roxen."
+      },
+      {
+        "heading": "Frukost, middag och minikyl",
+        "content": "I tältet finns kaffe, te, vatten och en minikyl. Kontrollera i bekräftelsen om ni har beställt frukost från Boställets Vedugnsbageri. Den är ett tillval när den erbjuds för era datum. Skriv upp hur många frukostar ni har beställt om flera sällskap ska äta tillsammans.\n\nVill ni äta på ett matställe i Berg, kontrollera kökets öppettid och sista beställning för just er kväll. Det är särskilt viktigt i maj och september. En smörgås eller annan kall kvällsmat är enkel att ta med om ni anländer sent."
+      },
+      {
+        "heading": "Sista morgonen och kvarglömda saker",
+        "content": "Ordinarie utcheckning är senast klockan 11. Har ni bokat sen utcheckning följer ni tiden i er bekräftelse. Töm minikylen, se efter under sängen och samla ihop laddare, flaskor och det som har legat på tork. Diska det ni har använt i servicehuset.\n\nOm något blir kvar, mejla värden med avresedatum, tält och en kort beskrivning av föremålet. För avbokning eller ändring av vistelsen finns [bokningsvillkoren](/bokningsvillkor). Vill ni planera sista förmiddagen finns gångvägar och fikastopp i [guiden till Bergs slussar](/blogg/bergs-slussar-guide)."
+      }
+    ],
+    "publishedDate": "2026-11-30",
+    "editorial": {
+      "aiAssisted": true,
+      "searchIntent": "Planera ankomst, måltider, packning och hemresa för en bokad vistelse i Berg.",
+      "publishedAt": "2026-11-30T00:00:00Z",
+      "sourceCheckedAt": "2026-11-30T00:00:00Z",
+      "sourceUrls": [
+        "https://goglampingsweden.se/bokningsvillkor",
+        "https://www.gotakanal.se/sv/boende/glamping/glamping-i-bergs-slussar"
+      ]
+    }
+  },
+  {
     "slug": "jamfora-vad-som-ingar-glamping",
     "title": "Jämför vad som ingår i två glampingbokningar",
     "metaDescription": "Gör två glampingalternativ jämförbara med samma datum, antal gäster och frågor om det som ingår. Markera sådant som behöver bekräftas.",
@@ -19,7 +58,7 @@
       },
       {
         "heading": "Välj utifrån det som faktiskt spelar roll",
-        "content": "Markera de två eller tre behov som avgör ert val. Ett längre paket med saker ni inte behöver behöver inte vara det alternativ som passar resan bäst. Kontrollera de avgörande frågorna direkt med boendet innan ni bokar.\n\nFör en vistelse vid Bergs slussar kan du gå vidare till [bokningssidan](/boka) och läsa den aktuella informationen där. Använd bara bekräftade uppgifter från just ditt alternativ när du fyller i jämförelsen. Spara därefter underlaget tillsammans med bokningsbekräftelsen.\n\nNär valet är gjort kan du använda [packlistan för glamping](/blogg/packlista-glamping-eget-och-ingar) för det ni faktiskt behöver ta med."
+        "content": "Markera de två eller tre behov som avgör ert val. Ett längre paket med saker ni inte behöver behöver inte vara det alternativ som passar resan bäst. Kontrollera de avgörande frågorna direkt med boendet innan ni bokar.\n\nFör en vistelse vid Bergs slussar kan du gå vidare till [bokningssidan](/boka) och läsa den aktuella informationen där. Använd bara bekräftade uppgifter från just ditt alternativ när du fyller i jämförelsen. Spara därefter underlaget tillsammans med bokningsbekräftelsen.\n\nNär valet är gjort kan du använda [packlistan för glamping](/blogg/infor-din-vistelse) för det ni faktiskt behöver ta med."
       }
     ],
     "ctaHref": "/boka",
@@ -138,7 +177,7 @@
       },
       {
         "heading": "Kontrollera aktiviteter separat",
-        "content": "En tillåtelse från boendet gäller inte automatiskt på restauranger, i besöksmål eller längs alla planerade utflykter. Kontrollera varje aktivitet hos den ansvariga aktören. Skriv vilka delar av resan som fungerar med hunden och vilka som fortfarande kräver ett besked.\n\nLämna utrymme att byta aktivitet om förutsättningarna ändras. I guiden om [en eller två nätter på glamping](/blogg/glamping-en-eller-tva-natter) kan ni jämföra hur mycket tid ni faktiskt får på plats. Utgå från er bekräftade plan, inte från att alla utflykter går att kombinera."
+        "content": "En tillåtelse från boendet gäller inte automatiskt på restauranger, i besöksmål eller längs alla planerade utflykter. Kontrollera varje aktivitet hos den ansvariga aktören. Skriv vilka delar av resan som fungerar med hunden och vilka som fortfarande kräver ett besked.\n\nLämna utrymme att byta aktivitet om förutsättningarna ändras. I guiden om [en eller två nätter på glamping](/blogg/infor-din-vistelse) kan ni jämföra hur mycket tid ni faktiskt får på plats. Utgå från er bekräftade plan, inte från att alla utflykter går att kombinera."
       },
       {
         "heading": "Fatta beslut när viktiga svar är klara",
@@ -160,82 +199,6 @@
     "publishedDate": "2026-10-24"
   },
   {
-    "slug": "glamping-en-eller-tva-natter",
-    "title": "En eller två nätter på glamping: jämför tiden ni får på plats",
-    "metaDescription": "Jämför restid, bekräftade ankomsttider och det ni vill hinna göra innan ni väljer vistelsens längd. En enkel plan utan antagna öppettider.",
-    "intro": "En natt kan räcka för en kort paus, medan en längre vistelse kan ge mer utrymme mellan ankomst och avresa. Det avgörande är inte bara antalet nätter, utan hur mycket tid ni faktiskt får på plats när resan och boendets bekräftade tider räknas in.\n\nAnvänd jämförelsen som ett planeringsunderlag innan ni bokar. Börja med att kontrollera vilka datum och vistelselängder som erbjuds. Guiden innebär inte att en eller två nätter alltid går att boka hos ett visst boende, och den gör inga antaganden om priser eller paket.",
-    "sections": [
-      {
-        "heading": "Rita upp två verkliga tidslinjer",
-        "content": "Skriv er tidigaste rimliga avresa hemifrån, uppskattad restid och de ankomst- och avresetider boendet har bekräftat. Gör sedan samma enkla tidslinje för båda alternativen. Lägg in marginal för sådant ni redan vet tar tid, till exempel ett planerat byte eller ett stopp längs vägen.\n\nSkilj restid från tid som går att använda på plats. En resa som slutar sent på kvällen ger ett annat utrymme än en ankomst tidigare på dagen, även om båda räknas som en övernattning. Om någon tid ännu är okänd, markera den som en fråga i stället för att fylla i en önskad tid."
-      },
-      {
-        "heading": "Välj en sak ni helst vill få ut av vistelsen",
-        "content": "Bestäm tillsammans vad som skulle göra resan värdefull. Det kan vara att få en lugn kväll, hinna promenera i området eller bara slippa planera så mycket. Välj en huvudpunkt och lägg övriga idéer som möjliga tillägg. Då blir det lättare att jämföra alternativen utan att varje ledig timme fylls.\n\nKontrollera aktuella uppgifter separat för sådant som kräver särskilda öppettider, bokningar eller transporter. En beskrivning av området är inte ett löfte om att en viss aktivitet går att genomföra just ert datum. Planen bör fungera även om ni väljer bort ett tillägg."
-      },
-      {
-        "heading": "Jämför hela kostnaden och arbetsinsatsen",
-        "content": "Använd boendets aktuella bokningsinformation för att jämföra de alternativ som faktiskt erbjuds. Lägg till era egna kända kostnader för resa och mat när ni behöver en totalbild. Gissa inte vad som ingår i priset; notera frågan och kontrollera den före beslutet.\n\nTitta också på hur mycket förberedelse ni vill lägga på resan. Packning, handling och resväg kan ta ungefär samma praktiska utrymme även när vistelsen är kortare. Guiden om [vad ni tar med och vad som ingår](/blogg/packlista-glamping-eget-och-ingar) hjälper er samla uppgifterna utan att anta att alla boenden har samma utrustning."
-      },
-      {
-        "heading": "Välj utifrån er minsta fungerande plan",
-        "content": "Läs tidslinjerna igen och se om huvudpunkten ryms med marginal. Om en natt bara fungerar under flera osäkra förutsättningar behöver ni antingen förenkla planen, välja ett annat datum eller undersöka en längre vistelse. Två nätter är inte automatiskt bättre om ni ändå måste stressa till och från boendet.\n\nKontrollera slutligen aktuellt erbjudande och villkor på [Bergs Slussar Glampings bokningssida](/boka). Spara de tider och besked som gäller för er bokning. Ett tydligt val är att veta vilken tid ni faktiskt får tillsammans, vad som är bekräftat och vilka delar av resan som fortfarande kan ändras."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boendet och bokningen",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Jämföra en och två övernattningar utifrån verklig restid och bekräftade villkor, utan att lova tillgänglighet, paket, priser eller minsta bokningslängd.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "sourceCheckedAt": "2026-10-22T19:03:12.409986+00:00",
-      "publishedAt": "2026-10-22T19:03:12.409986+00:00"
-    },
-    "publishedDate": "2026-10-22"
-  },
-  {
-    "slug": "glamping-utan-bil-sista-strackan",
-    "title": "Planera sista sträckan till glampingen när du reser utan bil",
-    "metaDescription": "Planera resan till Bergs slussar utan att gissa tider eller gångväg. Stäm av ankomstpunkt, packning, hemresa och boendets aktuella besked.",
-    "intro": "En tågbiljett till rätt stad är bara en del av en resa utan bil. Innan du bokar glamping behöver du också veta hur du tar dig från sista hållplatsen till boendets faktiska ankomstpunkt och hur hemresan fungerar. Gör den kontrollen för resans riktiga datum, med den packning och de behov ni har.\n\nDen här guiden ger en planeringsmall för en vistelse vid Bergs slussar. Den anger inga avgångstider, gångavstånd eller priser och lovar ingen hämtning från boendet. Använd aktuell trafikinformation och boendets bekräftade besked innan du bestämmer att hela reskedjan fungerar.",
-    "sections": [
-      {
-        "heading": "Utgå från rätt ankomstpunkt och datum",
-        "content": "Be boendet ange var ni faktiskt ska komma fram och vad som gäller för ankomst vid den tid ni planerar. Ett områdesnamn eller en markering vid en sevärdhet är inte tillräckligt för att avgöra var vistelsen börjar. Spara den bekräftade platsen tillsammans med bokningsuppgifterna.\n\nSök därefter hela resan för rätt veckodag och datum i [Östgötatrafikens reseplanerare](https://www.ostgotatrafiken.se/res-med-oss/sok-resa). Östgötatrafiken har även en [avgångssida för Bergs slussar](https://avgangar.ostgotatrafiken.se/bergs-slussar). Kontrollera den faktiska resvägen; en hållplats med ett bekant namn avgör inte om just din anslutning eller sista sträcka passar."
-      },
-      {
-        "heading": "Bedöm sista sträckan utifrån ert sällskap",
-        "content": "Ta reda på hur sträckan från hållplats eller annan avlämningsplats ser ut. Fråga om sådant som är viktigt för er: underlag, orientering, trappor, ljusförhållanden eller möjlighet att ta sig fram med den packning ni har. Beskriv behovet konkret så att svaret blir användbart.\n\nBedöm inte sträckan enbart utifrån ett kartavstånd. En kort sträcka kan ändå behöva planeras på ett annat sätt när ni bär väskor eller reser med någon som har särskilda behov. Om tillgängligheten är avgörande, använd också frågorna i guiden om [tillgänglighet inför glampingbokningen](/blogg/tillganglighet-glamping-fragor-fore-bokning) och be om besked före bokning."
-      },
-      {
-        "heading": "Planera packningen och båda resdagarna",
-        "content": "Lägg fram det ni tänker ta med och kontrollera vad var och en kan hantera genom hela resan. Samordna gemensamma saker så att ni inte bär flera exemplar i onödan. Kontrollera vad boendet faktiskt tillhandahåller och vilka egna saker som fortfarande behövs för just er vistelse.\n\nSök hemresan separat. Ankomst och avresa kan infalla på olika veckodagar med olika förutsättningar. Stäm av utcheckning, resans starttid och eventuell väntan utan att förutsätta att väskor kan lämnas kvar. Be boendet om besked om förvaring om den möjligheten behövs för att planen ska fungera."
-      },
-      {
-        "heading": "Spara en reservplan och kontrollera före avresa",
-        "content": "Bestäm vad ni gör om en anslutning ändras eller om ni blir senare än planerat. Spara boendets kontaktväg och skriv vem i sällskapet som följer trafikinformationen. Om ni överväger en annan transport behöver dess tillgänglighet och kostnad kontrolleras innan ni räknar med den.\n\nLäs aktuella vistelseuppgifter på [Bergs Slussar Glampings bokningssida](/boka) och kontrollera trafiken på nytt nära avresan. AI-assisterad originalguide för reseplanering. Länkarna är kontrollvägar, inte ett löfte om en viss linje, avgång, gångväg eller tillgänglig transport för era datum."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boendet och bokningen",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Planera övergången mellan kollektivtrafik och boendets bekräftade ankomstpunkt vid en bilfri glampingresa, utan obekräftade tidtabeller eller transportlöften.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka",
-        "https://www.ostgotatrafiken.se/res-med-oss/sok-resa",
-        "https://avgangar.ostgotatrafiken.se/bergs-slussar"
-      ],
-      "sourceCheckedAt": "2026-10-14T13:41:22.732532+00:00",
-      "publishedAt": "2026-10-14T13:41:22.732532+00:00"
-    },
-    "publishedDate": "2026-10-14"
-  },
-  {
     "slug": "cykel-glamping-fragor-forvaring",
     "title": "Ta cykeln till glampingen: fråga om förvaringen före bokning",
     "metaDescription": "Red ut var cykeln får stå, hur packningen hanteras och vad boendet kan bekräfta innan du bokar en glampingvistelse som del av cykelresan.",
@@ -251,7 +214,7 @@
       },
       {
         "heading": "Planera packningen som en egen del",
-        "content": "Skriv vilka väskor du behöver ta med till sovplatsen och vad som kan vara kvar vid cykeln enligt din egen plan. Kontrollera om vägen mellan förvaring och boende fungerar för den packning du bär. Förutsätt inte att cykeln får tas in i tältet eller ställas direkt intill det.\n\nAnvänd den vanliga [packlistan för glamping](/blogg/packlista-glamping-eget-och-ingar) för att skilja egna saker från sådant boendet faktiskt bekräftat ingår. Lägg till cykelresans behov i en separat lista. Då går det att ändra resans packning utan att blanda ihop den med boendets utrustning."
+        "content": "Skriv vilka väskor du behöver ta med till sovplatsen och vad som kan vara kvar vid cykeln enligt din egen plan. Kontrollera om vägen mellan förvaring och boende fungerar för den packning du bär. Förutsätt inte att cykeln får tas in i tältet eller ställas direkt intill det.\n\nAnvänd den vanliga [packlistan för glamping](/blogg/infor-din-vistelse) för att skilja egna saker från sådant boendet faktiskt bekräftat ingår. Lägg till cykelresans behov i en separat lista. Då går det att ändra resans packning utan att blanda ihop den med boendets utrustning."
       },
       {
         "heading": "Stäm av frågor som kräver ett särskilt besked",
@@ -277,125 +240,6 @@
     "publishedDate": "2026-10-10"
   },
   {
-    "slug": "separata-bokningar-gemensam-glampingresa",
-    "title": "Samordna en glampingresa med separata bokningar",
-    "metaDescription": "Håll datum, bokningsansvar och gemensamma önskemål tydliga när sällskapet bokar var för sig. Frågor att reda ut före en gemensam glampingresa.",
-    "intro": "När flera personer reser tillsammans kan var och en behöva boka sitt eget boende. Då finns det flera bekräftelser att hålla reda på, även om resan planeras som en gemensam helg. En enkel avstämning hjälper er att upptäcka skillnader innan någon utgår från att alla har bokat samma sak.\n\nUtgå alltid från varje faktisk bokning och boendets besked. Den här guiden lovar inte att separata bokningar kan kopplas ihop, att tälten ligger intill varandra eller att ett gemensamt önskemål kan ordnas.",
-    "sections": [
-      {
-        "heading": "Jämför datum innan ni planerar detaljerna",
-        "content": "Kontrollera ankomstdag, avresedag och antal nätter i varje bekräftelse. Läs datumen högt tillsammans i stället för att bara fråga om alla bokat ”samma helg”. En person kan ha valt en extra natt eller råkat titta på ett annat alternativ.\n\nSkriv därefter vilka delar av resan ni faktiskt delar. Några kanske kommer senare eller åker hem tidigare. Gemensam middag eller utflykt behöver då planeras utifrån de tider då personerna verkligen är på plats, inte utifrån ett antaget gemensamt schema."
-      },
-      {
-        "heading": "Låt varje bokning ha en ansvarig kontakt",
-        "content": "Bestäm vem som håller reda på sin bekräftelse och följer upp frågor om den egna bokningen. Dela bara de uppgifter i gruppen som behövs för att samordna resan. Det räcker ofta med datum, vem som ansvarar och vilka praktiska frågor som återstår.\n\nOm en person sammanställer en fråga till boendet bör det framgå vilka bokningar frågan gäller. Använd den kontaktväg boendet anger. Skicka inte betalkortsuppgifter eller hela privata mejltrådar till gruppen för att förenkla planeringen."
-      },
-      {
-        "heading": "Skilj gemensamma önskemål från bekräftelser",
-        "content": "Skriv vad ni önskar, till exempel om ni vill kunna umgås på en viss plats, och be boendet förklara vilka möjligheter som finns. Att ni nämnt varandra i en kommentar är inte samma sak som att ett arrangemang har bekräftats.\n\nSpara boendets svar och ange om det gäller hela sällskapet eller en viss bokning. Om svaret bara beskriver ett möjligt alternativ ska det inte bli ett säkert besked i gruppens planering. För frågor om boendets egenskaper, använd också [guiden om tillgänglighetsfrågor](/blogg/tillganglighet-glamping-fragor-fore-bokning) när den är relevant för ert sällskap."
-      },
-      {
-        "heading": "Läs villkoren för varje bokning",
-        "content": "Kontrollera vad som står i respektive bekräftelse om ändringar, kontaktvägar och sådant ni behöver ta ställning till före resan. Två bokningar som gjordes vid olika tillfällen behöver inte automatiskt ha samma förutsättningar. Be boendet förklara otydliga delar innan någon ändrar sin plan.\n\nOm en person får förhinder, håll frågan knuten till den berörda bokningen. Förutsätt inte att ett besked om den bokningen också ändrar de andras. Guiden tolkar inga avtalsvillkor; den hjälper er att samla rätt frågor och hitta det besked som faktiskt gäller."
-      },
-      {
-        "heading": "Gör en sista gemensam avstämning",
-        "content": "Gå igenom vilka som kommer, vilka bokningar som är bekräftade och vilka frågor som fortfarande väntar på svar. Låt sedan var och en behålla sitt eget bokningsunderlag. En gemensam sammanfattning ska hjälpa gruppen att hitta rätt uppgift, inte ersätta originalbekräftelserna.\n\nPå [Bergs Slussar Glampings bokningssida](/boka) hittar du vägen till aktuell bokning och kontakt. AI-assisterad originalguide för resans planering. Boendets aktuella bekräftelser och svar avgör vad som går att ordna för ert sällskap."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boendet och bokningen",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Samordna flera separata bokningsbekräftelser för ett resesällskap utan att anta gemensamma villkor, närliggande boenden eller bekräftade önskemål.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "sourceCheckedAt": "2026-10-08T07:20:27.247238+00:00",
-      "publishedAt": "2026-10-08T07:20:27.247238+00:00"
-    },
-    "publishedDate": "2026-10-08"
-  },
-  {
-    "slug": "glomt-kvar-efter-glamping",
-    "title": "Glömt något efter glampingen? Samla rätt uppgifter",
-    "metaDescription": "Samla vistelsedatum, en tydlig beskrivning och kontaktväg när du tror att något blev kvar efter glampingen. Fråga om nästa steg innan något ordnas.",
-    "intro": "Om du upptäcker att något saknas efter en glampingvistelse är första steget att kontrollera den egna packningen och prata med resten av sällskapet. Om föremålet fortfarande saknas kan ett tydligt meddelande till boendet göra frågan lättare att undersöka. Beskriv vad du vet och vad du bara misstänker.\n\nGuiden är en praktisk kontaktmall. Den lovar inte att ett föremål finns kvar eller att boendet erbjuder förvaring, hämtning eller försändelse. Be om besked om vad som gäller i det aktuella fallet.",
-    "sections": [
-      {
-        "heading": "Kontrollera sällskapets packning först",
-        "content": "Fråga om någon flyttade saken när ni packade eller lastade. Titta i de väskor och utrymmen där den rimligen kan ha hamnat. Använd er [avreseplan för glampingvistelsen](/blogg/avreseplan-glamping-utcheckning) som stöd om ni hade delat upp packningen.\n\nSkriv när och var du senast minns att du såg föremålet. Markera om platsen är osäker. En konkret men ärlig beskrivning är mer användbar än en bestämd platsangivelse som bygger på en gissning."
-      },
-      {
-        "heading": "Beskriv föremålet så att det går att känna igen",
-        "content": "Ange typ, färg, storlek och något särskiljande kännetecken. En kort beskrivning som ”mörkblå tygpåse med vit dragkedja” är tydligare än ”min påse”. Ta med vistelsedatum och det boende eller tält som framgår av bokningen.\n\nUndvik att skicka känsliga uppgifter som inte behövs för efterlysningen. Om föremålet innehåller privata dokument kan du beskriva det översiktligt och fråga hur en eventuell identifiering ska gå till i den privata kontakten med boendet."
-      },
-      {
-        "heading": "Skicka en samlad fråga till rätt kontaktväg",
-        "content": "Utgå från boendets aktuella kontaktuppgifter. Samla följande i ett meddelande: vistelsedatum, namn eller bokningsreferens som behövs för att hitta vistelsen, beskrivning av föremålet, möjlig plats och hur du kan nås. Fråga om någon kan kontrollera och återkomma.\n\nVälj gärna en person i sällskapet som håller kontakten. Flera parallella meddelanden med olika beskrivningar kan göra det oklart om frågorna gäller samma sak. Uppdatera kontaktpersonen om föremålet sedan hittas i er egen packning."
-      },
-      {
-        "heading": "Kom överens om nästa steg först efter svar",
-        "content": "Om boendet hittar ett föremål behöver ni komma överens om hur det identifieras och vad som ska hända därefter. Fråga om möjliga alternativ, tider och eventuella kostnader innan ni planerar hämtning eller försändelse. Räkna inte med en viss lösning innan den har bekräftats.\n\nPå [Bergs Slussar Glampings bokningssida](/boka) finns boendets aktuella information och kontaktvägar. AI-assisterad originalguide med en kontaktmall. Kontrollera alltid det enskilda beskedet från boendet."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boendet och bokningen",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Gästens kontaktunderlag efter vistelsen för ett möjligt kvarglömt föremål, skilt från packning före resan och praktisk utcheckning.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "sourceCheckedAt": "2026-10-06T07:08:27.655062+00:00",
-      "publishedAt": "2026-10-06T07:08:27.655062+00:00"
-    },
-    "publishedDate": "2026-10-06"
-  },
-  {
-    "slug": "avreseplan-glamping-utcheckning",
-    "title": "Gör en enkel plan för avresedagen efter glampingvistelsen",
-    "metaDescription": "Gör en enkel plan för avresedagen efter glampingvistelsen. Samla aktuella besked om utcheckning, packning och nästa resa innan dagen börjar.",
-    "intro": "Avresedagen blir lättare att planera när sällskapet vet vilka besked som gäller och vad som återstår att ordna. Det kan handla om transporten hem, egna saker som ligger på flera platser och praktiska frågor till boendet. En kort plan samlar uppgifterna utan att hela sista förmiddagen behöver detaljstyras.\n\nUtgå från den aktuella bokningsbekräftelsen och boendets egna instruktioner. Den här mallen anger inga utcheckningstider eller städkrav och utlovar ingen förvaring, sen avresa eller annan särskild tjänst. Fråga boendet om sådant som behöver bekräftas för just er vistelse.\n",
-    "sections": [
-      {
-        "heading": "Läs avreseinformationen i förväg",
-        "content": "Kontrollera vilket besked ni har fått om när vistelsen avslutas och hur den praktiska utcheckningen går till. Spara hänvisningen till informationen så att fler i sällskapet kan hitta den. Ett minne från en tidigare bokning behöver inte stämma med det aktuella alternativet.\n\nOm något verkar motsägelsefullt, be boendet förtydliga det innan avresedagen. Ange vilken information ni tittar på så att frågan går att besvara. Skriv inte om ett oklart besked till en egen bestämd regel som resten av sällskapet sedan planerar efter."
-      },
-      {
-        "heading": "Koppla hemresan till de bekräftade tiderna",
-        "content": "Gå igenom hur ni ska ta er vidare och vilka avgångar eller upphämtningar som faktiskt är bokade. Kontrollera aktuella reseuppgifter hos den ansvariga transportören när ni behöver dem. Skilj en tänkt avresetid från ett bekräftat arrangemang.\n\nOm ni vill stanna i området efter vistelsen behöver ni själva reda ut hur egna saker och den fortsatta dagen ska ordnas. Utgå inte från att boendet kan förvara packning eller låta er använda utrymmen efter avslutad vistelse. Ställ frågan först om lösningen är viktig för planen."
-      },
-      {
-        "heading": "Gör en lista över det som behöver samlas ihop",
-        "content": "En enkel avreselista kan innehålla:\n\n- Bekräftad information om utcheckning och kontaktväg.\n- Hemresa eller fortsatt färd med aktuell hänvisning.\n- Egna saker som finns utanför den vanliga packningen.\n- Lånat eller tillhandahållet material enligt boendets instruktioner.\n- Praktiska uppgifter som sällskapet har kommit överens om.\n- Öppna frågor som behöver svar före avresan.\n\nAnvänd [packlistan inför glamping](/blogg/packlista-glamping-eget-och-ingar) som minnesstöd för vad ni tog med. Markera hellre några viktiga saker än att försöka skapa en detaljerad inventering av varje personligt föremål."
-      },
-      {
-        "heading": "Fördela de gemensamma uppgifterna",
-        "content": "Bestäm vem som håller kontakt med boendet och vem som följer den gemensamma reseplanen. Om flera personer har fått olika besked ska de samlas innan ni fördelar uppgifterna. Låt varje person också ansvara för att kontrollera sina egna saker.\n\nGå igenom vad som enligt boendets aktuella instruktioner ska lämnas eller ordnas innan ni går. Skilj detta från sådant som sällskapet väljer att göra på eget initiativ. Planen ska hjälpa er att följa beskeden, inte hitta på villkor som inte finns i bokningen."
-      },
-      {
-        "heading": "Avsluta vistelsen med en tydlig överlämning",
-        "content": "Följ den kontakt- eller utcheckningsväg ni har fått beskriven. Om ni upptäcker något ni behöver ta upp, lämna ett konkret besked till rätt person. Be om förtydligande om ni är osäkra på vilket steg som återstår.\n\nPå [Bergs Slussar Glampings bokningssida](/boka) finns underlag och kontaktvägar inför en vistelse. Planera den fortsatta resan med samma tydlighet som er [ankomst till glampingen](/blogg/ankomstplan-glamping-resa). AI-assisterad originalguide med en planeringsmall; texten anger inga särskilda faciliteter, tider eller inkluderade tjänster."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boendet och bokningen",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Gästens praktiska plan för avresedagen utifrån bekräftade besked, skilt från ankomstplan och utan antagna utcheckningstider eller faciliteter.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "sourceCheckedAt": "2026-10-01T08:30:38.062Z",
-      "publishedAt": "2026-10-01T08:30:38.062Z"
-    },
-    "publishedDate": "2026-10-01"
-  },
-  {
     "slug": "glamping-som-present-fragor-fore-bokning",
     "title": "Glamping som present: frågor före bokningen",
     "metaDescription": "Samla frågor om datum, bokare och aktuella villkor när glamping ska ges som present. Planera överraskningen utifrån vad boendet faktiskt har bekräftat.",
@@ -419,7 +263,7 @@
       },
       {
         "heading": "Gör överlämningen användbar för mottagaren",
-        "content": "Berätta tydligt vad som redan är ordnat och vad som återstår att bestämma. När datumet är bekräftat kan ni göra en [ankomstplan](/blogg/ankomstplan-glamping-resa) och gå igenom [packningen utifrån vad som ingår](/blogg/packlista-glamping-eget-och-ingar).\n\nÖppna [Bergs Slussar Glampings bokningssida](/boka) för det aktuella bokningsunderlaget och kontakta boendet om presentupplägget behöver förklaras. AI-assisterad originalguide med en frågemall. Texten utlovar inget presentkort, någon viss tillgänglighet eller möjlighet att ändra en bokning."
+        "content": "Berätta tydligt vad som redan är ordnat och vad som återstår att bestämma. När datumet är bekräftat kan ni göra en [ankomstplan](/blogg/infor-din-vistelse) och gå igenom [packningen utifrån vad som ingår](/blogg/infor-din-vistelse).\n\nÖppna [Bergs Slussar Glampings bokningssida](/boka) för det aktuella bokningsunderlaget och kontakta boendet om presentupplägget behöver förklaras. AI-assisterad originalguide med en frågemall. Texten utlovar inget presentkort, någon viss tillgänglighet eller möjlighet att ändra en bokning."
       }
     ],
     "ctaHref": "/boka",
@@ -460,7 +304,7 @@
       },
       {
         "heading": "Skilj bekräftade förutsättningar från egna lösningar",
-        "content": "Anteckna vad boendet ansvarar för och vad sällskapet självt planerar att ordna. Be om besked innan ni förlitar er på att en ändring av möblering, en viss ankomsttid eller en annan anpassning kommer att vara möjlig. Ett eget förslag är fortfarande ett förslag tills det har bekräftats.\n\nKoppla därefter de praktiska uppgifterna till [ankomstplanen för vistelsen](/blogg/ankomstplan-glamping-resa). Om något ska tas med kan det läggas i [packlistan](/blogg/packlista-glamping-eget-och-ingar), tillsammans med vem som ordnar det och vilket besked planeringen bygger på."
+        "content": "Anteckna vad boendet ansvarar för och vad sällskapet självt planerar att ordna. Be om besked innan ni förlitar er på att en ändring av möblering, en viss ankomsttid eller en annan anpassning kommer att vara möjlig. Ett eget förslag är fortfarande ett förslag tills det har bekräftats.\n\nKoppla därefter de praktiska uppgifterna till [ankomstplanen för vistelsen](/blogg/infor-din-vistelse). Om något ska tas med kan det läggas i [packlistan](/blogg/infor-din-vistelse), tillsammans med vem som ordnar det och vilket besked planeringen bygger på."
       },
       {
         "heading": "Bestäm först när underlaget räcker för er",
@@ -480,234 +324,5 @@
       "publishedAt": "2026-09-25T08:27:21.467864+00:00"
     },
     "publishedDate": "2026-09-25"
-  },
-  {
-    "slug": "matplan-glamping-fore-avresa",
-    "title": "Gör en enkel matplan inför glampingvistelsen",
-    "metaDescription": "Samla måltidsönskemål, bekräftade möjligheter och öppna frågor inför glampingresan. En planeringsmall som utgår från just er bokning och ert sällskap.",
-    "intro": "En matplan för glamping börjar med vad ni faktiskt har bokat och vilka måltider ni vill ordna själva. Samla besked om boendet och välj sedan ett upplägg för varje del av vistelsen. På så sätt kan packningen bygga på bekräftade förutsättningar.",
-    "sections": [
-      {
-        "heading": "Gå igenom bokningen innan ni planerar inköp",
-        "content": "Läs informationen för det boende och de datum ni har valt. Skriv vad som uttryckligen sägs om måltider, tillval och möjligheten att hantera egen mat. Låt sådant som saknar ett tydligt besked stå på en separat frågelista.\n\nEtt foto på utrustning eller en allmän beskrivning räcker inte för att veta vad som ingår i just er vistelse. Be boendet förtydliga det som påverkar planen. Gör inte inköpslistan beroende av en viss möjlighet innan ni har fått ett svar som gäller ert alternativ."
-      },
-      {
-        "heading": "Räkna måltider tillsammans med resplanen",
-        "content": "Skriv vilka delar av resan som behöver en plan: före ankomst, kväll, morgon och vägen hem. Alla måltider behöver inte ordnas på samma sätt. Låt listan visa vilket beslut som hör till vilken dag och vilka personer som deltar.\n\nAnvänd [ankomstplanen för vistelsen](/blogg/ankomstplan-glamping-resa) för att se hur resan och den första kvällen hänger ihop. Om ankomsttiden ändras kan ni behöva se över just den delen av matplanen, utan att göra om allt annat."
-      },
-      {
-        "heading": "Samla önskemål innan en person handlar",
-        "content": "Låt varje deltagare beskriva sina önskemål och sådant som behöver bekräftas med den som ansvarar för maten. Skriv vem som tar kontakten och hur svaret ska delas. Undvik att en medresenär tolkar någon annans behov genom gissningar.\n\nDen här mallen bedömer inte kostbehov, allergier eller säker hantering av livsmedel. Frågor om vad en måltid innehåller eller vilka förutsättningar som finns behöver besvaras av den ansvariga aktören. Markera obesvarade frågor som öppna tills rätt person har lämnat besked."
-      },
-      {
-        "heading": "Gör en rad för varje måltidsbeslut",
-        "content": "Använd följande fält:\n\n- Dag och vilken måltid planen gäller.\n- Vilka i sällskapet som deltar.\n- Eget önskemål eller valt alternativ.\n- Vad som är bekräftat och var beskedet finns.\n- Frågor om utrustning, innehåll eller praktiskt upplägg.\n- Vem som ordnar nästa steg.\n- Om något behöver bokas eller kontrolleras igen.\n\nSkriv ”inte bestämt” när ni ännu saknar en plan. Att en person har föreslagit ett alternativ är inte detsamma som att någon har bokat eller ordnat det."
-      },
-      {
-        "heading": "För över bara beslutade saker till packlistan",
-        "content": "När förutsättningarna är klara kan ni ange vad ni själva behöver ta med för det valda upplägget. Använd [packlistan med tre kolumner](/blogg/packlista-glamping-eget-och-ingar) för att skilja sådant som är bekräftat på boendet från era egna saker och kvarvarande frågor.\n\nGe gemensamma saker en ansvarig person. Spara de instruktioner som gäller det alternativ ni valt och kontrollera dem nära avresan. Mallen ger inga generella besked om kök, kylförvaring, grillning eller servering på en viss anläggning."
-      },
-      {
-        "heading": "Gör planen lätt att ändra för sällskapet",
-        "content": "Håll den senaste versionen på en plats som alla berörda hittar. När ni ändrar ett beslut, skriv vad som ersätter det tidigare och vem som ansvarar för följden. Då blir det lättare att undvika dubbla inköp eller en måltid som alla trodde någon annan ordnade.\n\nPå [Bergs Slussar Glampings bokningssida](/boka) kan ni undersöka vistelsen och läsa om alternativen. Utgå från de aktuella uppgifterna för er bokning och fråga boendet när något är oklart. AI-assisterad originalguide med en egen planeringsmall; inga särskilda måltider eller faciliteter utlovas."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boendet och bokningen",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Planera måltidsbeslut utifrån bekräftade förutsättningar för en glampingbokning; skilt från allmän packning, gruppbokning och ankomstplan.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "publishedAt": "2026-09-23T00:27:49.933385+00:00",
-      "sourceCheckedAt": "2026-09-22T11:08:30.605074+00:00"
-    },
-    "publishedDate": "2026-09-23"
-  },
-  {
-    "slug": "packlista-glamping-eget-och-ingar",
-    "title": "Packlista för glamping: skilj på det som ingår och det du tar med",
-    "metaDescription": "Gör en packlista utifrån din bokning och dina planer. Skilj på bekräftad utrustning, egna saker och öppna frågor inför glampingvistelsen.",
-    "intro": "En packlista för glamping blir mest användbar när den utgår från det boende du faktiskt har bokat. Annars är det lätt att packa sådant som redan finns, samtidigt som en personlig sak glöms hemma. Börja med tre enkla kolumner och fyll dem med kontrollerade uppgifter.",
-    "sections": [
-      {
-        "heading": "Gör tre kolumner innan du börjar packa",
-        "content": "Skriv rubrikerna ”bekräftat på boendet”, ”vi tar med” och ”behöver fråga”. Läs bokningsbeskrivningen och de besked som gäller för ert val. Lägg varje uppgift i rätt kolumn och ange var ni hittade den.\n\nSkillnaden mellan de tre kolumnerna är viktig. Något som finns på ett foto är inte nödvändigtvis bekräftat för er bokning. Om en uppgift är oklar flyttar ni den till frågekolumnen. Listan behöver inte bli lång; den ska visa vilka beslut som är klara och vilka ni behöver reda ut."
-      },
-      {
-        "heading": "Utgå från en vanlig dag under vistelsen",
-        "content": "Tänk igenom morgon, aktivitet, vila och kväll. Vilka personliga saker använder var och en? Skriv upp kläder, hygienartiklar och annat som ni själva vet behövs i er vardag. Gör sedan samma genomgång för resan dit och hem.\n\nLåt varje resenär ansvara för sina personliga behov. Det som passar en person kan vara otillräckligt för en annan. Den här listan är en planeringsmall och ersätter inte individuella råd eller särskilda instruktioner. Frågor som påverkar möjligheten att använda boendet behöver bekräftas med boendet före resan."
-      },
-      {
-        "heading": "Lägg gemensamma saker hos en ansvarig person",
-        "content": "Saker som hela sällskapet delar ska få en namngiven ansvarig. Det kan vara en laddare som faktiskt passar era enheter, ett spel ni vill använda eller det underlag ni behöver för en planerad utflykt. Skriv vem som packar saken och vem som tar hem den.\n\nAnvänd exempelvis dessa fält:\n\n- Sak och vad den ska användas till.\n- Antal ni har kommit överens om.\n- Vem som ansvarar för att ta med den.\n- Vilken väska den ligger i.\n- Status: fråga, ordnat eller packat.\n\nMarkera en sak som packad först när den faktiskt ligger med. En inköpsidé och en färdigpackad sak är olika steg."
-      },
-      {
-        "heading": "Anpassa efter de aktiviteter ni väljer",
-        "content": "Skriv en separat, kort lista för varje aktivitet som kräver egna saker. Då behöver hela packningen inte ändras för att ett önskemål om en utflykt faller bort. Kontrollera aktuell information hos den som ansvarar för aktiviteten innan ni räknar med tillgänglig utrustning.\n\nFör väderberoende planer kan ni använda [guiden om glamping vid växlande väder](/blogg/planera-glampingvistelse-vaxlande-vader). Här räcker det att notera vilka av era egna saker som behöver kunna hållas torra och vad ni vill ha lätt åtkomligt. Gör listan efter de planer och förhållanden som gäller nära avresan."
-      },
-      {
-        "heading": "Ordna en liten del för själva ankomsten",
-        "content": "Lägg det ni vill nå direkt utan att tömma hela bagaget i en särskild del. Det kan vara den privata ankomstanteckningen, telefonen och sådant ni själva behöver under sista ressträckan. Anpassa innehållet efter hur ni reser.\n\nI [mallen för en ankomstplan](/blogg/ankomstplan-glamping-resa) kan ni samla bekräftad adress och kontaktväg. Förvara personliga bokningsuppgifter så att de är tillgängliga för rätt personer. Lägg inte koder eller andra privata uppgifter i en offentlig packlista som delas som inspiration."
-      },
-      {
-        "heading": "Gör en sista genomgång med rätt bokning framför dig",
-        "content": "Gå igenom frågekolumnen före avresan. Har ett svar kommit, flytta uppgiften och notera vad som gäller. Kontrollera gemensamma saker med den ansvariga personen och låt varje resenär avsluta sin egen lista.\n\nPå [Bergs Slussar Glampings bokningssida](/boka) kan du läsa om boendet och undersöka en vistelse. Använd informationen för det alternativ du väljer och be om förtydligande vid behov. Detta är en AI-assisterad originalguide med en egen packningsmall. Listan ger inga generella löften om utrustning, tillval eller sådant som ingår i en viss bokning."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Läs om boende och bokning",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Fördela personlig och gemensam packning mot bekräftat boendeinnehåll; separat från ankomstadress, gruppbokning, väderplan och lokala utflykter.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "publishedAt": "2026-09-20T13:33:17.331486+00:00",
-      "sourceCheckedAt": "2026-09-20T13:33:17.331486+00:00"
-    },
-    "publishedDate": "2026-09-20"
-  },
-  {
-    "slug": "ankomstplan-glamping-resa",
-    "title": "Gör en enkel ankomstplan inför din glampingvistelse",
-    "metaDescription": "Samla rätt adress, bekräftade ankomstbesked och öppna frågor före glampingresan. En praktisk plan för sista sträckan och kontakten med boendet.",
-    "intro": "Det mesta kan vara packat samtidigt som den sista biten av resan är oklar. Vilken adress ska användas, var finns ankomstinformationen och vad gör ni om planen ändras? En liten ankomstplan samlar de besked som faktiskt gäller för er bokning.",
-    "sections": [
-      {
-        "heading": "Utgå från den bekräftade bokningen",
-        "content": "Leta fram bokningsbekräftelsen och de ankomstbesked som boendet har skickat. Kontrollera att de gäller rätt datum och det alternativ ni har bokat. En allmän beskrivning av området behöver inte innehålla instruktionerna för just er ankomst.\n\nSkriv vad som är bekräftat och lämna en separat rad för frågor. Om ett besked saknas, kontakta boendet via den angivna kontaktvägen. Fyll inte luckan med en tid eller ett tillvägagångssätt som gällde vid en tidigare resa."
-      },
-      {
-        "heading": "Samla bara det ni behöver under resdagen",
-        "content": "En användbar ankomstanteckning kan innehålla:\n\n- Datum och det boende som bokningen avser.\n- Bekräftad adress och eventuell särskild vägbeskrivning.\n- Ankomstinstruktionerna enligt ert aktuella besked.\n- Kontaktvägen om ni behöver ställa en fråga.\n- Resesällskapets överenskomna mötespunkt.\n- Frågor som fortfarande behöver svar.\n\nSpara personliga bokningsuppgifter och eventuella koder på en plats där bara rätt personer kommer åt dem. En delad reseplan behöver inte innehålla hela bokningsbekräftelsen."
-      },
-      {
-        "heading": "Kontrollera sista sträckan separat",
-        "content": "Planera resvägen hela vägen fram till den bekräftade destinationen. Om någon kommer på annat sätt än resten av sällskapet, låt den personen gå igenom sin sista anslutning. Det är lätt att en gemensam plan bara beskriver resan för den som kör bilen.\n\nBehöver ni besked om parkering, avlastning eller att ta er fram med viss utrustning, ställ den konkreta frågan till boendet. Den här guiden anger inga sådana förutsättningar. En kartbild eller ett foto ger inte i sig svar på vad som fungerar för just ert behov."
-      },
-      {
-        "heading": "Bestäm vem som håller ihop ändrade besked",
-        "content": "Låt en person samla nya besked från boendet och dela det som övriga resenärer behöver veta. Det behöver inte vara samma person som planerar varje aktivitet. Poängen är att gruppen ska veta var den aktuella ankomstplanen finns.\n\nMarkera en äldre tid eller adressnotering som inaktuell om den ersätts. Läs gärna [guiden för att planera glamping med vänner](/blogg/planera-glamping-med-vanner) om gruppens datum, ansvar och gemensamma beslut fortfarande behöver ordnas före resan."
-      },
-      {
-        "heading": "Ha en rutin om resan ändras",
-        "content": "Fundera på vilket besked boendet kan behöva om resplanen förändras. Använd kontaktuppgifterna och instruktionerna i er bokning. Skicka en konkret fråga om det blir oklart hur en ändring påverkar ankomsten; utgå inte från att en annan ankomsttid alltid går att ordna.\n\nFörbered också hur ni hittar viktig information om ni tillfälligt saknar uppkoppling. En privat sparad anteckning kan vara ett stöd. Den ska hållas aktuell och inte ersätta nya meddelanden som kommit efter att anteckningen gjordes."
-      },
-      {
-        "heading": "Lämna plats för att komma fram i lugn och ro",
-        "content": "Bygg inte hela första delen av vistelsen på ett obekräftat ankomstbesked. Samla först den information ni behöver och anpassa därefter era egna planer. Om ni vill ha alternativ vid olika väder kan [guiden om växlande väder](/blogg/planera-glampingvistelse-vaxlande-vader) hjälpa er att ordna önskemålen.\n\nSe [boende och bokning hos Bergs Slussar Glamping](/boka) när ni undersöker en vistelse. Läs de villkor och besked som gäller för ert val. AI-assisterad originalguide med en ankomstmall; den anger inga fasta incheckningstider och utlovar inte särskilda transport- eller mottagningstjänster."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boende och bokning",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Redan bokade glampinggäster som behöver samla bekräftad adress, ankomstinstruktioner och kontaktväg för resdagen. Skiljer sig från väderplanering, gruppens bokningsbeslut och lokala utflyktsguider.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "publishedAt": "2026-09-16T16:40:19.645Z",
-      "sourceCheckedAt": "2026-09-16T16:40:19.645Z"
-    },
-    "publishedDate": "2026-09-16"
-  },
-  {
-    "slug": "planera-glamping-med-vanner",
-    "title": "Planera glamping med vänner: samla gruppens beslut före bokningen",
-    "metaDescription": "Gör gruppens glampingresa lättare att planera. Samla datum, behov och ansvar innan ni jämför tillgängliga boenden och bokar.",
-    "intro": "I gruppchatten vill någon resa en annan helg, någon behöver veta hur man tar sig dit och någon väntar på besked om boendet. Samla först de beslut som hela sällskapet behöver vara överens om. Då blir det lättare att gå vidare till en konkret bokning.",
-    "sections": [
-      {
-        "heading": "Skilj önskemål från villkor för resan",
-        "content": "Be varje person ange möjliga datum och sådant som måste fungera för att resan ska bli av. Låt önskade aktiviteter stå separat. En favoritutflykt och ett nödvändigt resebehov ska inte se ut som samma sorts punkt.\n\nSkriv upp frågor som behöver ställas till boendet. Anta inte att en generell beskrivning av glamping svarar på frågor om just ert sällskap. En gemensam lista gör det också enklare att se vilka besked som redan finns."
-      },
-      {
-        "heading": "Samla ett kort bokningsunderlag",
-        "content": "Använd en anteckning som alla i sällskapet kan läsa:\n\n- Vilka som planerar att följa med.\n- Datumförslag och när ni vill fatta beslut.\n- Behov som måste bekräftas av boendet.\n- Hur ni tänker resa och vad som återstår att ordna.\n- Vem som samlar beskeden.\n- Vilka frågor som fortfarande är öppna.\n\nKontrollera kapacitet och boendealternativ för era datum på bokningssidan. Utgå inte från att ett visst antal personer kan bo tillsammans bara för att ni har sett en bild av ett tält."
-      },
-      {
-        "heading": "Jämför samma alternativ tillsammans",
-        "content": "Dela länken till det boende och de datum ni faktiskt tittar på. Om ni jämför flera alternativ, skriv vad som skiljer dem enligt den aktuella informationen. Då undviker ni att olika personer tror att gruppen har valt olika saker.\n\nLäs vad som ingår och vilka villkor som visas innan bokningen genomförs. Samla oklarheter och be om besked där uppgiften saknas. Den här mallen anger varken aktuella priser, ledighet eller villkor för en särskild bokning."
-      },
-      {
-        "heading": "Fördela gemensamma uppgifter",
-        "content": "Utse en person per uppgift, till exempel att samla resealternativ eller hålla ordning på bekräftad ankomstinformation. Den som sköter en uppgift behöver inte fatta alla gruppens beslut.\n\nGör en separat lista för gemensamma saker som ska tas med, när ni har kontrollerat vad boendet tillhandahåller. Låt personliga behov hanteras av var och en. Undvik att alla packar samma gemensamma utrustning utifrån olika versioner av listan."
-      },
-      {
-        "heading": "Lämna utrymme för olika sätt att vara ledig",
-        "content": "Välj någon gemensam hållpunkt och prata om vad som är valfritt. Alla behöver inte vilja fylla varje timme på samma sätt. Det kan räcka att bestämma när ni ses igen efter en egen stund.\n\nOm ni vill göra en utflykt, kontrollera arrangörens aktuella information för era datum. Förbered en enkel plan som går att ändra med hjälp av [guiden för växlande väder](/blogg/planera-glampingvistelse-vaxlande-vader)."
-      },
-      {
-        "heading": "Bekräfta planen efter bokningen",
-        "content": "Samla den bekräftade informationen på en plats och markera äldre datumförslag som inaktuella. Dela det som resesällskapet behöver för ankomsten, men håll personliga bokningsuppgifter och eventuella koder privata.\n\nGå vidare till [boende och bokning](/boka) hos Bergs Slussar Glamping när gruppens grundbeslut är klara. Kontrollera erbjudandet där innan ni bestämmer er. AI-assisterad originalguide med en planeringsmall; den innebär inget löfte om särskilda grupppaket, aktiviteter eller tillgängliga platser."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boende och bokning",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "searchIntent": "Resesällskap som behöver samordna deltagare, datum och beslut före glampingbokning; skiljer sig från väder- och packguiden.",
-      "sourceUrls": [
-        "https://goglampingsweden.se/boka"
-      ],
-      "publishedAt": "2026-09-14T15:41:51Z",
-      "sourceCheckedAt": "2026-09-14T15:41:51Z"
-    },
-    "publishedDate": "2026-09-14"
-  },
-  {
-    "slug": "planera-glampingvistelse-vaxlande-vader",
-    "title": "Planera en glampingvistelse när vädret kan växla",
-    "metaDescription": "En glampinghelg behöver inte vara fullbokad med aktiviteter. Gör i stället en enkel plan som fungerar även om vädret ändras. Den här mallen hjälper dig att",
-    "publishedDate": "2026-09-07",
-    "intro": "En glampinghelg behöver inte vara fullbokad med aktiviteter. Gör i stället en enkel plan som fungerar även om vädret ändras. Den här mallen hjälper dig att skilja det som måste vara klart före avresan från sådant du kan bestämma på plats.",
-    "sections": [
-      {
-        "heading": "Börja med uppgifterna för just din bokning",
-        "content": "Läs bokningsbekräftelsen innan du gör packlistan. Kontrollera vilket boende du valt, antalet personer och de besked du fått om ankomst och avresa. Utgå från den egna bokningen när du tar reda på vad som ingår.\n\nSkriv upp frågor som fortfarande saknar svar, till exempel hur ankomsten fungerar eller var du ska vända dig vid en ändring. Bekräftelsen är bättre underlag än att anta att alla glampingboenden har samma utrustning och rutiner. Ta kontakt innan avresan om något viktigt är oklart."
-      },
-      {
-        "heading": "Gör en plan med tre lösa hållpunkter",
-        "content": "Välj något att se fram emot under förmiddagen, något för eftermiddagen och en enkel idé för kvällen. Lämna utrymme mellan dem. Då behöver du inte göra om hela dagen för att en promenad blir kortare eller ett besök tar längre tid.\n\nFör varje hållpunkt kan du anteckna vad den kräver: ett väderfönster, en bokning, transport eller en kontrollerad öppettid. Spara länken till arrangörens egen information. Den här guiden anger inga aktuella öppettider eller tillgängliga aktiviteter; kontrollera dem för dina resdatum."
-      },
-      {
-        "heading": "Packa efter behov och bekräftad utrustning",
-        "content": "Utgå från vad ni vill göra och vad boendet bekräftat att det finns på plats. En kort lista per person minskar risken att både glömma något viktigt och packa samma sak flera gånger.\n\n- Kläder som går att anpassa när temperaturen förändras.\n- Skor som passar den planerade promenaden.\n- Regnskydd för er och det ni vill hålla torrt.\n- Personliga saker och laddare som ni behöver under vistelsen.\n- En bok, kortlek eller annan lugn sysselsättning.\n- Bokningsuppgifter och kontaktväg sparade så att de är lätta att hitta.\n\nKontrollera väderprognosen nära avresan och justera listan. Köp inte utrustning enbart för att den står i en generell campinglista."
-      },
-      {
-        "heading": "Ha ett alternativ som också känns som ledighet",
-        "content": "En reservplan behöver inte vara en andra fullständig resplan. Det kan räcka att flytta en utflykt till en annan del av dagen eller välja en kortare aktivitet. Prata före resan om vad ni helst vill hinna med och vad som är helt valfritt.\n\nOm ni vill besöka ett ställe i närheten, kontrollera dess egen information om tider och bokning. Gör samma kontroll även för reservplanen. Ett sparat förslag från förra sommaren säger inte att verksamheten är öppen den dag ni kommer."
-      },
-      {
-        "heading": "Samla ankomsten i en enda anteckning",
-        "content": "Skriv adressen, den bekräftade ankomstinformationen och er kontaktväg till boendet i samma anteckning. Lägg till sådant ni själva behöver samordna, som vem som tar med en gemensam väska eller hur ni reser.\n\nDet gör det lättare att släppa logistiken när ni väl är framme. Dela bara den information som resesällskapet behöver. Koder och privata bokningsuppgifter hör inte hemma i en offentlig resplan eller i bilder från vistelsen."
-      },
-      {
-        "heading": "Välj boende och datum innan du fyller helgen",
-        "content": "Bergs Slussar Glamping ligger vid Göta kanal. På webbplatsen kan du läsa om boendet och gå vidare till bokningssidan för de datum du är intresserad av. Kontrollera det aktuella erbjudandet där; den här pack- och planeringsmallen innebär ingen garanti om lediga platser eller vad som ingår.\n\nNär boendet är valt kan du låta resten av planen vara enkel. En lyckad förberedelse är att ni vet hur ni kommer fram och har med det ni behöver, samtidigt som det finns plats för en lugn stund."
-      },
-      {
-        "heading": "Underlag och nästa steg",
-        "content": "AI-assisterad originalguide. Arbetsmallen är ett förslag att anpassa till din situation. Produktinformationen kontrollerades den 7 september 2026 mot webbplatsens aktuella innehåll. Läs mer hos [Se boende och bokning](/boka)."
-      }
-    ],
-    "ctaHref": "/boka",
-    "ctaLabel": "Se boende och bokning",
-    "editorial": {
-      "createdWith": "ChatGPT",
-      "aiAssisted": true,
-      "publishedAt": "2026-09-07T11:15:50.299501+00:00",
-      "sourceCheckedAt": "2026-09-07T11:15:50.299501+00:00",
-      "sourceUrls": [
-        "https://goglampingsweden.se"
-      ],
-      "searchIntent": "Planera och packa för glamping vid varierande väder utan obekräftade aktivitets- eller utrustningslöften"
-    }
   }
 ]

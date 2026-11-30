@@ -21,7 +21,10 @@ Vi delar platsen Bergs Slussar med dessa aktörer, men är en separat verksamhet
 
 - [Startsida](/): Översikt, boende, priser och bokning för glampingen vid Bergs Slussar.
 - [Boende vid Bergs Slussar](/boende-bergs-slussar): Beskrivning av tält, faciliteter och området.
-- [Övernattning Bergs Slussar](/overnattning-bergs-slussar): Praktisk info om övernattning vid slussarna.
+- [Besöksguide till Bergs slussar](/blogg/bergs-slussar-guide)
+- [Inför din vistelse](/blogg/infor-din-vistelse)
+- [Glamping i maj](/glamping-i-maj)
+- [Höstglamping i september](/hostglamping)
 - [Boende vid Göta kanal](/boende-gota-kanal): Boende i direkt anslutning till Göta kanal.
 - [Glamping Göta kanal](/glamping-gota-kanal): Glamping längs hela kanalsträckan, med fokus på Bergs Slussar.
 - [Glamping Östergötland](/glamping-ostergotland): Glamping i Östergötland nära Linköping, Vreta Kloster och Roxen.
@@ -30,7 +33,3 @@ Vi delar platsen Bergs Slussar med dessa aktörer, men är en separat verksamhet
 - [Romantisk weekend Östergötland](/romantisk-weekend-ostergotland): Weekendpaket för par.
 - [Blogg](/blogg): Guider och tips om Göta kanal, Bergs Slussar och Östergötland.
 - [Bokningsvillkor](/bokningsvillkor): Avbokning, in- och utcheckning, ordningsregler.
-
-## Optional
-
-- [Hantera bokning](/#hantera-bokning): Ändra eller avboka via Sirvoy.

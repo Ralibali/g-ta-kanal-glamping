@@ -98,7 +98,7 @@ const RomantiskWeekendOstergotland = () => {
                 </Link>{" "}
                 eller om{" "}
                 <Link
-                  to="/overnattning-bergs-slussar"
+                  to="/boende-bergs-slussar"
                   className="text-primary hover:underline font-medium"
                 >
                   övernattning vid Bergs Slussar

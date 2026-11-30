@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { staticPagesPlugin } from "./scripts/prerender.mjs";
 import { componentTagger } from "lovable-tagger";
 
 // Publishable (public) Lovable Cloud config — safe fallbacks so the built app
@@ -22,7 +23,8 @@ export default defineConfig(({ mode }) => {
       overlay: false,
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  ssr: { noExternal: ["react-helmet-async"] },
+  plugins: [react(), staticPagesPlugin(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

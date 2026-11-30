@@ -74,8 +74,16 @@ function StayboostWidget({ slug }: { slug: string }) {
   </div>;
 }
 
-export default function BookingWidget() {
+function BookingForm() {
   if (bookingConfig.provider === "sirvoy") return <SirvoyBookingWidget />;
   if (bookingConfig.provider === "unavailable") return <BookingHelp />;
   return <StayboostWidget slug={bookingConfig.slug} />;
+}
+
+export default function BookingWidget() {
+  const lang = useLang();
+  return <><BookingForm /><noscript><p className="p-4 text-center">
+    {t(lang, "För bokningshjälp utan JavaScript, mejla värden.", "For booking help without JavaScript, email the host.", "Für eine Buchung ohne JavaScript schreiben Sie uns eine E-Mail.")}{" "}
+    <a className="underline" href={`mailto:${BOOKING_CONTACT}`}>{BOOKING_CONTACT}</a>
+  </p></noscript></>;
 }

@@ -13,6 +13,7 @@ const ScrollReveal = ({ children, className = "", delay = 0 }: Props) => {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,7 +31,7 @@ const ScrollReveal = ({ children, className = "", delay = 0 }: Props) => {
     <div
       ref={ref}
       className={`transition-all duration-700 ease-out ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        visible ? "motion-safe:animate-in motion-safe:fade-in" : ""
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >

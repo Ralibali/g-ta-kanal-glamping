@@ -1,4 +1,5 @@
-import { useLang } from "@/i18n/LanguageContext";
+import { bookUrl, rate } from "@/data/lodging";
+import { useLang, t } from "@/i18n/LanguageContext";
 import { useEffect, useState } from "react";
 
 const MobileBookingBar = () => {
@@ -31,14 +32,14 @@ const MobileBookingBar = () => {
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xs text-muted-foreground font-medium">
-            {lang === "en" ? "From 700 kr/person" : "Från 700 kr/person"}
+            {t(lang, `Från ${rate()} kr/natt`, `From SEK ${rate("en")}/night`, `Ab ${rate("de")} SEK/Nacht`)}
           </p>
           <p className="text-sm font-semibold text-foreground">
             {lang === "en" ? "Glamping by Göta Canal" : "Glamping vid Göta kanal"}
           </p>
         </div>
         <a
-          href="/boka"
+          href={bookUrl(lang)}
           className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-6 py-3 rounded-full text-sm font-bold shadow-lg shadow-primary/25 hover:scale-105 active:scale-95 transition-transform whitespace-nowrap"
         >
           {lang === "en" ? "Book now" : "Boka nu"}

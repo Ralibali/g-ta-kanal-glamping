@@ -1,104 +1,17 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Check, MapPin, Car, Clock, ArrowRight } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { LanguageProvider } from "@/i18n/LanguageContext";
+import SeoLanding from "@/components/SeoLanding";
+import { mapUrl, siteOrigin } from "@/data/lodging";
 
-const GlampingLinkoping = () => {
-  useEffect(() => {
-    document.title = "Glamping nära Linköping – Bergs Slussar Glamping | Göta kanal";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "Glamping bara 15 minuter från Linköping vid Bergs Slussar och Göta kanal. Ombonade tält med alla bekvämligheter. Boka online!");
-  }, []);
-
-  return (
-    <LanguageProvider value="sv">
-      <Navbar />
-      <main className="pt-24">
-        {/* JSON-LD */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "name": "Glamping nära Linköping – Bergs Slussar Glamping",
-          "description": "Glamping bara 15 minuter från Linköping vid Bergs Slussar och Göta kanal.",
-          "url": "https://goglampingsweden.se/glamping-linkoping",
-          "breadcrumb": {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://goglampingsweden.se/" },
-              { "@type": "ListItem", "position": 2, "name": "Glamping nära Linköping", "item": "https://goglampingsweden.se/glamping-linkoping" }
-            ]
-          }
-        })}} />
-
-        <article className="container max-w-3xl py-12 md:py-20">
-          <nav className="text-sm text-muted-foreground mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">Hem</Link>
-            <span className="mx-2">›</span>
-            <span className="text-foreground">Glamping nära Linköping</span>
-          </nav>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-              Glamping nära Linköping – 15 minuter till Bergs Slussar
-            </h1>
-
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Letar du efter en unik övernattning nära Linköping? Bergs Slussar Glamping erbjuder ombonade tält med allt du behöver för en avkopplande vistelse – bara 15 minuters bilresa från centrala Linköping. Här sover du vid Göta kanal i Östergötlands vackraste natur.
-            </p>
-
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Varför välja glamping vid Bergs Slussar?</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Bergs Slussar är en av de mest imponerande platserna längs Göta kanal. Med sina sju slussar i en trappa är det en av kanalens mest besökta platser – och det perfekta stället att kombinera historia, natur och komfortabelt boende. Till skillnad från vanlig camping erbjuder vi glamping med riktiga dubbelsängar, värme, minikylskåp och el i varje tält. Allt sänglinne, handdukar och städning ingår i priset.
-            </p>
-
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Så tar du dig hit från Linköping</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Från Linköpings centrum kör du norrut mot Ljungsbro och Vreta Kloster. Resan tar cirka 15 minuter med bil via E1/riksväg 36. Du kan också ta Östgötatrafikens bussar mot Berg eller Ljungsbro – hållplatsen ligger nära glampingområdet. Parkering finns på plats mot en liten avgift, och det är bara en kort promenad från parkeringen till tälten.
-            </p>
-
-            <div className="bg-sand rounded-2xl p-6 mb-8">
-              <h3 className="font-serif text-xl font-bold text-foreground mb-4">Snabbfakta</h3>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3"><MapPin className="text-primary shrink-0" size={18} /><span className="text-foreground">Adress: Bergs Slussar, Vreta Kloster (590 77)</span></div>
-                <div className="flex items-center gap-3"><Car className="text-primary shrink-0" size={18} /><span className="text-foreground">15 min med bil från Linköping, parkering på plats</span></div>
-                <div className="flex items-center gap-3"><Clock className="text-primary shrink-0" size={18} /><span className="text-foreground">Incheckning kl. 15:00, utcheckning kl. 11:00</span></div>
-              </div>
-            </div>
-
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Vad som gör platsen unik</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Bergs Slussar är inte bara en historisk plats – det är en upplevelse. Under sommarmånaderna passerar båtar genom slussarna varje dag, och området bjuder på restauranger, caféer och natursköna promenader. Sjön Roxen ligger alldeles intill med badmöjligheter och paddleboard-uthyrning. Stjärnorpsravinen erbjuder spännande vandringar, och cykling längs kanalen är ett populärt alternativ.
-            </p>
-
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Det här ingår i priset</h2>
-            <div className="grid sm:grid-cols-2 gap-3 mb-8">
-              {["Bäddade sängar med sänglinne & handdukar", "El för laddning och utrustning", "Minikylskåp och fläkt", "Kaffe, te & en flaska vatten", "Städning vid utcheckning", "Tillgång till servicehus med dusch & toalett"].map((item) => (
-                <div key={item} className="flex items-start gap-2">
-                  <Check className="text-primary shrink-0 mt-0.5" size={18} />
-                  <span className="text-foreground text-sm">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-muted-foreground leading-relaxed mb-8">
-              Frukost kan bokas som tillval via Bostället – perfekt för dig som vill göra glampingupplevelsen extra komplett. Vill du utforska mer av regionen? Läs om{" "}
-              <Link to="/glamping-gota-kanal" className="text-primary hover:underline font-medium">glamping vid Göta kanal</Link>.
-            </p>
-
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
-              <Link to="/boka" className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg">
-                Boka glamping vid Bergs Slussar
-                <ArrowRight size={20} />
-              </Link>
-            </motion.div>
-          </motion.div>
-        </article>
-      </main>
-      <Footer />
-    </LanguageProvider>
-  );
-};
-
-export default GlampingLinkoping;
+export default function GlampingLinkoping() {
+  return <SeoLanding title="Glamping nära Linköping – 15 minuter till Berg" description="Ta bilen, bussen eller cykeln från Linköping till glampingen vid Bergs slussar. Hitta rätt parkering, hållplats och väg fram till tältet vid Oscars sluss."
+    canonical={siteOrigin + "/glamping-linkoping"} breadcrumbLabel="Glamping nära Linköping" h1="Glamping nära Linköping – 15 minuter till Bergs slussar"
+    intro={<p>Från Linköping kan du åka ut efter jobbet och hinna äta kvällsmat vid kanalen. Tälten ligger vid Oscars sluss i Berg, på andra sidan Vreta kloster från staden. Så här hittar du hit med bil, buss eller cykel.</p>}
+    sections={[
+      {h2:"Med bil från Linköping",body:<><p>Räkna med ungefär 15 minuter från Linköping, beroende på startpunkt och trafik. Kör mot Berg och Vreta kloster och följ skyltarna till Bergs slussar. Använd <a href={mapUrl}>kartan till Oscars Slussar 2</a> för att se var tälten ligger. Parkera på skyltad besöksparkering och följ gångvägen sista biten. Betala enligt skylten där du ställer bilen.</p><p>Om du har barn i bilen eller mycket packning är det bekvämt att lägga saker för första kvällen i en separat väska. På meddelandet inför ankomst ser du vilket tält som är ditt. Blir du osäker mellan gästhamnen och slusstrappan kan du <Link to="/kontakt">kontakta värden</Link>.</p></>},
+      {h2:"Buss från Linköpings resecentrum",body:<p>Sök från Linköpings resecentrum till Bergs slussar i <a href="https://www.ostgotatrafiken.se/">Östgötatrafikens reseplanerare</a>. Välj din faktiska resdag och kontrollera både hållplatsen och promenaden från avstigningen. Kvällar, söndagar och helgdagar kan ha andra avgångar. Om ni vill äta i Linköping på hemvägen är det praktiskt att välja returen redan innan ni lämnar stan. Spara kartan i telefonen så har du vägen till tältet även om uppkopplingen varierar.</p>},
+      {h2:"Cykla till Berg och fortsätt längs kanalen",body:<p>Från Linköping går det att följa gång- och cykelvägar ut mot Berg. Använd en cykelkarta som visar vägen från just din stadsdel. När du når kanalen kan du parkera cykeln och gå med den genom den mest välbesökta delen av slussområdet. Dragvägen västerut passar som utflykt nästa dag. Ta med lås och regnskydd till väskorna. För frågor om förvaring av en särskild cykel eller laddning, hör av dig före avresa.</p>},
+      {h2:"En natt mellan stad och kanal",body:<p>Ordinarie incheckning börjar klockan 15. Har ni några timmar över före ankomst kan ni besöka en plats i Linköping och sedan ta sista sträckan ut till Berg. Handdukar och sänglinne väntar i tältet, så de tar ingen plats i cykelväskan. På avresedagen checkar ni ut senast klockan 11. <Link to="/blogg/bergs-slussar-guide">Besöksguiden visar vad ni hinner se på en förmiddag</Link>.</p>},
+    ]}
+    faqs={[{q:"Vilken adress ska jag lägga in?",a:"Oscars Slussar 2, Vreta Kloster. Tälten står vid kanalen i Berg utanför Linköping. Besöksparkeringen ligger en kort promenad därifrån."},{q:"Går det att resa utan bil?",a:"Ja. Planera resan med Östgötatrafiken eller välj cykel. Ta en extra titt på sista avgången om du kommer sent."}]}
+    cta={{heading:"Stanna över vid kanalen",text:"Sök på dina datum för att se vilka av de tre tälten som är lediga.",button:"Se datum och pris"}} />;
+}

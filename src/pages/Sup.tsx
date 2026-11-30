@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
-import { Waves, ShieldCheck, Clock, Lock, CheckCircle2, Zap, MapPin, AlertTriangle } from "lucide-react";
+
+import { Waves, ShieldCheck, Clock, Lock, CheckCircle2, Zap, AlertTriangle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import ChatWidget from "@/components/ChatWidget";
 import heroImg from "@/assets/sup-canal.jpg";
 
 const SWISH = "1230628289";
-const LOCK_CODE = "1234";
 
 type Lang = "sv" | "en";
 
 export default function Sup() {
   const [lang, setLang] = useState<Lang>("sv");
   const [qty, setQty] = useState<1 | 2>(1);
-  const [revealed, setRevealed] = useState(false);
+
 
   useEffect(() => {
     const meta = document.createElement("meta");
@@ -31,7 +30,7 @@ export default function Sup() {
     h1: "SUPa på kanalen",
     intro: "Glid ut på Göta kanal. Ett helt dygn på vattnet — flytväst ingår.",
     badge1: "Endast två SUP:ar",
-    badge2: "Koden visas direkt",
+    badge2: "Kod från värden",
     badge3: "Betala med Swish",
     choose: "Välj antal",
     one: "1 SUP",
@@ -43,12 +42,8 @@ export default function Sup() {
     incl2: "Paddel ingår",
     incl3: "24 timmar",
     payCta: "Swisha",
-    paySub: "Koden visas direkt efteråt",
-    paid: "Betalt — koden är upplåst",
-    waitTitle: "Koden låses upp efter betalning",
-    waitHint: "Tryck på Swisha ovan så öppnas Swish och koden visas här när betalning är genomförd.",
+    paySub: "Värden bekräftar betalningen",
     codeLabel: "Kod till hänglåset",
-    codeHint: "Skåpet står vid bryggan. Lås tillbaka när ni paddlat klart — nästa gäst vill också SUPa.",
     rulesTitle: "Bra att veta innan ni SUPar",
     r1: "Hyrtiden är 24 timmar från upplåsning.",
     r2: "Flytväst ska bäras på vattnet — alltid.",
@@ -61,7 +56,7 @@ export default function Sup() {
     h1: "Paddle the canal",
     intro: "Glide out onto Göta Kanal. A full 24 hours on the water — life vest included.",
     badge1: "Only two SUPs",
-    badge2: "Instant unlock code",
+    badge2: "Access from the host",
     badge3: "Pay with Swish",
     choose: "Choose how many",
     one: "1 SUP",
@@ -73,12 +68,8 @@ export default function Sup() {
     incl2: "Paddle included",
     incl3: "24 hours",
     payCta: "Swish",
-    paySub: "Code reveals right after",
-    paid: "Paid — code unlocked",
-    waitTitle: "Code unlocks after payment",
-    waitHint: "Tap Swish above — Swish opens and the code appears here once payment is complete.",
+    paySub: "The host confirms payment",
     codeLabel: "Lock code",
-    codeHint: "The cabinet is by the jetty. Lock it back when you're done — the next guest wants to SUP too.",
     rulesTitle: "Good to know before you paddle",
     r1: "Rental period is 24 hours from unlock.",
     r2: "Life vest must be worn on the water — always.",
@@ -100,8 +91,7 @@ export default function Sup() {
       }).catch(() => {});
     } catch {}
 
-    setRevealed(true);
-    toast.success(t.paid);
+
     window.open(webUrl, "_blank", "noopener,noreferrer");
     setTimeout(() => {
       document.getElementById("lock-code-block")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -161,7 +151,7 @@ export default function Sup() {
               return (
                 <button
                   key={n}
-                  onClick={() => { setQty(n); setRevealed(false); }}
+                  onClick={() => setQty(n)}
                   className={`relative rounded-2xl border-2 p-4 text-left transition-all ${active ? "border-primary bg-primary/5 shadow-sm" : "border-border/60 hover:border-primary/40"}`}
                 >
                   {n === 2 && (
@@ -186,35 +176,10 @@ export default function Sup() {
           </div>
         </section>
 
-        {/* Lock code */}
-        <section id="lock-code-block" className={`rounded-3xl border bg-card p-5 transition-all ${revealed ? "border-primary shadow-xl" : "border-border/60"}`}>
-          <div className="flex items-center gap-2 mb-3">
-            <Lock className={`h-4 w-4 ${revealed ? "text-primary" : "text-muted-foreground"}`} />
-            <h2 className="font-serif text-lg text-foreground">{revealed ? t.codeLabel : t.waitTitle}</h2>
-          </div>
-
-          {revealed ? (
-            <>
-              <div className="relative rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-6 text-center overflow-hidden">
-                <div className="absolute top-3 right-3">
-                  <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] text-primary font-semibold">
-                    <CheckCircle2 className="h-3 w-3" /> {t.paid}
-                  </span>
-                </div>
-                <div className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground mb-2">{t.codeLabel}</div>
-                <div className="font-mono text-[4.5rem] sm:text-7xl tracking-[0.35em] text-foreground font-light leading-none">{LOCK_CODE}</div>
-              </div>
-              <p className="text-xs text-foreground/75 leading-relaxed mt-3 flex items-start gap-2">
-                <MapPin className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
-                <span>{t.codeHint}</span>
-              </p>
-            </>
-          ) : (
-            <div className="rounded-2xl border-2 border-dashed border-border bg-muted/30 p-6 text-center">
-              <div className="font-mono text-5xl tracking-[0.4em] text-muted-foreground/35">– – – –</div>
-              <p className="text-xs text-muted-foreground mt-3">{t.waitHint}</p>
-            </div>
-          )}
+        <section id="lock-code-block" className="rounded-3xl border bg-card p-5">
+          <h2 className="flex items-center gap-2 font-serif text-lg"><Lock size={18} />{t.codeLabel}</h2>
+          <p className="mt-2">{lang === "sv" ? "Kontakta värden för att kontrollera att en bräda är ledig innan du betalar. Du får låskoden av värden när Swish-betalningen har bekräftats." : "Contact the host to check that a board is available before paying. The host gives you the lock code once your Swish payment is confirmed."}</p>
+          <a className="underline" href="mailto:info@auroramedia.se">info@auroramedia.se</a>
         </section>
 
         {/* Rules */}
