@@ -32,6 +32,35 @@ export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true) {
   return url.href;
 }
 
+const STAYBOOST_BOOKING_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The owner's booking list in StayBoost. */
+export const STAYBOOST_ADMIN_BOOKINGS_URL = `${STAYBOOST_ORIGIN}/app/bokningar`;
+
+/**
+ * Where "Hantera" opens a booking synced from StayBoost: that booking, opened
+ * in StayBoost's booking list. A legacy Sirvoy booking with several tents
+ * opens its first stay; the other tents are listed right next to it. Null for
+ * rows without a StayBoost link.
+ */
+export function stayboostManageUrl(raw: unknown): string | null {
+  const link =
+    raw && typeof raw === "object" ? (raw as { stayboost?: { ids?: unknown } }).stayboost : null;
+  const ids = Array.isArray(link?.ids) ? link.ids : [];
+  const id = ids.find((value): value is string => typeof value === "string" && STAYBOOST_BOOKING_ID.test(value));
+  if (!id) return null;
+  const url = new URL(STAYBOOST_ADMIN_BOOKINGS_URL);
+  url.searchParams.set("booking", id.toLowerCase());
+  return url.href;
+}
+
+/** StayBoost's form for a phone or drop-in booking, opened straight away. */
+export function stayboostNewBookingUrl(): string {
+  const url = new URL(STAYBOOST_ADMIN_BOOKINGS_URL);
+  url.searchParams.set("create", "true");
+  return url.href;
+}
+
 export function allowedCheckoutUrl(value: unknown): string | null {
   if (typeof value !== "string") return null;
   try {

@@ -7,6 +7,9 @@ import {
   frameScrollOffset,
   resolveBookingConfig,
   stayboostBookingUrl,
+  stayboostManageUrl,
+  stayboostNewBookingUrl,
+  STAYBOOST_ADMIN_BOOKINGS_URL,
   STAYBOOST_PROPERTY_SLUG,
   visibleFrameArea,
 } from "./booking-provider";
@@ -25,6 +28,34 @@ describe("StayBoost booking provider", () => {
   it("uses the fixed StayBoost host and the requested language", () => {
     expect(stayboostBookingUrl("example", "de")).toBe("https://stayboost.se/boka/example?lang=de&embed=goglamping");
     expect(stayboostBookingUrl("example", "en", false)).toBe("https://stayboost.se/boka/example?lang=en");
+  });
+
+  it("opens a synced booking, or a new one, in StayBoost's admin", () => {
+    const id = "0b6f2a4e-1d2c-4f3e-9a8b-7c6d5e4f3a2b";
+    expect(STAYBOOST_ADMIN_BOOKINGS_URL).toBe("https://stayboost.se/app/bokningar");
+    expect(stayboostManageUrl({ stayboost: { reference: "SB-0B6F2A4E1D", ids: [id] } })).toBe(
+      `https://stayboost.se/app/bokningar?booking=${id}`,
+    );
+    // A Sirvoy booking with two tents opens its first stay.
+    expect(
+      stayboostManageUrl({ stayboost: { ids: ["1a2b3c4d-0000-4000-8000-000000000001", id] } }),
+    ).toBe("https://stayboost.se/app/bokningar?booking=1a2b3c4d-0000-4000-8000-000000000001");
+    expect(stayboostManageUrl({ stayboost: { ids: [id.toUpperCase()] } })).toBe(
+      `https://stayboost.se/app/bokningar?booking=${id}`,
+    );
+    for (const raw of [
+      null,
+      undefined,
+      "x",
+      {},
+      { sirvoy: { id: 1 } },
+      { stayboost: null },
+      { stayboost: { ids: "abc" } },
+      { stayboost: { ids: [] } },
+      { stayboost: { ids: ["../../app/installningar", 42, "x?create=true"] } },
+    ])
+      expect(stayboostManageUrl(raw)).toBeNull();
+    expect(stayboostNewBookingUrl()).toBe("https://stayboost.se/app/bokningar?create=true");
   });
 
   it("allows only HTTPS Stripe-hosted checkout redirects without credentials", () => {
