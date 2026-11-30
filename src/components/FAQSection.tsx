@@ -1,75 +1,47 @@
-import { ChevronDown } from "lucide-react";
-import { useState } from "react";
-import ScrollReveal from "./ScrollReveal";
-import { useLang } from "@/i18n/LanguageContext";
+import { useLang, t } from "@/i18n/LanguageContext";
+import { rate } from "@/data/lodging";
+import { JsonLd } from "./SiteMetaManager";
 
-const FAQSection = () => {
-  const lang = useLang();
-  const [openIdx, setOpenIdx] = useState<number | null>(0); // Auto-open first question
-
-  const faqs = lang === "en" ? [
-    { q: "What does glamping cost and what's included?", a: "The price includes cleaning, made beds, bed linen, towels, electricity, fan, mini fridge, gas heater, coffee, tea and a bottle of water. See current prices in the booking widget above." },
-    { q: "How do I book glamping at Bergs Slussar?", a: "It's easy! Scroll up to the booking section, select dates and number of guests, and follow the instructions. We offer glamping in Sweden by Göta Canal, just outside Linköping." },
-    { q: "Is there parking at Bergs Slussar?", a: "Yes, parking is available on-site for a small fee, just a short walk from the glamping tents." },
-    { q: "Are there toilets and showers?", a: "Yes, a fresh service house is located about 150 metres from the tents with toilets, showers and baby changing facilities." },
-    { q: "Is there food and a café at Bergs Slussar?", a: "Yes! There are restaurants and cafés in the area around Bergs Slussar. We also offer breakfast via Bostället as an add-on when booking." },
-    { q: "Can children stay in the glamping tents?", a: "Of course! Children up to 12 years have discounted prices and can sleep together with adults in the double bed or on the sofa bed. Tents 1 and 2 accommodate up to four guests each; tent 3 accommodates up to two. Choose a tent that fits your family by Göta Canal." },
-    { q: "Can we bring pets?", a: "Please contact us before booking if you wish to bring a pet. We may be able to accommodate depending on availability and season." },
-    { q: "How far is it from Linköping to Bergs Slussar?", a: "Bergs Slussar is located in Vreta Kloster, about 15 minutes by car from central Linköping." },
-    { q: "What are the booking terms?", a: <>Check-in from 3:00 PM, check-out by 11:00 AM. Free cancellation up to 5 days before arrival. Late check-out until 12:00 PM can be offered for 399 SEK. Optional cancellation protection (399 SEK) gives full refund up to arrival day. <a href="/bokningsvillkor" className="text-accent font-medium underline underline-offset-4 hover:no-underline">Read full booking terms →</a></> },
-    { q: "What is glamping in Sweden like?", a: "Glamping in Sweden means sleeping in nature with real comfort – proper beds, heating and cosy interiors. At Bergs Slussar by Göta Canal you combine peaceful, cosy tents with beautiful Östergötland scenery, hiking and canal culture." },
-    { q: "Why choose glamping in Östergötland?", a: "Östergötland offers a unique mix of culture and nature. With Göta Canal, Lake Roxen, Omberg Ecopark and proximity to Linköping, glamping in Östergötland gives you endless experiences just steps from your tent." },
-    { q: "When is glamping season in Sweden?", a: "Our glamping season runs from May to September. Summer is the most popular time, but late spring and early autumn offer quieter stays with beautiful nature and fewer visitors." },
-    { q: "Are you the same business as Bergs Slussar Vandrarhem (hostel)?", a: "No. Bergs Slussar Glamping (Go Glamping Sweden) is an independent glamping site operated by Aurora Media AB. We are not owned by, part of, or affiliated with Bergs Slussar Vandrarhem or any other lodging at Bergs Slussar – we just happen to share the same beautiful location by Göta Canal." },
-  ] : [
-    { q: "Vad kostar glamping vid Bergs Slussar och vad ingår i priset?", a: "Priserna varierar med säsong och tält och visas direkt i bokningswidgeten ovan – välj datum och antal gäster så ser du totalpriset. I priset ingår alltid städning, bäddade sängar med sänglinne, handdukar, el, värme, fläkt, minikylskåp, gasolvärmare samt kaffe, te och en flaska vatten. Frukost via Bostället kan läggas till som tillval. Sen utcheckning till kl. 12:00 kan bokas för 399 kr i mån av plats." },
-    { q: "Vad är glamping?", a: "Glamping är en kombination av camping och hotellkomfort. Du sover nära naturen i ett tält, men i en riktig bäddad säng med värme, el och minikylskåp. Hos oss vid Bergs Slussar slipper du både packningen och campingens enkla standard." },
-    { q: "Var ligger Bergs Slussar Glamping?", a: "Vi finns på Oscars Slussar 2 i Vreta Kloster, alldeles intill slusstrappan vid Bergs Slussar och Göta kanal i Östergötland." },
-    { q: "Hur långt är det från Linköping?", a: "Det tar cirka femton minuter med bil från centrala Linköping till glampingen. Östgötatrafikens bussar trafikerar också området med hållplats nära." },
-    { q: "Vad ingår i tälten?", a: "I varje tält ingår bäddade sängar med sänglinne, handdukar, värme, el, minikylskåp, fläkt samt kaffe, te och en flaska vatten. Städning vid utcheckning ingår också." },
-    { q: "Finns dusch och toalett?", a: "Ja, ett fräscht servicehus med dusch och toalett ligger cirka 150 meter från tälten." },
-    { q: "Kan barn bo på glampingen?", a: "Absolut. Barn upp till tolv år har rabatterade priser och kan sova tillsammans med vuxna i dubbelsängen eller på bäddsoffan. Tält 1 och 2 har plats för upp till fyra gäster vardera med dubbelsäng och en mindre bäddsoffa för två. Tält 3 har plats för högst två gäster." },
-    { q: "När är glampingsäsongen?", a: "Säsongen löper från maj till september. Juli och tidig augusti är intensivast medan juni och slutet av augusti ger en lugnare upplevelse." },
-    { q: "Hur bokar vi glamping vid Bergs Slussar?", a: "Det är enkelt! Scrolla upp till bokningssektionen på sidan, välj datum och antal gäster, och följ instruktionerna. Vi erbjuder glamping i Östergötland vid Göta kanal, strax utanför Linköping." },
-    { q: "Vad kostar glamping och vad ingår i priset?", a: "I priset ingår städning, bäddade sängar, sänglinne, handdukar, el, fläkt, minikylskåp, gasolvärmare, kaffe, te och en flaska vatten. Se aktuella priser i bokningswidgeten ovan." },
-    { q: "Finns det parkering vid Bergs Slussar?", a: "Ja, parkering finns på plats mot en liten avgift, bara en kort promenad från glampingtälten." },
-    { q: "Får vi ta med husdjur?", a: "Hör av er innan bokning om ni vill ta med husdjur. Beroende på tillgänglighet och säsong kan vi eventuellt ordna det." },
-    { q: "Vilka bokningsvillkor gäller?", a: <>Incheckning från kl. 15:00, utcheckning senast kl. 11:00. Kostnadsfri avbokning upp till fem dagar före ankomst. Sen utcheckning till kl. 12:00 kan erbjudas mot 399 kr. Vill du vara helt trygg kan du lägga till avbokningsskydd för 399 kr vid bokning – då får du full återbetalning oavsett anledning, ända fram till ankomstdagen. <a href="/bokningsvillkor" className="text-accent font-medium underline underline-offset-4 hover:no-underline">Läs alla bokningsvillkor →</a></> },
-    { q: "Är ni samma verksamhet som Bergs Slussar Vandrarhem?", a: "Nej. Bergs Slussar Glamping (Go Glamping Sweden) är en fristående glampinganläggning som drivs av Aurora Media AB. Vi ägs inte av, är inte en del av och samarbetar inte affärsmässigt med Bergs Slussar Vandrarhem eller något annat boende vid slussarna – vi råkar bara dela den vackra platsen vid Göta kanal." },
-  ];
-
-  return (
-    <section id="faq" className="py-24 md:py-32" style={{ background: "var(--section-gradient)" }}>
-      <div className="container max-w-3xl">
-        <ScrollReveal>
-          <div className="text-center mb-16">
-            <p className="text-accent font-sans text-sm tracking-[0.2em] uppercase mb-3 font-semibold">FAQ</p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-              {lang === "en" ? "Questions & answers about glamping at Bergs Slussar" : "Frågor & svar om glamping vid Bergs Slussar"}
-            </h2>
-          </div>
-        </ScrollReveal>
-
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <ScrollReveal key={i} delay={i * 60}>
-              <div className="bg-card rounded-2xl border border-border/50 overflow-hidden hover:shadow-md transition-shadow">
-                <button onClick={() => setOpenIdx(openIdx === i ? null : i)} className="w-full flex items-center justify-between p-6 text-left">
-                  <span className="font-serif text-lg font-semibold text-foreground pr-4">{faq.q}</span>
-                  <ChevronDown className={`text-accent shrink-0 transition-transform duration-300 ${openIdx === i ? "rotate-180" : ""}`} size={20} />
-                </button>
-                <div className={`overflow-hidden transition-all duration-300 ${openIdx === i ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}>
-                  <div className="px-6 pb-6">
-                    <div className="text-muted-foreground leading-relaxed">{faq.a}</div>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+const questions = {
+  sv: [
+    ["Vad kostar en natt och vad ingår?", `Ett tält kostar från ${rate()} kr per natt. Datum och antal gäster avgör totalpriset. Sänglinne, handdukar, värme, el, minikyl, kaffe, te och slutstädning ingår.`],
+    ["Var ligger tälten?", "Vid Oscars sluss i Berg, några minuters promenad från den stora slusstrappan och ungefär 15 minuter med bil från Linköping."],
+    ["Finns dusch och toalett?", "Ja, det gemensamma servicehuset ligger omkring 150 meter från tälten. Ta gärna med skor som fungerar på fuktigt gräs."],
+    ["Hur många får plats?", "Tält ett och två har en dubbelsäng och en mindre bäddsoffa för två. De rymmer högst fyra gäster vardera. Tält tre rymmer två."],
+    ["Hur bokar vi frukost?", "Frukost från Boställets Vedugnsbageri är ett tillval. Välj datum i bokningen för att se om den erbjuds under er vistelse."],
+    ["När är incheckning och utcheckning?", "Incheckning från klockan 15 och utcheckning senast klockan 11. En eventuell sen utcheckning behöver avtalas med värden."],
+    ["Var parkerar vi?", "Använd den skyltade besöksparkeringen vid Bergs slussar och följ avgiften på plats. Därifrån går ni till fots fram till tältet."],
+    ["Kan vi ta med hund?", "Hör av er före bokningen så att vi kan kontrollera lämpligt tält och tillgänglighet för era datum."],
+    ["När är säsongen?", "Normalt från maj till september. Bokningen visar tillgängliga nätter för det tält och det antal gäster ni väljer."],
+  ],
+  en: [
+    ["What does a night cost?", `Rates start at SEK ${rate("en")} per tent per night. The total depends on your dates and party size. Linen, towels, heating, electricity, a small fridge and cleaning are included.`],
+    ["Where are the tents?", "At Oscars Lock in Berg, a short walk from the flight of locks and about 15 minutes by car from Linköping."],
+    ["Where are the showers?", "The shared service building with toilets and showers is about 150 metres from the tents."],
+    ["How many people can stay?", "Tents one and two sleep up to four each. Tent three sleeps two. Enter everyone in your party when checking dates."],
+    ["Can we order breakfast?", "Breakfast from Boställets Vedugnsbageri is an optional extra when available for your dates."],
+    ["When can we check in and out?", "Check-in starts at 3 pm. Please check out by 11 am unless you have arranged a later time with your host."],
+    ["Can we bring a dog?", "Contact us before booking so we can check which tent is available for your stay."],
+  ],
+  de: [
+    ["Was kostet eine Nacht?", `Ab ${rate("de")} SEK pro Zelt und Nacht. Der Gesamtpreis hängt vom Datum und der Anzahl der Gäste ab. Bettwäsche, Handtücher, Heizung, Strom und Endreinigung sind inbegriffen.`],
+    ["Wo liegen die Zelte?", "An der Oscar-Schleuse in Berg, wenige Gehminuten von der Schleusentreppe und etwa 15 Autominuten von Linköping entfernt."],
+    ["Wo befinden sich Dusche und WC?", "Im gemeinsamen Servicehaus, rund 150 Meter von den Zelten entfernt."],
+    ["Wie viele Gäste können übernachten?", "Zelt eins und zwei bieten jeweils Platz für bis zu vier Personen. Zelt drei ist für höchstens zwei Personen ausgelegt."],
+    ["Gibt es Frühstück?", "Frühstück von Boställets Vedugnsbageri können Sie hinzubuchen, wenn es für Ihren Reisetermin angeboten wird."],
+    ["Wann sind Anreise und Abreise?", "Die Anreise ist ab 15 Uhr möglich. Die reguläre Abreise erfolgt bis 11 Uhr."],
+    ["Kann mein Hund mitkommen?", "Fragen Sie bitte vor der Buchung nach, welches Zelt für Ihren Aufenthalt mit Hund verfügbar ist."],
+  ],
 };
-
-export default FAQSection;
+export default function FAQSection() {
+  const lang = useLang();
+  const faqs = questions[lang];
+  return <section id="faq" className="py-20 bg-secondary"><div className="container max-w-3xl">
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([name, text]) =>
+      ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }} />
+    <h2 className="mb-8 font-serif text-3xl md:text-5xl">{t(lang, "Vanliga frågor", "Frequently asked questions", "Häufige Fragen")}</h2>
+    {faqs.map(([q,a]) => <details key={q} className="border-b border-border py-4">
+      <summary className="cursor-pointer text-lg font-semibold">{q}</summary><p className="mt-3 text-muted-foreground">{a}</p>
+    </details>)}
+  </div></section>;
+}

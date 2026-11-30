@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import PageHead, { JsonLd } from "@/components/SiteMetaManager";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
@@ -6,56 +6,14 @@ import { blogPosts } from "@/data/blogPosts";
 const SITE = "https://goglampingsweden.se";
 
 const Blog = () => {
-  useEffect(() => {
-    document.title = "Blogg | Bergs Slussar Glamping";
-
-    const setMeta = (selector: string, attr: string, name: string, content: string) => {
-      let el = document.head.querySelector(selector) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-    setMeta('meta[name="description"]', "name", "description", "Inspiration, tips och berättelser från vår glamping vid Göta kanal och Bergs Slussar i Östergötland.");
-    setMeta('meta[property="og:title"]', "property", "og:title", "Blogg | Bergs Slussar Glamping");
-    setMeta('meta[property="og:description"]', "property", "og:description", "Inspiration, tips och berättelser från vår glamping vid Göta kanal.");
-    setMeta('meta[property="og:url"]', "property", "og:url", `${SITE}/blogg`);
-    setMeta('meta[property="og:type"]', "property", "og:type", "website");
-
-    let canon = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canon) {
-      canon = document.createElement("link");
-      canon.setAttribute("rel", "canonical");
-      document.head.appendChild(canon);
-    }
-    canon.setAttribute("href", `${SITE}/blogg`);
-
-    const bcId = "blog-breadcrumb-jsonld";
-    let bc = document.getElementById(bcId) as HTMLScriptElement | null;
-    if (!bc) {
-      bc = document.createElement("script");
-      bc.type = "application/ld+json";
-      bc.id = bcId;
-      document.head.appendChild(bc);
-    }
-    bc.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Hem", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: "Blogg", item: `${SITE}/blogg` },
-      ],
-    });
-
-    return () => {
-      bc?.remove();
-    };
-  }, []);
 
   return (
     <div className="min-h-screen bg-background">
+      <PageHead title="Guider till Bergs slussar och Göta kanal" description="Planera en utflykt till Bergs slussar. Hitta lokala promenader, matställen och praktiska råd inför en natt vid Göta kanal." />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Hem", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Guider", item: SITE + "/blogg" },
+      ] }} />
       {/* Header */}
       <div className="bg-primary text-primary-foreground py-20 md:py-28">
         <div className="container max-w-4xl">
@@ -67,7 +25,7 @@ const Blog = () => {
             Tillbaka till startsidan
           </Link>
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
-            Bloggen
+            Guider till Bergs slussar och Göta kanal
           </h1>
           <p className="text-primary-foreground/60 text-lg max-w-xl">
             Inspiration, tips och berättelser från vår glamping vid Göta kanal.
@@ -88,7 +46,7 @@ const Blog = () => {
                 <div className="md:col-span-2 aspect-[4/3] rounded-2xl overflow-hidden">
                   <img
                     src={post.heroImage}
-                    alt={post.title}
+                    alt={post.heroAlt ?? post.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

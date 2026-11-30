@@ -24,7 +24,7 @@ const ActivitiesSection = () => {
     <section id="aktiviteter" className="py-24 md:py-32 bg-background">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}

@@ -1,7 +1,7 @@
 import { readPrivacyConsent } from './privacyConsent';
 /** Shared gate for first-party usage telemetry. A legacy decision never grants consent. */
 const CONSENT_KEY = 'glamping_ga4_consent_v2';
-const PRIVATE_PATHS = ['/admin', '/stad', '/cleaning', '/frukost', '/breakfast', '/jobb', '/chat', '/stay', '/en/stay', '/de/stay', '/s', '/checkin', '/checka-in', '/en/checkin', '/de/checkin', '/incheckad', '/en/checked-in', '/de/eingecheckt', '/unsubscribe'];
+const PRIVATE_PATHS = ['/admin', '/stad', '/cleaning', '/frukost', '/breakfast', '/jobb', '/chat', '/stay', '/en/stay', '/de/stay', '/s', '/checkin', '/checka-in', '/en/checkin', '/de/checkin', '/incheckad', '/en/checked-in', '/de/eingecheckt', '/unsubscribe', '/incheckning-glamping', '/hantera-din-bokning-nedan', '/bokniung', '/under-vistelsen', '/de/under-vistelsen', '/during-your-stay', '/sup'];
 
 export function hasTelemetryConsent(): boolean {
   return readPrivacyConsent(CONSENT_KEY)?.analytics === true;

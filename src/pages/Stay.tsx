@@ -1,3 +1,4 @@
+import { GuestAccess } from "@/components/GuestAccess";
 import { useEffect, useState } from "react";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
-import { TENT_BY_ID, lockCodeFor } from "@/cleaning/config";
+import { TENT_BY_ID } from "@/cleaning/config";
 import addonEarlyCheckinImg from "@/assets/glamping-exterior-deck.jpg";
 import heroImg from "@/assets/glamping-sunset.jpg";
 import addonBreakfastImg from "@/assets/glamping-interior-cozy.jpg";
@@ -623,10 +624,6 @@ export default function Stay({ initialLang }: StayProps = {}) {
   const hasFika = confirmedSlugs.has("fika_bag");
   const hasEarly = confirmedSlugs.has("early_checkin");
   const hasLate = confirmedSlugs.has("late_checkout");
-  const lockRevealHour = hasEarly ? 12 : 15;
-  const [year, month, day] = data.booking.checkin_date.split("-").map(Number);
-  const lockCodeVisible = Boolean(data.booking.checked_in_at) || Date.now() >= new Date(year, month - 1, day, lockRevealHour, 0, 0).getTime();
-
   const scrollToAddons = () => {
     document.getElementById("addons-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -827,12 +824,7 @@ export default function Stay({ initialLang }: StayProps = {}) {
                                 <span className="font-medium">{posOf(tl.id)}</span>
                               </div>
                             )}
-                            {lockCodeVisible && (
-                              <div className="mt-1 text-sm text-muted-foreground">
-                                🔒 {lang === "en" ? "Lock code" : lang === "de" ? "Schlosscode" : "Kod till hänglåset"}:{" "}
-                                <span className="font-mono tracking-widest text-foreground font-semibold">{lockCodeFor(tl.id)}</span>
-                              </div>
-                            )}
+
                           </div>
                         </div>
                       ))}
@@ -869,20 +861,7 @@ export default function Stay({ initialLang }: StayProps = {}) {
                 <div className="text-muted-foreground">
                   {ci} → {co} · {t.nights(data.booking.nights ?? 1)}
                 </div>
-                {!lockCodeVisible && (
-                  <div className="mt-3 rounded-md border border-primary/30 bg-primary/5 p-3">
-                    <div className="font-medium text-foreground">
-                      🔒 {isSv ? "Koden till hänglåset visas här när det är dags att checka in." : "The lock code appears here when it is time to check in."}
-                    </div>
-                  </div>
-                )}
-                {lockCodeVisible && multi && (
-                  <div className="text-xs text-muted-foreground">
-                    {Array.from(new Set(allTents.map((id) => lockCodeFor(id)))).length === 1
-                      ? (isSv ? `Samma kod till alla ${tentLabels.length} tälten.` : `Same code for all ${tentLabels.length} tents.`)
-                      : (isSv ? "Varje tält har sin egen kod — se ovan." : "Each tent has its own code — see above.")}
-                  </div>
-                )}
+                <GuestAccess key={token} token={token} lang={lang === "sv" || lang === "de" ? lang : "en"} />
                 {/* Snabbåtgärder — direkt access till det gästen behöver mest */}
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <a
@@ -1425,7 +1404,7 @@ export default function Stay({ initialLang }: StayProps = {}) {
             </InfoRow>
 
             <InfoRow icon={<Wifi className="h-4 w-4" />} title={isSv ? "Wifi" : "Wifi"}>
-              <WifiCard isSv={isSv} />
+              <a href="#stay-access" className="underline">{isSv ? "Se wifi för ditt tält" : "View Wi-Fi details for your tent"}</a>
             </InfoRow>
 
             <InfoRow icon={<Flame className="h-4 w-4" />} title={isSv ? "Eldning & grill" : "Fire & BBQ"}>
@@ -1515,62 +1494,6 @@ function InfoRow({ icon, title, children }: { icon: React.ReactNode; title: stri
     </div>
   );
 }
-
-function WifiCard({ isSv }: { isSv: boolean }) {
-  const ssid = "Mercusys_6858";
-  const password = "70048594";
-  const wifiString = `WIFI:T:WPA;S:${ssid};P:${password};;`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(wifiString)}`;
-  const [copied, setCopied] = useState<string | null>(null);
-  const copy = async (value: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(key);
-      setTimeout(() => setCopied(null), 1500);
-    } catch {}
-  };
-  return (
-    <div className="mt-1 rounded-xl border border-border bg-card p-3 sm:p-4">
-      <div className="flex flex-col sm:flex-row gap-4 items-start">
-        <div className="flex-1 min-w-0 w-full space-y-2">
-          <div>
-            <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
-              {isSv ? "Nätverk" : "Network"}
-            </div>
-            <button
-              onClick={() => copy(ssid, "ssid")}
-              className="w-full flex items-center justify-between gap-2 rounded-lg bg-muted/60 hover:bg-muted px-3 py-2 text-left transition"
-            >
-              <span className="font-mono text-sm sm:text-base text-foreground truncate">{ssid}</span>
-              {copied === "ssid" ? <Check className="h-4 w-4 text-primary shrink-0" /> : <Copy className="h-4 w-4 text-muted-foreground shrink-0" />}
-            </button>
-          </div>
-          <div>
-            <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
-              {isSv ? "Lösenord" : "Password"}
-            </div>
-            <button
-              onClick={() => copy(password, "pw")}
-              className="w-full flex items-center justify-between gap-2 rounded-lg bg-muted/60 hover:bg-muted px-3 py-2 text-left transition"
-            >
-              <span className="font-mono text-sm sm:text-base text-foreground truncate">{password}</span>
-              {copied === "pw" ? <Check className="h-4 w-4 text-primary shrink-0" /> : <Copy className="h-4 w-4 text-muted-foreground shrink-0" />}
-            </button>
-          </div>
-          <p className="text-xs text-muted-foreground pt-1">
-            {isSv
-              ? "Skanna QR-koden med kameran för att ansluta direkt. Täckningen är starkast nära servicehuset."
-              : "Scan the QR code with your camera to connect instantly. Signal is strongest near the service house."}
-          </p>
-        </div>
-        <div className="mx-auto sm:mx-0 shrink-0 rounded-lg bg-white p-2 border border-border">
-          <img src={qrUrl} alt={isSv ? "QR-kod för wifi" : "Wifi QR code"} width={140} height={140} className="block" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 
 function Centered({ children }: { children: React.ReactNode }) {
   return <div className="min-h-screen flex items-center justify-center p-6 text-center text-muted-foreground">{children}</div>;

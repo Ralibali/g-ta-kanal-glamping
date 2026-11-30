@@ -188,11 +188,11 @@ Deno.serve(async (req) => {
     const link = await getOrCreateShortLink(supabase, baseUrl, targetUrl, b.id, 'uv')
     const msg = buildBody(firstName, link, lang)
     const result = await sendSms(toPhone, msg)
-    return new Response(JSON.stringify({ status: result ? 'sent' : 'no_provider', link }), {
+    return new Response(JSON.stringify({ status: result ? 'sent' : 'no_provider' }), {
       status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (err) {
-    return new Response(JSON.stringify({ status: 'failed', error: String(err) }), {
+    return new Response(JSON.stringify({ status: 'failed' }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }

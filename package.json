@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-editorial.mjs",
+    "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "editorial:check": "node scripts/editorial-check.mjs",
     "prebuild": "npm run editorial:check",
-    "test:privacy-edge": "node scripts/test-edge-privacy.mjs"
+    "test:privacy-edge": "node scripts/test-edge-privacy.mjs",
+    "test:seo": "node scripts/check-public-html.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

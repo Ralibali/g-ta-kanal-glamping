@@ -19,6 +19,7 @@ initGa4({
     "/s",
     "/check-in",
     "/checked-in",
+    "/incheckning-glamping", "/hantera-din-bokning-nedan", "/bokniung", "/under-vistelsen", "/de/under-vistelsen", "/during-your-stay", "/sup",
     "/unsubscribe", "/checkin", "/checka-in", "/en/checkin", "/de/checkin", "/incheckad", "/en/checked-in", "/de/eingecheckt"
   ],
   "consentKey": "glamping_ga4_consent_v2"

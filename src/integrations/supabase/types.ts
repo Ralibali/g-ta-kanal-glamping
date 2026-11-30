@@ -1347,6 +1347,12 @@ export type Database = {
         }
         Relationships: []
       }
+      tent_access_details: {
+        Row: { tent_id: string; lock_code: string; wifi_name: string | null; wifi_password: string | null }
+        Insert: { tent_id: string; lock_code: string; wifi_name?: string | null; wifi_password?: string | null }
+        Update: { tent_id?: string; lock_code?: string; wifi_name?: string | null; wifi_password?: string | null }
+        Relationships: []
+      }
       tent_stays: {
         Row: {
           adults: number
@@ -1602,6 +1608,10 @@ export type Database = {
           vacation_pay: number
           vacation_pct: number
         }[]
+      }
+      get_stay_access: {
+        Args: { p_token: string }
+        Returns: { tent_id: string; lock_code: string; wifi_name: string | null; wifi_password: string | null }[]
       }
       get_stay_by_token: { Args: { p_token: string }; Returns: Json }
       has_role: {

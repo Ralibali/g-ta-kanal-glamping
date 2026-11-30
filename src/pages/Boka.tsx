@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import "./Boka.css";
+import PageHead from "@/components/SiteMetaManager";
+import { bookUrl, rate } from "@/data/lodging";
+import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ShieldCheck, CalendarCheck, MailCheck, ChevronDown, ArrowRight, Mail } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
@@ -18,15 +20,6 @@ const PALETTE = {
   sand: "#D7C7AC",
   gold: "#B59465",
 };
-
-const FONT_STYLES = `
-  .boka-page { font-family: 'Manrope', system-ui, sans-serif; color: ${PALETTE.text}; background: ${PALETTE.white}; }
-  .boka-page h1, .boka-page h2, .boka-page h3 { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
-  .boka-eyebrow { font-family: 'Manrope', sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
-  @media (prefers-reduced-motion: reduce) {
-    .boka-page * { animation: none !important; transition: none !important; }
-  }
-`;
 
 type BokaLang = "sv" | "en" | "de";
 
@@ -48,7 +41,7 @@ const COPY = {
     heroTitle1: "Sov mjukt.",
     heroTitle2: "Vakna vid vattnet.",
     heroLead: "Ombonade glampingtält med bäddade sängar, värme och el – mitt vid Bergs slussar, 15 minuter från Linköping.",
-    heroPrice: "Från 1\u00a0595 kr/natt – allt ingår",
+    heroPrice: `Från ${rate("sv")} kr per tält och natt`,
     heroCta: "Se lediga datum",
     heroChip1: "Bäddade sängar",
     heroChip2: "Privat uteplats",
@@ -66,7 +59,7 @@ const COPY = {
     benefitsTitle: "Allt för ett lugnare dygn",
     benefits: [
       { title: "Riktiga bäddade sängar", text: "Mjuka madrasser, rena lakan och varma täcken – redo när ni kliver in." },
-      { title: "Värme och el i tältet", text: "Behaglig temperatur året om och uttag för det ni behöver." },
+      { title: "Värme och el i tältet", text: "Värm tältet när kvällen blir sval och ladda telefonen vid sängen." },
       { title: "Handdukar och sänglinne ingår", text: "Inget att packa eller bära – allt finns på plats när ni anländer." },
       { title: "Egen uteplats", text: "Sitt ute med en kopp kaffe och låt morgonen vakna i lugn och ro." },
       { title: "Frukost kan läggas till", text: "Lägg till en god frukost vid bokningen och börja dagen ostressat.", stayboost: { title: "Frukost när den erbjuds", text: "Se vilka tillval som är tillgängliga för dina datum i bokningen." } },
@@ -117,7 +110,7 @@ const COPY = {
     heroTitle1: "Sleep softly.",
     heroTitle2: "Wake up by the water.",
     heroLead: "Cosy glamping tents with made-up beds, heating and electricity – right by Bergs Locks, 15 minutes from Linköping.",
-    heroPrice: "From 1\u00a0595 SEK/night – everything included",
+    heroPrice: `From SEK ${rate("en")} per tent per night`,
     heroCta: "See available dates",
     heroChip1: "Made-up beds",
     heroChip2: "Private terrace",
@@ -135,7 +128,7 @@ const COPY = {
     benefitsTitle: "Everything for a calmer stay",
     benefits: [
       { title: "Real made-up beds", text: "Soft mattresses, clean linens and warm duvets – ready the moment you step in." },
-      { title: "Heating & electricity", text: "Comfortable temperature year-round and outlets for what you need." },
+      { title: "Heating & electricity", text: "Warm the tent on cool evenings and charge your phone by the bed." },
       { title: "Towels and linens included", text: "Nothing to pack or carry – it's all waiting for you on arrival." },
       { title: "Private terrace", text: "Sit outside with a cup of coffee and let the morning wake up in peace." },
       { title: "Breakfast can be added", text: "Add a lovely breakfast at booking and start the day without a rush.", stayboost: { title: "Breakfast when available", text: "See which extras are available for your dates in the booking form." } },
@@ -186,7 +179,7 @@ const COPY = {
     heroTitle1: "Weich schlafen.",
     heroTitle2: "Am Wasser aufwachen.",
     heroLead: "Gemütliche Glamping-Zelte mit bezogenen Betten, Heizung und Strom – direkt an den Schleusen von Berg, 15 Minuten von Linköping entfernt.",
-    heroPrice: "Ab 1\u00a0595 SEK/Nacht – alles inklusive",
+    heroPrice: `Ab ${rate("de")} SEK pro Zelt und Nacht`,
     heroCta: "Verfügbare Daten ansehen",
     heroChip1: "Bezogene Betten",
     heroChip2: "Private Terrasse",
@@ -204,7 +197,7 @@ const COPY = {
     benefitsTitle: "Alles für einen ruhigeren Aufenthalt",
     benefits: [
       { title: "Echte bezogene Betten", text: "Weiche Matratzen, saubere Laken und warme Decken – bereit, wenn Sie eintreten." },
-      { title: "Heizung & Strom im Zelt", text: "Angenehme Temperatur das ganze Jahr über und Steckdosen für alles, was Sie brauchen." },
+      { title: "Heizung & Strom im Zelt", text: "An kühlen Abenden können Sie das Zelt heizen und Ihr Telefon am Bett laden." },
       { title: "Handtücher und Bettwäsche inklusive", text: "Nichts zu packen oder zu tragen – alles ist bei Ihrer Ankunft vorbereitet." },
       { title: "Eigene Terrasse", text: "Sitzen Sie draußen mit einer Tasse Kaffee und lassen Sie den Morgen in Ruhe erwachen." },
       { title: "Frühstück kann hinzugefügt werden", text: "Fügen Sie ein leckeres Frühstück bei der Buchung hinzu und starten Sie den Tag entspannt.", stayboost: { title: "Frühstück nach Verfügbarkeit", text: "Im Buchungsformular sehen Sie, welche Extras für Ihre Reisedaten verfügbar sind." } },
@@ -601,7 +594,6 @@ const Steps = ({ t }: { t: Copy }) => (
 );
 
 const FAQ = ({ t }: { t: Copy }) => {
-  const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="py-24 md:py-32" style={{ background: PALETTE.cream }}>
       <div className="max-w-3xl mx-auto px-6 md:px-8">
@@ -609,37 +601,10 @@ const FAQ = ({ t }: { t: Copy }) => {
         <h2 className="text-4xl md:text-5xl mb-12">{t.faqTitle}</h2>
 
         <div className="divide-y" style={{ borderColor: `${PALETTE.primary}33` }}>
-          {t.faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={i} style={{ borderColor: `${PALETTE.primary}26`, borderTopWidth: i === 0 ? 1 : 0, borderBottomWidth: 1, borderStyle: "solid" }}>
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between py-5 md:py-6 text-left"
-                  style={{ minHeight: 48 }}
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-lg md:text-xl pr-6" style={{ fontFamily: "'Cormorant Garamond', serif", color: PALETTE.text }}>
-                    {f.q}
-                  </span>
-                  <ChevronDown
-                    size={20}
-                    strokeWidth={1.5}
-                    style={{
-                      color: PALETTE.primary,
-                      transform: isOpen ? "rotate(180deg)" : "rotate(0)",
-                      transition: "transform 250ms",
-                    }}
-                  />
-                </button>
-                {isOpen && (
-                  <p className="pb-6 text-[15px] leading-relaxed" style={{ color: "#3a4a3d" }}>
-                    {f.stayboostAnswer ?? f.a}
-                  </p>
-                )}
-              </div>
-            );
-          })}
+          {t.faqs.map(f => <details key={f.q} className="border-b py-5">
+            <summary className="cursor-pointer font-serif text-xl">{f.q}</summary>
+            <p className="pt-4 leading-relaxed">{f.stayboostAnswer ?? f.a}</p>
+          </details>)}
         </div>
 
         <div className="mt-14 text-center">
@@ -661,51 +626,16 @@ interface BokaProps {
 }
 
 const Boka = ({ lang: initialLang }: BokaProps = {}) => {
-  const [lang, setLang] = useState<BokaLang>(
-    initialLang === "en" ? "en" : initialLang === "de" ? "de" : "sv"
-  );
+  const lang = initialLang ?? "sv";
+  const navigate = useNavigate();
   const t = COPY[lang];
 
-  useEffect(() => {
-    const id = "boka-font-link";
-    if (!document.getElementById(id)) {
-      const link = document.createElement("link");
-      link.id = id;
-      link.rel = "stylesheet";
-      link.href = "/fonts/site-fonts.css";
-      document.head.appendChild(link);
-    }
-  }, []);
-
-  const canonical =
-    lang === "en" ? "https://goglampingsweden.se/en/boka"
-    : lang === "de" ? "https://goglampingsweden.se/de/boka"
-    : "https://goglampingsweden.se/boka";
-  const ogLocale = lang === "en" ? "en_US" : lang === "de" ? "de_DE" : "sv_SE";
-
   return (
-    <HelmetProvider>
       <LanguageProvider value={lang}>
-        <Helmet>
-          <html lang={lang} />
-          <title>{t.metaTitle}</title>
-          <meta name="description" content={t.metaDesc} />
-          <link rel="canonical" href={canonical} />
-          <link rel="alternate" hrefLang="sv" href="https://goglampingsweden.se/boka" />
-          <link rel="alternate" hrefLang="en" href="https://goglampingsweden.se/en/boka" />
-          <link rel="alternate" hrefLang="de" href="https://goglampingsweden.se/de/boka" />
-          <link rel="alternate" hrefLang="x-default" href="https://goglampingsweden.se/boka" />
-          <meta property="og:title" content={t.metaTitle} />
-          <meta property="og:description" content={t.metaDesc} />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content={canonical} />
-          <meta property="og:image" content="https://goglampingsweden.se/og-image.jpg" />
-          <meta property="og:locale" content={ogLocale} />
-        </Helmet>
-        <style>{FONT_STYLES}</style>
+        <PageHead title={t.metaTitle} description={t.metaDesc} />
 
         <div className="boka-page">
-          <Header t={t} lang={lang} onLang={setLang} />
+          <Header t={t} lang={lang} onLang={next => navigate(bookUrl(next))} />
           <main>
             <Hero t={t} />
             <BookingCard t={t} />
@@ -718,7 +648,7 @@ const Boka = ({ lang: initialLang }: BokaProps = {}) => {
           <StickyMobileCTA t={t} />
         </div>
       </LanguageProvider>
-    </HelmetProvider>
+
   );
 };
 

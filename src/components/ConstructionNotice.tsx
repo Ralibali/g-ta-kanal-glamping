@@ -1,5 +1,5 @@
 import { Info } from "lucide-react";
-import { useLang } from "@/i18n/LanguageContext";
+import { useLang, t } from "@/i18n/LanguageContext";
 
 const ConstructionNotice = () => {
   const lang = useLang();
@@ -9,12 +9,12 @@ const ConstructionNotice = () => {
       <Info className="text-accent shrink-0 mt-0.5" size={20} />
       <div>
         <p className="font-semibold text-foreground text-sm mb-1">
-          {lang === "en" ? "Information about ongoing construction" : "Information om pågående bygge"}
+          {t(lang, "Besökscentrum vid slussarna", "Visitor centre at the locks", "Besucherzentrum an den Schleusen")}
         </p>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          {lang === "en"
-            ? "Göta Kanal is currently building a new visitor centre near the glamping site. The view may temporarily be limited by a road, but the work itself does not disturb your stay."
-            : "Just nu bygger Göta Kanal ett nytt besökscentrum i närheten av glampingen. Utsikten kan tillfälligt vara begränsad av en väg, men arbetet i sig stör inte din vistelse."}
+          {t(lang, "Göta kanalbolaget bygger ett besökscentrum nära tälten. Arbetet kan påverka ljudnivån och utsikten. Hör gärna av dig inför din vistelse om du vill veta hur det ser ut på plats.",
+              "A visitor centre is being built near the tents. The work can affect noise levels and views. Contact us for an update before your stay.",
+              "In der Nähe der Zelte entsteht ein Besucherzentrum. Die Arbeiten können die Aussicht und den Geräuschpegel beeinflussen. Fragen Sie uns vor der Anreise nach dem aktuellen Stand.")}
         </p>
       </div>
     </div>

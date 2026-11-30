@@ -1,10 +1,11 @@
+import { homeUrl, bookUrl, mapUrl } from "@/data/lodging";
 import { Mail, MessageCircle } from "lucide-react";
-import { useLang } from "@/i18n/LanguageContext";
+import { useLang, t } from "@/i18n/LanguageContext";
 
 const Footer = () => {
   const lang = useLang();
-  const homePath = lang === "en" ? "/en" : "/";
-  const bookingPath = lang === "en" ? "/en/boka" : "/boka";
+  const homePath = homeUrl(lang);
+  const bookingPath = bookUrl(lang);
   const sectionHref = (section: string) => `${homePath}#${section}`;
 
   return (
@@ -14,24 +15,23 @@ const Footer = () => {
           <div>
             <p className="font-serif text-2xl font-bold mb-3">Bergs Slussar Glamping</p>
             <p className="text-white/60 text-sm leading-relaxed">
-              {lang === "en"
-                ? "Cosy glamping by Göta Canal in Östergötland. Nature, comfort and relaxation – 15 minutes from Linköping."
-                : "Mysig glamping vid Göta kanal i Östergötland. Natur, komfort och avkoppling – 15 minuter från Linköping."}
+              {t(lang, "Mysig glamping vid Göta kanal i Östergötland. Natur, komfort och avkoppling – 15 minuter från Linköping.", "Cosy glamping by Göta Canal in Östergötland. Nature, comfort and relaxation – 15 minutes from Linköping.", "Glamping am Göta-Kanal in Östergötland, etwa 15 Minuten von Linköping entfernt.")}
             </p>
             <p className="text-white/40 text-sm mt-4">© {new Date().getFullYear()} Bergs Slussar Glamping</p>
           </div>
 
           <div>
-            <p className="font-semibold mb-4 text-white/90">{lang === "en" ? "Quick links" : "Snabblänkar"}</p>
-            <nav aria-label={lang === "en" ? "Footer navigation" : "Sidfotsmeny"} className="flex flex-col gap-2 text-sm text-white/60">
-              <a href={bookingPath} className="hover:text-white transition-colors">{lang === "en" ? "Book" : "Boka"}</a>
-              <a href={sectionHref("talten")} className="hover:text-white transition-colors">{lang === "en" ? "The tents" : "Om tälten"}</a>
-              <a href={sectionHref("aktiviteter")} className="hover:text-white transition-colors">{lang === "en" ? "Activities" : "Aktiviteter"}</a>
-              <a href={sectionHref("kontakt")} className="hover:text-white transition-colors">{lang === "en" ? "Find us" : "Hitta hit"}</a>
+            <p className="font-semibold mb-4 text-white/90">{t(lang, "Snabblänkar", "Quick links", "Links")}</p>
+            <nav aria-label={t(lang, "Sidfotsmeny", "Footer navigation", "Weitere Seiten")} className="flex flex-col gap-2 text-sm text-white/60">
+              <a href={bookingPath} className="hover:text-white transition-colors">{t(lang, "Boka", "Book", "Buchen")}</a>
+              <a href={sectionHref("talten")} className="hover:text-white transition-colors">{t(lang, "Om tälten", "The tents", "Die Zelte")}</a>
+              <a href={sectionHref("aktiviteter")} className="hover:text-white transition-colors">{t(lang, "Aktiviteter", "Activities", "Aktivitäten")}</a>
+              <a href={sectionHref("kontakt")} className="hover:text-white transition-colors">{t(lang, "Hitta hit", "Find us", "Anfahrt")}</a>
               <a href={sectionHref("faq")} className="hover:text-white transition-colors">FAQ</a>
-              <a href="/blogg" className="hover:text-white transition-colors">{lang === "en" ? "Guides and inspiration" : "Guider och inspiration"}</a>
-              <a href="/integritet" className="hover:text-white transition-colors">{lang === "en" ? "Privacy and cookies" : "Integritet och cookies"}</a>
-              <a href="/bokningsvillkor" className="hover:text-white transition-colors">{lang === "en" ? "Booking terms" : "Bokningsvillkor"}</a>
+              <a href="/blogg" className="hover:text-white transition-colors">{t(lang, "Guider och inspiration", "Guides and inspiration", "Reiseführer (Schwedisch)")}</a>
+              <a href="/integritet" className="hover:text-white transition-colors">{t(lang, "Integritet och cookies", "Privacy and cookies", "Datenschutz (Schwedisch)")}</a>
+              <a href="/bokningsvillkor" className="hover:text-white transition-colors">{t(lang, "Bokningsvillkor", "Booking terms", "Buchungsbedingungen (Schwedisch)")}</a>
+              {lang === "sv" && <><a href="/boende-bergs-slussar">Boende vid Bergs slussar</a><a href="/blogg/infor-din-vistelse">Inför din vistelse</a></>}
               <a href="/glamping-linkoping" className="hover:text-white transition-colors">Glamping nära Linköping</a>
               <a href="/glamping-gota-kanal" className="hover:text-white transition-colors">Glamping vid Göta kanal</a>
               <a href="/glamping-ostergotland" className="hover:text-white transition-colors">Glamping i Östergötland</a>
@@ -39,25 +39,23 @@ const Footer = () => {
           </div>
 
           <div>
-            <p className="font-semibold mb-4 text-white/90">{lang === "en" ? "Contact" : "Kontakt"}</p>
+            <p className="font-semibold mb-4 text-white/90">{t(lang, "Kontakt", "Contact", "Kontakt")}</p>
             <div className="flex flex-col gap-3 text-sm text-white/60">
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("open-chat"))}
+              <a href="/kontakt"
                 className="hover:text-white flex items-center gap-2 transition-colors text-left"
               >
-                <MessageCircle size={14} aria-hidden="true" /> {lang === "en" ? "Contact us (chat)" : "Kontakta oss (chatt)"}
-              </button>
+                <MessageCircle size={14} aria-hidden="true" /> {t(lang, "Kontakta oss", "Contact us", "Kontakt")}
+              </a>
               <a href="mailto:info@auroramedia.se" className="hover:text-white flex items-center gap-2 transition-colors">
                 <Mail size={14} aria-hidden="true" /> info@auroramedia.se
               </a>
               <a
-                href="https://maps.google.com/?q=58.5357,15.5012"
+                href={mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition-colors"
               >
-                {lang === "en" ? "Open in Google Maps" : "Öppna i Google Maps"}
+                {t(lang, "Öppna i Google Maps", "Open in Google Maps", "In Google Maps öffnen")}
               </a>
               <div className="flex gap-4 mt-2">
                 <a

@@ -1,165 +1,19 @@
 import { Link } from "react-router-dom";
 import SeoLanding from "@/components/SeoLanding";
+import { mapUrl, rate, siteOrigin } from "@/data/lodging";
 
-const BoendeBergsSlussar = () => {
-  return (
-    <SeoLanding
-      title="Boende vid Bergs Slussar – glamping vid Göta kanal"
-      description="Boende vid Bergs Slussar i Östergötland. Ombonade glampingtält med riktiga sängar, värme och el – femton minuter från Linköping."
-      canonical="https://goglampingsweden.se/boende-bergs-slussar"
-      breadcrumbLabel="Boende vid Bergs Slussar"
-      h1="Boende vid Bergs Slussar – sov nära slussarna och Göta kanal"
-      intro={
-        <>
-          <p>
-            Letar du efter boende vid Bergs Slussar? Hos oss bor du i ombonade
-            glampingtält bara några minuters promenad från slusstrappan, med
-            Göta kanal och Roxen alldeles intill. Vi ligger i Vreta Kloster,
-            cirka femton minuter med bil från Linköping, och tar emot par,
-            familjer och vänner som vill kombinera natur med riktig komfort.
-          </p>
-          <p>
-            Här slipper du både hotellets fyra väggar och campingens enkla
-            standard. I tälten finns bäddade sängar, värme, el, minikylskåp och
-            handdukar, och servicehuset med dusch och toalett ligger nära. Det
-            är ett lugnt och naturnära alternativ för dig som vill uppleva en
-            av Östergötlands vackraste platser utan att kompromissa på
-            bekvämligheten.
-          </p>
-        </>
-      }
-      sections={[
-        {
-          h2: "Bo mitt i Bergs Slussar-området",
-          body: (
-            <>
-              <p>
-                Bergs Slussar är en av de mest besökta platserna längs Göta
-                kanal. Den välkända slusstrappan med sju slussar i följd
-                lockar båtar och vandrare hela sommaren, och på kvällarna
-                lägger sig ett särskilt lugn över området. När du bor hos oss
-                har du allt detta inom gångavstånd – du kan ta morgonkaffet
-                vid kanalen och se den första båten slussas redan innan
-                dagsbesökarna anlänt.
-              </p>
-              <p>
-                Området är också utgångspunkt för promenader till
-                Stjärnorpsravinen, slottsruinen och vidare ner mot Roxen. För
-                dig som söker boende i Bergs Slussar med möjlighet att stanna
-                kvar och utforska i lugn takt är det här en av regionens
-                bästa baspunkter.
-              </p>
-            </>
-          ),
-        },
-        {
-          h2: "Vad ingår i ditt boende",
-          body: (
-            <>
-              <p>
-                Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats
-                för upp till fyra gäster vardera. Tält 3 har plats för högst två gäster.
-                Sängarna är bäddade vid ankomst, med riktigt sänglinne och rena
-                handdukar. I varje tält finns el för laddning, värme för svala
-                kvällar, ett minikylskåp och en fläkt för varma dagar. Kaffe,
-                te och en flaska vatten står framme.
-              </p>
-              <p>
-                Servicehuset på området har dusch och toalett, och städning
-                vid utcheckning ingår alltid. Frukost kan bokas som tillval
-                via grannen Bostället. Du kan läsa mer om hela upplevelsen
-                under vår sida om{" "}
-                <Link
-                  to="/glamping-gota-kanal"
-                  className="text-primary hover:underline font-medium"
-                >
-                  glamping vid Göta kanal
-                </Link>
-                .
-              </p>
-            </>
-          ),
-        },
-        {
-          h2: "Boende nära Linköping utan stadens brus",
-          body: (
-            <>
-              <p>
-                För dig som söker boende nära Linköping men vill komma bort
-                från trafiken är vi ett naturligt val. Färden tar runt femton
-                minuter med bil via Vreta Kloster, och Östgötatrafiken
-                trafikerar området med buss. När du anländer möts du av
-                kanalens lugn, fågelsång och en utsikt som är svår att slå.
-              </p>
-              <p>
-                Vill du veta mer om vägen hit och vad du kan göra på plats
-                hittar du detaljer på vår sida om{" "}
-                <Link
-                  to="/glamping-linkoping"
-                  className="text-primary hover:underline font-medium"
-                >
-                  glamping nära Linköping
-                </Link>
-                .
-              </p>
-            </>
-          ),
-        },
-        {
-          h2: "Aktiviteter och utflykter på gångavstånd",
-          body: (
-            <>
-              <p>
-                Boendet vid Bergs Slussar är perfekt för dig som gillar att
-                röra på dig. Längs kanalens dragvägar går det bra att cykla
-                eller promenera mil efter mil, och i Roxen finns badplatser,
-                paddleboard och fiske. Stjärnorps slottsruin nås genom en
-                vacker skogsstig, och de lokala caféerna och restaurangerna
-                ligger inom några minuters promenad.
-              </p>
-              <p>
-                Vill du upptäcka mer av regionen kan du läsa om hela{" "}
-                <Link
-                  to="/glamping-ostergotland"
-                  className="text-primary hover:underline font-medium"
-                >
-                  Östergötland som glampingdestination
-                </Link>
-                .
-              </p>
-            </>
-          ),
-        },
-      ]}
-      faqs={[
-        {
-          q: "Var ligger ert boende vid Bergs Slussar?",
-          a: "Vi finns på Oscars Slussar 2 i Vreta Kloster, alldeles intill slusstrappan vid Bergs Slussar. Det är cirka femton minuter med bil från Linköping centrum.",
-        },
-        {
-          q: "Vad är skillnaden mot vanlig camping?",
-          a: "I våra glampingtält sover du i bäddade sängar med riktigt sänglinne och har el, värme och minikylskåp i tältet. Du behöver inte ta med sovsäck, madrass eller köksutrustning.",
-        },
-        {
-          q: "Finns dusch och toalett på området?",
-          a: "Ja, det finns ett servicehus med dusch och toalett som du når på en kort promenad från tälten. Städning ingår vid utcheckning.",
-        },
-        {
-          q: "Kan jag boka frukost?",
-          a: "Frukost kan bokas som tillval via Bostället, vår granne på området. Det är ett uppskattat sätt att starta dagen utan att behöva fixa något själv.",
-        },
-        {
-          q: "När är ni öppna?",
-          a: "Säsongen löper från maj till september då vädret tillåter en bekväm vistelse i tälten och kanalen är som vackrast.",
-        },
-      ]}
-      cta={{
-        heading: "Boka ditt boende vid Bergs Slussar",
-        text: "Tre tält, en av Östergötlands vackraste platser och allt du behöver för en avkopplande vistelse. Säsongen är kort – välj dina datum medan plats finns.",
-        button: "Boka nu",
-      }}
-    />
-  );
-};
-
-export default BoendeBergsSlussar;
+export default function BoendeBergsSlussar() {
+  return <SeoLanding title="Boende vid Bergs Slussar – tält, pris och frukost"
+    description="Sov vid Oscars sluss i ett av tre glampingtält. Jämför bäddar, se pris per natt och hitta frukost, dusch och parkering vid Bergs slussar."
+    canonical={siteOrigin + "/boende-bergs-slussar"} breadcrumbLabel="Boende vid Bergs Slussar" h1="Boende vid Bergs Slussar"
+    intro={<p>Vid Oscars sluss kan du stanna över natten i ett färdigbäddat tält, några minuters promenad från den stora slusstrappan. Här hittar du vad som ingår, vad som kostar extra och hur det ser ut sista biten fram till tältet.</p>}
+    sections={[
+      {h2:"Finns det hotell vid Bergs Slussar?",body:<><p>Vid slussarna kan du boka rum på Bergs Slussars vandrarhem eller bo i våra glampingtält med riktiga sängar, värme och el. Vill du ha ett traditionellt hotellrum med eget badrum finns hotell i Linköping, cirka 15 minuter bort med bil. Hos oss går du ungefär 150 meter till dusch och toalett i det gemensamma servicehuset.</p><p>Tälten står vid Oscars sluss på västra sidan av gästhamnen. Du kan alltså följa båtarna längs kanalen till fots efter incheckning. Vandrarhemmet och glampingen har olika värdar och egna bokningar.</p></>},
+      {h2:"Vad ingår och hur många bäddar finns det?",body:<p>Sjöbrisretreatet och Naturkärnan har dubbelsäng och en mindre bäddsoffa för två, med plats för upp till fyra gäster i varje tält. Lugnets yta tar högst två gäster. Sängarna är bäddade när du kommer. Handdukar, el, värme, fläkt, minikylskåp, kaffe, te och slutstädning ingår. På uteplatsen finns plats att sitta ner med morgonkaffet innan du går till slussarna.</p>},
+      {h2:"Pris per natt",body:<p>En natt kostar från {rate()} kr per tält. Datum, tält och antal gäster påverkar slutpriset. Välj hela sällskapet i <Link to="/boka">bokningen för att se totalpris och tillgänglighet</Link>. För en natt tidigt eller sent på säsongen finns särskilda råd om <Link to="/glamping-i-maj">glamping i maj</Link> och <Link to="/hostglamping">höstglamping i september</Link>.</p>},
+      {h2:"Frukost vid kanalen",body:<p>Frukosten är ett tillval. När Boställets Vedugnsbageri erbjuder frukost för dina datum kan du lägga till den i bokningen. I bekräftelsen ser du vad du har beställt. Du kan också ta med egen frukost och använda minikylen. Om ni tänker äta middag ute, kolla öppettiden för just den kvällen när ni väljer matställe.</p>},
+      {h2:"Parkering och promenaden fram",body:<p>Använd besöksparkeringen vid Bergs slussar och följ skyltningen på plats för avgift och parkeringstid. Sista biten till tälten går till fots. <a href={mapUrl}>Kartan visar läget vid Oscars sluss</a>. Kommer ni med buss, cykel eller mycket packning finns mer hjälp i <Link to="/glamping-linkoping">vägbeskrivningen från Linköping</Link>. I <Link to="/blogg/bergs-slussar-guide">guiden till slussområdet</Link> finns promenader, café och tips om var det är lätt att följa en båt.</p>},
+    ]}
+    faqs={[{q:"När kan vi checka in och ut?",a:"Incheckning börjar klockan 15 och ordinarie utcheckning är senast klockan 11. Om ni behöver andra tider, kontakta värden före ankomst."},{q:"Kan vi boka för bara en natt?",a:"Sök på ankomst- och avresedatum i direktbokningen. Där visas vilka tält som är tillgängliga för just den natten."}]}
+    cta={{heading:"Boka en natt vid Bergs slussar",text:"Välj datum och antal gäster för att se lediga tält, frukost och hela priset.",button:"Se lediga tält"}} />;
+}

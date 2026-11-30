@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import PageHead from "@/components/SiteMetaManager";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Waves, Footprints, Ship, ArrowRight } from "lucide-react";
@@ -7,14 +7,11 @@ import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
 const GlampingGotaKanal = () => {
-  useEffect(() => {
-    document.title = "Glamping vid Göta kanal – Bergs Slussar, Östergötland";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "Upplev Göta kanal från ett glamping-tält vid Bergs Slussar. Boka din övernattning direkt vid kanalen i Östergötland.");
-  }, []);
+
 
   return (
     <LanguageProvider value="sv">
-      <Navbar />
+      <PageHead title="Glamping vid Göta kanal" description="Bo vid kanalen i Berg. Sov i ett uppvärmt tält med bäddad säng och upptäck dragvägen, gästhamnen och slusstrappan till fots." /><Navbar solid />
       <main className="pt-24">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -35,7 +32,6 @@ const GlampingGotaKanal = () => {
           "name": "Bergs Slussar",
           "description": "Bergs slussar är en slusstrappa med sju slussar längs Göta kanal i Östergötland. En av kanalens mest besökta platser.",
           "url": "https://goglampingsweden.se/glamping-gota-kanal",
-          "geo": { "@type": "GeoCoordinates", "latitude": 58.5357, "longitude": 15.5012 },
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Vreta Kloster",
@@ -52,7 +48,7 @@ const GlampingGotaKanal = () => {
             <span className="text-foreground">Glamping vid Göta kanal</span>
           </nav>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
               Glamping vid Göta kanal – Sov direkt intill slussarna
             </h1>
@@ -97,6 +93,9 @@ const GlampingGotaKanal = () => {
               Bergs Slussar ligger centralt i Östergötland, bara 15 minuter från Linköping. Vill du veta mer om vad regionen erbjuder? Läs om{" "}
               <Link to="/glamping-ostergotland" className="text-primary hover:underline font-medium">glamping i Östergötland</Link>.
             </p>
+
+            <h2 className="font-serif text-2xl font-bold mb-4">En kväll längs dragvägen</h2>
+            <p className="text-muted-foreground leading-relaxed mb-6">Kommer du på cykel kan den sista etappen få sluta vid tältet. Lämna väskorna och gå ner mot Roxen medan det fortfarande är ljust. På vägen tillbaka passar det att stanna vid gästhamnen och se om ett kök är öppet för kvällen. Fråga om öppettider innan ni bestämmer er, särskilt om ni reser före eller efter sommarens högsäsong. <Link to="/blogg/bergs-slussar-guide" className="underline">Besöksguiden till Bergs slussar</Link> visar var slusstrappan börjar och vilka vägar som passar om ni vill promenera en kortare sträcka.</p>
 
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
               <Link to="/boka" className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg">

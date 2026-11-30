@@ -1,4 +1,4 @@
-// Records a Swish-paid purchase (late_checkout or sup_rental) and notifies the owner.
+// Records a Swish payment request (late_checkout or sup_rental) and notifies the owner.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
@@ -52,8 +52,7 @@ Deno.serve(async (req) => {
     quantity: qty,
     unit_price_sek: addon.price_sek,
     total_sek: total,
-    status: 'paid',
-    paid_at: new Date().toISOString(),
+    status: 'requested',
   }).select('id').single()
   if (insertErr) {
     return new Response(JSON.stringify({ error: insertErr.message }), {
@@ -66,11 +65,11 @@ Deno.serve(async (req) => {
   const ownerEmail = String((settings ?? []).find(s => s.key === 'owner_email')?.value ?? 'info@auroramedia.se')
 
   const subject = kind === 'late_checkout'
-    ? `Sen utcheckning bokad – ${booking?.guest_name ?? 'okänd gäst'}`
-    : `SUP-uthyrning (${qty} st) bokad${booking?.guest_name ? ` – ${booking.guest_name}` : ''}`
+    ? `Förfrågan om sen utcheckning – ${booking?.guest_name ?? 'okänd gäst'}`
+    : `SUP-uthyrning (${qty} st) begärd${booking?.guest_name ? ` – ${booking.guest_name}` : ''}`
 
   const lines = [
-    kind === 'late_checkout' ? 'En gäst har just bokat sen utcheckning till kl 12:00 (399 kr).' : `En gäst har just hyrt ${qty} SUP (${total} kr) i 24 timmar.`,
+    kind === 'late_checkout' ? 'En gäst vill boka sen utcheckning till kl 12:00 (399 kr).' : `En gäst vill hyra ${qty} SUP (${total} kr) i 24 timmar.`,
     '',
     `Belopp: ${total} kr (Swish till 1230628289)`,
     booking ? `Gäst: ${booking.guest_name ?? '—'}` : 'Gäst: SUP-walk-in (ingen bokning kopplad)',
@@ -80,7 +79,7 @@ Deno.serve(async (req) => {
     booking?.email ? `E-post: ${booking.email}` : '',
     booking?.phone ? `Telefon: ${booking.phone}` : '',
     '',
-    'Syns nu under Tillvalsbeställningar i admin.',
+    'Kontrollera betalningen i Swish före bekräftelse. Se Tillvalsbeställningar i admin.',
   ].filter(Boolean).join('\n')
 
   try {

@@ -3,8 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { CheckCircle, KeyRound, ShieldCheck, ArrowLeft, MapPin, AlertCircle, MessageSquare, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
-// ─── Aktiva bokningsnummer ───────────────────────────────────
-// Koppla bokningsnummer till tält: "sjobris", "naturkarnan" eller "lugnetsyta"
 type TentId = "sjobris" | "naturkarnan" | "lugnetsyta";
 type Lang = "sv" | "en" | "de";
 
@@ -17,67 +15,7 @@ interface Booking {
   lang: Lang;
 }
 
-const VALID_BOOKINGS: Record<string, Booking> = {
-  "JM06JI38XT": { tentId: "sjobris", lang: "sv" }, // Michael Vinge, 2026-06-03 till 2026-06-05
-  "26431": { tentId: "sjobris", lang: "sv" }, // Elin Pettersson, 2026-06-06 till 2026-06-07
-};
-
 const VALID_TENT_IDS: TentId[] = ["sjobris", "naturkarnan", "lugnetsyta"];
-
-const TENT_NO: Record<TentId, number> = { sjobris: 1, naturkarnan: 2, lugnetsyta: 3 };
-
-const TENT_INFO: Record<Lang, Record<TentId, { name: string; directions: string }>> = {
-  sv: {
-    sjobris: {
-      name: "Sjöbrisretreatet (Tält 1)",
-      directions: "Tältet längst till höger – gå rakt fram från QR-koden.",
-    },
-    naturkarnan: {
-      name: "Naturkärnan (Tält 2)",
-      directions: "Tältet längst till vänster – gå till vänster och följ stigen.",
-    },
-    lugnetsyta: {
-      name: "Lugnetsytan (Tält 3)",
-      directions: "Tältet i mitten – följ stigen rakt fram.",
-    },
-  },
-  de: {
-    sjobris: {
-      name: "Sjöbrisretreatet (Zelt 1)",
-      directions: "Das Zelt ganz rechts – vom QR-Code aus geradeaus.",
-    },
-    naturkarnan: {
-      name: "Naturkärnan (Zelt 2)",
-      directions: "Das Zelt ganz links – nach links gehen und dem Pfad folgen.",
-    },
-    lugnetsyta: {
-      name: "Lugnetsytan (Zelt 3)",
-      directions: "Das mittlere Zelt – dem Pfad geradeaus folgen.",
-    },
-  },
-  en: {
-    sjobris: {
-      name: "Sjöbrisretreatet (Tent 1)",
-      directions: "The tent furthest to the right – walk straight ahead from the QR code.",
-    },
-    naturkarnan: {
-      name: "Naturkärnan (Tent 2)",
-      directions: "The tent furthest to the left – go left and follow the path.",
-    },
-    lugnetsyta: {
-      name: "Lugnetsytan (Tent 3)",
-      directions: "The middle tent – follow the path straight ahead.",
-    },
-  },
-};
-
-// Låskod per tält (Tält 3 har egen kod)
-const LOCK_CODES: Record<string, string> = {
-  sjobris: "2018",
-  naturkarnan: "2018",
-  lugnetsyta: "2026",
-};
-const lockCodeFor = (tid?: string | null) => (tid && LOCK_CODES[tid]) || "2018";
 
 // ─── Översättningar ──────────────────────────────────────────
 const T: Record<Lang, Record<string, string>> = {
@@ -97,15 +35,15 @@ const T: Record<Lang, Record<string, string>> = {
     problemSms: "Problem?",
     smsContact: "Mejla oss",
     termsTitle: "Villkor för vistelsen",
-    termsSubtitle: "Godkänn villkoren för att få din låskod.",
+    termsSubtitle: "Läs och godkänn villkoren för att checka in.",
     back: "Tillbaka",
-    showLockCode: "Visa låskod",
+    showLockCode: "Slutför incheckningen",
     checkinComplete: "Incheckning klar!",
     yourTent: "Ditt tält",
     lockCodeLabel: "Din kod till låset:",
     goodToKnow: "Bra att veta",
     checkinFrom: "Incheckning från kl. 15:00",
-    checkoutBy: "Utcheckning senast kl. 10:00",
+    checkoutBy: "Utcheckning senast kl. 11:00",
     washDishes: "Diska i servicehuset (~150 m bort) och lämna köksytan ren",
     wasteSorting: "Allt skräp slängs i den svarta papperskorgen vid ingången. Pant lämnas i den vänstra soptunnan och allt annat avfall i den högra.",
     lateCheckoutTitle: "♡ Vill du checka ut lite senare? Du kan förlänga till kl. 12:00 för 399 kr. Swisha och meddela oss – så är det fixat.",
@@ -132,15 +70,15 @@ const T: Record<Lang, Record<string, string>> = {
     problemSms: "Probleme?",
     smsContact: "E-Mail senden",
     termsTitle: "Bedingungen für den Aufenthalt",
-    termsSubtitle: "Akzeptieren Sie die Bedingungen, um Ihren Türschloss-Code zu erhalten.",
+    termsSubtitle: "Bitte lesen und bestätigen Sie die Bedingungen für den Check-in.",
     back: "Zurück",
-    showLockCode: "Türschloss-Code anzeigen",
+    showLockCode: "Check-in abschließen",
     checkinComplete: "Check-in abgeschlossen!",
     yourTent: "Ihr Zelt",
     lockCodeLabel: "Ihr Code für das Schloss:",
     goodToKnow: "Gut zu wissen",
     checkinFrom: "Check-in ab 15:00 Uhr",
-    checkoutBy: "Check-out bis spätestens 10:00 Uhr",
+    checkoutBy: "Check-out bis spätestens 11:00 Uhr",
     washDishes: "Geschirr im Servicehaus (~150 m entfernt) spülen und die Küchenfläche sauber hinterlassen",
     wasteSorting: "Sämtlicher Abfall kommt in den schwarzen Papierkorb am Eingang. Pfandflaschen in die linke Tonne und alle anderen Abfälle in die rechte.",
     lateCheckoutTitle: "♡ Möchten Sie etwas später auschecken? Sie können bis 12:00 Uhr verlängern für 399 SEK. Zahlen Sie per Swish und geben Sie uns Bescheid – dann ist alles erledigt.",
@@ -167,15 +105,15 @@ const T: Record<Lang, Record<string, string>> = {
     problemSms: "Problem?",
     smsContact: "Email us",
     termsTitle: "Terms of stay",
-    termsSubtitle: "Accept the terms to get your lock code.",
+    termsSubtitle: "Read and accept the terms to check in.",
     back: "Back",
-    showLockCode: "Show lock code",
+    showLockCode: "Complete check-in",
     checkinComplete: "Check-in complete!",
     yourTent: "Your tent",
     lockCodeLabel: "Your code for the lock:",
     goodToKnow: "Good to know",
     checkinFrom: "Check-in from 3:00 PM",
-    checkoutBy: "Check-out by 10:00 AM",
+    checkoutBy: "Check-out by 11:00 AM",
     washDishes: "Wash dishes in the service house (~150 m away) and leave the kitchen area clean",
     wasteSorting: "All rubbish goes in the black paper bin at the entrance. Deposit bottles go in the left bin and all other waste in the right one.",
     lateCheckoutTitle: "♡ Would you like to check out a bit later? You can extend until 12:00 PM for 399 SEK. Swish and let us know – and it's sorted.",
@@ -192,7 +130,7 @@ const T: Record<Lang, Record<string, string>> = {
 // ─── Villkor ─────────────────────────────────────────────────
 const TERMS: Record<Lang, string[]> = {
   sv: [
-    "Jag förstår att incheckning sker från kl. 15:00 och utcheckning senast kl. 10:00.",
+    "Jag förstår att incheckning sker från kl. 15:00 och utcheckning senast kl. 11:00.",
     "Jag lämnar tältet i rimligt skick – städning ingår, men personliga tillhörigheter, skräp och matrester tas med vid utcheckning.",
     "Jag diskar mina egna kärl och bestick i servicehuset, lämnar köksytan ren och ställer tillbaka det jag diskat på samma plats där det stod.",
     "Allt skräp slängs i den svarta papperskorgen vid ingången. Pant lämnas i den vänstra soptunnan och allt annat avfall i den högra.",
@@ -202,7 +140,7 @@ const TERMS: Record<Lang, string[]> = {
     "Jag har läst och godkänner bokningsvillkoren, inklusive att en avgift om 2 000 kr kan debiteras det kort som användes vid bokningen om tältet lämnas i ett skick som utgör sanitär olägenhet eller om utrustning skadats genom oaktsamhet. Avgift debiteras alltid först efter dialog med gästen.",
   ],
   de: [
-    "Ich verstehe, dass der Check-in ab 15:00 Uhr und der Check-out spätestens um 10:00 Uhr erfolgt.",
+    "Ich verstehe, dass der Check-in ab 15:00 Uhr und der Check-out spätestens um 11:00 Uhr erfolgt.",
     "Ich hinterlasse das Zelt in einem angemessenen Zustand – die Reinigung ist inbegriffen, persönliche Gegenstände, Müll und Essensreste nehme ich beim Check-out mit.",
     "Ich spüle mein eigenes Geschirr und Besteck im Servicehaus, hinterlasse die Küchenfläche sauber und stelle das gespülte Geschirr wieder an denselben Platz zurück.",
     "Sämtlicher Abfall kommt in den schwarzen Papierkorb am Eingang. Pfandflaschen kommen in die linke Tonne, aller andere Abfall in die rechte.",
@@ -212,7 +150,7 @@ const TERMS: Record<Lang, string[]> = {
     "Ich habe die Buchungsbedingungen gelesen und akzeptiere sie, einschließlich, dass eine Gebühr von 2 000 SEK der bei der Buchung verwendeten Karte belastet werden kann, wenn das Zelt in einem Zustand hinterlassen wird, der eine sanitäre Belästigung darstellt, oder wenn Ausstattung durch Fahrlässigkeit beschädigt wurde. Eine Gebühr wird immer erst nach einem Gespräch mit dem Gast erhoben.",
   ],
   en: [
-    "I understand that check-in is from 3:00 PM and check-out is by 10:00 AM at the latest.",
+    "I understand that check-in is from 3:00 PM and check-out is by 11:00 AM at the latest.",
     "I will leave the tent in reasonable condition – cleaning is included, but personal belongings, trash and food scraps will be taken with me at check-out.",
     "I will wash my own dishes and cutlery in the service house, leave the kitchen area clean and put what I have washed back in the same place where it was.",
     "All rubbish goes in the black paper bin at the entrance. Deposit bottles go in the left bin and all other waste in the right one.",
@@ -232,6 +170,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
   const [tentId, setTentId] = useState<TentId | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [tentIds, setTentIds] = useState<TentId[]>([]);
   const [lang, setLang] = useState<Lang>(initialLang);
   const [termsAccepted, setTermsAccepted] = useState<boolean[]>([]);
@@ -251,8 +190,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
     }
     const trimmedUpper = raw.toUpperCase();
 
-    // 1) Hårdkodade bokningar (fallback)
-    let matchedBooking: Booking | null = VALID_BOOKINGS[trimmedUpper] ?? null;
+    let matchedBooking: Booking | null = null;
     let resolvedBookingNumber = trimmedUpper;
 
     // Heuristik: innehåller bokstav + mellanslag => troligen namn
@@ -327,24 +265,25 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
   const allTermsAccepted = termsAccepted.every(Boolean);
 
   const handleTermsSubmit = async () => {
-    if (allTermsAccepted && tentId) {
-      setStep("code");
-      // Logga incheckning för varje tält gästen bokat (fire-and-forget)
+    if (allTermsAccepted && tentId && !submitting) {
+      setSubmitting(true);
+      setError("");
+      // Save all tent check-ins before directing the guest to the welcome page.
       const bn = bookingNumber.trim().toUpperCase();
       const tents = tentIds.length > 0 ? tentIds : [tentId];
       try {
-        await Promise.all(
-          tents.map((tid) =>
-            supabase.from("check_ins").insert({
-              booking_number: bn,
-              tent_id: tid,
-              lang,
-              user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
-            })
-          )
+        const { error: saveError } = await supabase.from("check_ins").insert(
+          tents.map(tid => ({
+            booking_number: bn, tent_id: tid, lang,
+            user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
+          }))
         );
-      } catch (err) {
-        console.error("Failed to log check-in", err);
+        if (saveError) throw saveError;
+        setStep("code");
+      } catch {
+        setError(lang === "sv" ? "Incheckningen kunde inte sparas. Försök igen eller kontakta värden." : lang === "de" ? "Der Check-in konnte nicht gespeichert werden. Bitte erneut versuchen." : "We could not save your check-in. Please try again or contact the host.");
+        setSubmitting(false);
+        return;
       }
       // Skicka ett välkomst-SMS (edge-funktionen slår upp bokningen själv)
       try {
@@ -354,9 +293,9 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
       } catch (err) {
         console.error("Failed to send check-in welcome SMS", err);
       }
-      // Egen bekräftelsesida med tältnummer, placering och låskod
+      // Personal booking details stay out of the URL.
       const path = lang === "en" ? "/en/checked-in" : lang === "de" ? "/de/eingecheckt" : "/incheckad";
-      navigate(`${path}?tents=${tents.join(",")}&lang=${lang}&b=${encodeURIComponent(bn)}`);
+      navigate(path, { state: { tents, lang }, replace: true });
     }
   };
 
@@ -506,6 +445,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
             <p className="text-muted-foreground text-center text-sm mb-8">
               {t.termsSubtitle}
             </p>
+            {error && <p role="alert" className="text-destructive">{error}</p>}
             <div className="space-y-4 mb-8">
               {currentTerms.map((term, i) => (
                 <label
@@ -552,7 +492,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
               </button>
               <button
                 onClick={handleTermsSubmit}
-                disabled={!allTermsAccepted}
+                disabled={!allTermsAccepted || submitting}
                 className={`flex-1 py-4 rounded-xl font-semibold transition-all shadow-md ${
                   allTermsAccepted
                     ? "bg-accent text-accent-foreground hover:scale-[1.02]"
@@ -565,160 +505,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
           </div>
         )}
 
-        {/* Step 3: Lock code */}
-        {step === "code" && tentId && (
-          <div className="bg-card rounded-3xl p-8 shadow-2xl animate-fade-in text-center">
-            <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-6">
-              <CheckCircle className="text-accent" size={36} />
-            </div>
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-2">
-              {t.checkinComplete}
-            </h2>
-
-            {/* Tent info */}
-            <div className="bg-secondary rounded-xl p-5 mb-6 text-left">
-              <p className="text-sm font-semibold text-foreground mb-3">
-                {tentIds.length > 1
-                  ? (lang === "en" ? "Your tents" : lang === "de" ? "Ihre Zelte" : "Dina tält")
-                  : t.yourTent}
-              </p>
-              <div className="space-y-4">
-                {(tentIds.length > 0 ? tentIds : [tentId]).map((tid) => (
-                  <div key={tid} className="rounded-xl border-2 border-primary/40 bg-background p-4 flex gap-4">
-                    <div className="shrink-0 w-16 h-16 rounded-xl bg-primary text-primary-foreground flex flex-col items-center justify-center leading-none">
-                      <span className="text-[9px] uppercase tracking-wider opacity-80">
-                        {lang === "de" ? "Zelt" : lang === "en" ? "Tent" : "Tält"}
-                      </span>
-                      <span className="text-3xl font-bold">{TENT_NO[tid!]}</span>
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-serif text-lg font-bold text-foreground">{TENT_INFO[lang][tid!].name}</p>
-                      <div className="flex items-start gap-2 mt-1">
-                        <MapPin className="text-accent shrink-0 mt-0.5" size={16} />
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {TENT_INFO[lang][tid!].directions}
-                        </p>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {lang === "en"
-                          ? "Check the wooden sign by the entrance — it shows the tent number and name."
-                          : lang === "de"
-                          ? "Prüfen Sie das Holzschild am Eingang — es zeigt Nummer und Name des Zeltes."
-                          : "Kolla träskylten vid ingången — den visar tältets nummer och namn."}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <p className="text-muted-foreground text-sm mb-2">
-              {t.lockCodeLabel}
-            </p>
-            {(() => {
-              const activeTents = (tentIds.length > 0 ? tentIds : [tentId]).filter(Boolean) as string[];
-              const codes = Array.from(new Set(activeTents.map((tid) => lockCodeFor(tid))));
-              const sameCode = codes.length === 1;
-              return (
-                <>
-                  {activeTents.length > 1 && (
-                    <p className="text-xs text-muted-foreground mb-3">
-                      {sameCode
-                        ? lang === "en"
-                          ? "The same code opens both tents."
-                          : lang === "de"
-                          ? "Derselbe Code öffnet beide Zelte."
-                          : "Samma kod öppnar båda tälten."
-                        : lang === "en"
-                        ? "Each tent has its own code."
-                        : lang === "de"
-                        ? "Jedes Zelt hat einen eigenen Code."
-                        : "Varje tält har sin egen kod."}
-                    </p>
-                  )}
-                  <div className="space-y-3 mb-6">
-                    {(sameCode ? [activeTents[0]] : activeTents).map((tid) => (
-                      <div key={tid} className="bg-primary rounded-2xl py-8 px-6">
-                        {!sameCode && (
-                          <p className="text-xs uppercase tracking-wide text-primary-foreground/80 mb-2">
-                            {TENT_INFO[lang][tid as keyof typeof TENT_INFO["sv"]].name}
-                          </p>
-                        )}
-                        <p className="font-mono text-6xl font-bold text-primary-foreground tracking-[0.3em]">
-                          {lockCodeFor(tid)}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              );
-            })()}
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <Mail className="text-accent shrink-0" size={16} />
-              <p className="text-sm text-muted-foreground">
-                {t.contactHost}{" "}
-                <a href="mailto:info@auroramedia.se" className="text-accent font-semibold hover:underline">
-                  info@auroramedia.se
-                </a>
-              </p>
-            </div>
-            <div className="bg-muted rounded-xl p-5 text-left space-y-2 mb-6">
-              <p className="text-sm font-semibold text-foreground">{t.goodToKnow}:</p>
-              <ul className="text-sm text-muted-foreground space-y-1.5">
-                <li>• {t.checkinFrom}</li>
-                <li>• {t.checkoutBy}</li>
-                <li>• {t.washDishes}</li>
-                <li>• {t.wasteSorting}</li>
-              </ul>
-            </div>
-
-            {/* Late checkout option */}
-            <div className="bg-muted/50 rounded-xl p-5 text-left mb-6">
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                {t.lateCheckoutTitle}
-              </p>
-              <div className="flex gap-2">
-                <a
-                  href="https://app.swish.nu/1/p/sw/?token=1230628289&amt=400&msg=Sen%20utcheckning&edit=msg,amt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 border border-border text-foreground py-2.5 px-4 rounded-lg font-medium hover:bg-muted transition-colors text-sm"
-                >
-                  {t.swish}
-                </a>
-                <a
-                  href={`mailto:info@auroramedia.se?subject=Kontakt&body=${encodeURIComponent(
-                    lang === "en"
-                      ? `Hi! I've Swished 399 SEK for late check-out (12:00). Booking: ${bookingNumber} / ${TENT_INFO[lang][tentId].name}`
-                      : lang === "de"
-                      ? `Hallo! Ich habe 399 SEK per Swish für späten Check-out (12:00 Uhr) bezahlt. Buchung: ${bookingNumber} / ${TENT_INFO[lang][tentId].name}`
-                      : `Hej! Jag har swishat 399 kr för sen utcheckning (kl 12). Bokning: ${bookingNumber} / ${TENT_INFO[lang][tentId].name}`
-                  )}`}
-                  className="flex items-center justify-center gap-2 border border-border text-foreground py-2.5 px-4 rounded-lg font-medium hover:bg-muted transition-colors text-sm"
-                >
-                  {t.notifyUs}
-                </a>
-              </div>
-            </div>
-
-            {/* Contact support */}
-            <div className="bg-muted rounded-xl p-4 mb-6">
-              <p className="text-sm text-muted-foreground text-center">
-                {t.notWorking}{" "}
-                <a href="mailto:info@auroramedia.se" className="text-accent font-semibold hover:underline">
-                  {t.contactChristoffer}
-                </a>
-              </p>
-            </div>
-
-            <a
-              href="/"
-              className="inline-block text-accent hover:underline text-sm font-medium"
-            >
-              {t.goHome}
-            </a>
-          </div>
-        )}
+        {step === "code" && <p role="status" className="text-center text-white">{t.checkinComplete}</p>}
       </div>
     </div>
   );

@@ -67,3 +67,17 @@ Rules:
    already sends them. Keep the booking confirmation.
 4. Stop new sales in Sirvoy, publish this website and read back the booking pages
    on phone and desktop, including a card payment and the guest link.
+
+## Admin
+
+**Admin → Bokningar** lists the synced bookings. **Hantera** opens a booking in
+StayBoost's booking list (`/app/bokningar?booking=<id>`), where the host checks
+guests in, edits, takes payment or cancels. **Ny bokning** opens StayBoost's form
+for phone and drop-in bookings (`?create=true`). A logged-out host logs in first
+and lands on the booking.
+
+## Guest access on the Glamping site
+
+Deploy migration `20261130001500_guest_access_details.sql` and the updated `send-checkin-welcome` and `record-purchase` functions to the Glamping backend. Rotate previously published tent and SUP lock codes at the locks and change the guest Wi-Fi password. Enter each tent's replacement details in **Admin → Inställningar → Lås och wifi för tältet**. Give the SUP code directly to the renter once the payment has been verified.
+
+The private guest link sent to the booking's phone displays the assigned tent's details during its stay window in Stockholm time. Before arrival, after checkout, or when no codes have been entered, guests see the host's contact information. Legacy check-in links (`/checka-in`, `/incheckning-glamping`, `/hantera-din-bokning-nedan`, `/bokniung`) redirect to the booking page.

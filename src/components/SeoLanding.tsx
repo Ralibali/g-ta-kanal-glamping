@@ -1,13 +1,8 @@
-import { useEffect, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import PageHead from "./SiteMetaManager";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageContext";
@@ -37,41 +32,13 @@ const SeoLanding = ({
   faqs,
   cta,
 }: SeoLandingProps) => {
-  useEffect(() => {
-    document.title = title;
-
-    const setMeta = (selector: string, attr: string, name: string, content: string) => {
-      let el = document.head.querySelector(selector);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    setMeta('meta[name="description"]', "name", "description", description);
-    setMeta('meta[property="og:title"]', "property", "og:title", title);
-    setMeta('meta[property="og:description"]', "property", "og:description", description);
-    setMeta('meta[property="og:url"]', "property", "og:url", canonical);
-    setMeta('meta[property="og:type"]', "property", "og:type", "website");
-    setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
-    setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
-
-    let canon = document.querySelector('link[rel="canonical"]');
-    if (!canon) {
-      canon = document.createElement("link");
-      canon.setAttribute("rel", "canonical");
-      document.head.appendChild(canon);
-    }
-    canon.setAttribute("href", canonical);
-  }, [title, description, canonical]);
 
   const ctaHref = cta.href ?? "/boka";
 
   return (
     <LanguageProvider value="sv">
-      <Navbar />
+      <PageHead title={title} description={description} />
+      <Navbar solid />
       <main className="pt-24">
         <script
           type="application/ld+json"
@@ -136,7 +103,7 @@ const SeoLanding = ({
           </nav>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -153,7 +120,7 @@ const SeoLanding = ({
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">
                   {s.h2}
                 </h2>
-                <div className="text-muted-foreground leading-relaxed space-y-4">
+                <div className="text-muted-foreground leading-relaxed space-y-4 [&_a]:underline [&_a]:underline-offset-4 [&_a]:text-primary">
                   {s.body}
                 </div>
               </section>
@@ -163,18 +130,10 @@ const SeoLanding = ({
               <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">
                 Vanliga frågor
               </h2>
-              <Accordion type="single" collapsible className="w-full">
-                {faqs.map((f, i) => (
-                  <AccordionItem key={i} value={`item-${i}`}>
-                    <AccordionTrigger className="text-left font-serif text-lg text-foreground">
-                      {f.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground leading-relaxed">
-                      {f.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+              {faqs.map(f => <details key={f.q} className="border-b py-4">
+                <summary className="cursor-pointer font-serif text-lg font-semibold">{f.q}</summary>
+                <p className="pt-3 text-muted-foreground leading-relaxed">{f.a}</p>
+              </details>)}
             </section>
 
             <section className="bg-sand rounded-2xl p-8 md:p-10 text-center">

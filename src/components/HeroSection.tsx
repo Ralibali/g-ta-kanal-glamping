@@ -1,18 +1,13 @@
+import { bookUrl, rate, rating } from "@/data/lodging";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import heroImg from "@/assets/glamping-sunset.jpg";
 import heroImg2 from "@/assets/glamping-night-lights.jpg";
 import heroImg3 from "@/assets/glamping-exterior-deck.jpg";
-import { useLang } from "@/i18n/LanguageContext";
+import { useLang, t } from "@/i18n/LanguageContext";
 
 const slides = [heroImg, heroImg2, heroImg3];
-
-const Star = () => (
-  <svg className="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
-    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-  </svg>
-);
 
 const HeroSection = () => {
   const lang = useLang();
@@ -53,55 +48,51 @@ const HeroSection = () => {
 
       <div className="relative z-10 text-center px-6 md:px-4 max-w-4xl mx-auto">
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0 }}
           className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.95] mb-5 md:mb-6"
         >
-          {lang === "en"
-            ? "Glamping at Bergs Slussar"
-            : "Glamping Bergs Slussar"}
-          <span className="block italic font-normal text-white/90 mt-2">
-            {lang === "en" ? "– by Göta Canal outside Linköping" : "– vid Göta kanal utanför Linköping"}
+          Bergs Slussar Glamping <span className="block italic font-normal text-white/90 mt-2">
+            {t(lang, "– glampingtält vid Göta kanal", "– tents by the Göta Canal", "– Glamping am Göta-Kanal")}
           </span>
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
           className="text-white text-base md:text-xl font-sans mb-6 md:mb-8 max-w-2xl mx-auto leading-relaxed"
         >
-          {lang === "en"
-            ? "Cosy tents with double bed, sofa bed for two, heating and fridge – 15 minutes from Linköping. Breakfast available as add-on."
-            : "Ombonade tält med dubbelsäng, bäddsoffa för två, värme och kylskåp – 15 minuter från Linköping. Frukost kan bokas som tillval."}
+          {t(lang, `Bo vid Oscars sluss, några minuters promenad från slusstrappan och cirka 15 minuter från Linköping. Från ${rate()} kr per tält och natt. Frukost finns som tillval.`,
+            `Stay at Oscars Lock, a short walk from the lock staircase and about 15 minutes from Linköping. From SEK ${rate("en")} per tent per night. Breakfast is optional.`,
+            `Wenige Gehminuten von der Schleusentreppe und etwa 15 Autominuten von Linköping. Ab ${rate("de")} SEK pro Zelt und Nacht. Frühstück ist optional.`)}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
           className="flex items-center justify-center gap-1 mb-6"
         >
-          {[...Array(5)].map((_, i) => <Star key={i} />)}
-          <span className="text-white text-sm font-sans ml-2">
-            {lang === "en" ? "Top rated on Google – verified by Trustindex" : "Toppbetyg på Google – verifierat av Trustindex"}
-          </span>
+          <a href="#omdomen" className="text-white text-sm underline underline-offset-4">
+            {rating.value.toLocaleString(lang)}/5 · {rating.count} {t(lang, "gästomdömen", "guest reviews", "Gästebewertungen")}
+          </a>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.55 }}
           className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center"
         >
           <motion.a
-            href="/boka"
+            href={bookUrl(lang)}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="bg-accent text-accent-foreground px-8 md:px-10 py-3.5 md:py-4 rounded-full text-base md:text-lg font-semibold shadow-lg"
           >
-            {lang === "en" ? "Book now" : "Boka nu"}
+            {t(lang, "Boka nu", "Book now", "Jetzt buchen")}
           </motion.a>
           <motion.a
             href="#talten"
@@ -109,7 +100,7 @@ const HeroSection = () => {
             whileTap={{ scale: 0.98 }}
             className="border-2 border-white/30 text-white px-8 md:px-10 py-3.5 md:py-4 rounded-full text-base md:text-lg font-semibold backdrop-blur-sm hover:bg-white/10 transition-colors"
           >
-            {lang === "en" ? "See the tents" : "Se tälten"}
+            {t(lang, "Se tälten", "See the tents", "Zelte ansehen")}
           </motion.a>
         </motion.div>
       </div>
