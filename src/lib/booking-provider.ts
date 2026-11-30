@@ -47,8 +47,16 @@ export function stayboostManageUrl(raw: unknown): string | null {
   const link =
     raw && typeof raw === "object" ? (raw as { stayboost?: { ids?: unknown } }).stayboost : null;
   const ids = Array.isArray(link?.ids) ? link.ids : [];
-  const id = ids.find((value): value is string => typeof value === "string" && STAYBOOST_BOOKING_ID.test(value));
-  if (!id) return null;
+  for (const id of ids) {
+    const url = stayboostBookingAdminUrl(id);
+    if (url) return url;
+  }
+  return null;
+}
+
+/** One StayBoost booking, by its id, opened in StayBoost's booking list. */
+export function stayboostBookingAdminUrl(id: unknown): string | null {
+  if (typeof id !== "string" || !STAYBOOST_BOOKING_ID.test(id)) return null;
   const url = new URL(STAYBOOST_ADMIN_BOOKINGS_URL);
   url.searchParams.set("booking", id.toLowerCase());
   return url.href;
