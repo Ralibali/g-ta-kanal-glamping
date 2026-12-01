@@ -103,6 +103,7 @@ Deno.serve(async (req) => {
     const start = new Date(`${booking.checkin_date}T12:00:00Z`).getTime()
     const end = new Date(`${booking.checkout_date}T12:00:00Z`).getTime()
     for (let t = start + 86400000; t <= end; t += 86400000) {
+      if (new Date(t).getUTCFullYear() === 2027) continue
       const wd = new Date(t).getUTCDay()
       if (wd === 5 || wd === 6 || wd === 0) return false
     }

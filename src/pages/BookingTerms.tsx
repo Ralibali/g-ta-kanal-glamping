@@ -82,7 +82,7 @@ const BookingTerms = () => {
             <li>Kaffe, te och en flaska vatten.</li>
             <li>Städning vid utcheckning.</li>
             <li>Tillgång till servicehus med toalett, dusch och skötrum.</li>
-            <li>Frukost ingår bara om den anges i bokningsbekräftelsen.</li>
+            <li>Vi erbjuder inte frukost under 2027.</li>
           </ul>
         </section>
 

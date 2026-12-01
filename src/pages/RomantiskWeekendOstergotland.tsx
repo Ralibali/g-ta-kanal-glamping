@@ -140,7 +140,7 @@ const RomantiskWeekendOstergotland = () => {
         },
         {
           q: "Kan ni ordna något extra inför ankomsten?",
-          a: "Hör av er före ankomst så gör vi vad vi kan – allt från en bokad frukost till tips på närmaste restaurang för middag.",
+          a: "Hör av er före ankomst så gör vi vad vi kan – vi tipsar gärna om närmaste restaurang för middag.",
         },
         {
           q: "Är det tyst på området nattetid?",

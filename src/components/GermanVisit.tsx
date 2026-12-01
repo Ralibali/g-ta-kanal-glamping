@@ -10,6 +10,6 @@ export default function GermanVisit({ activities = false }: { activities?: boole
     <p>In Berg verbringen Sie die Nacht in einem eingerichteten Zelt direkt am Göta-Kanal. Am Morgen können Sie zu Fuß zum Hafen oder hinunter an den See gehen. Linköping liegt etwa eine Viertelstunde mit dem Auto entfernt. Wer noch in die Stadt möchte, kann einen Museumsbesuch und einen Abend am Wasser am selben Tag einplanen.</p>
     <h2 className="pt-4 font-serif text-3xl">Was im Preis enthalten ist</h2>
     <p>Bei der Ankunft sind die Betten bezogen. Handtücher, Heizung, Steckdosen, ein kleiner Kühlschrank, Kaffee, Tee und die Endreinigung gehören zur Übernachtung. Das gemeinsame Servicehaus mit Duschen und Toiletten liegt etwa 150 Meter von den Zelten entfernt. Nehmen Sie für den Weg am Abend eine Jacke und geeignete Schuhe mit.</p>
-    <p>Das Frühstück der Bäckerei Boställets Vedugnsbageri können Sie für verfügbare Termine dazubuchen. Wählen Sie Ihre Reisedaten und die Anzahl der Gäste, um den Gesamtpreis zu sehen. Zwei der drei Zelte bieten auch Platz für eine Familie. <Link to="/de/boka" className="underline">Termine und Preise ansehen</Link>.</p>
+    <p>2027 bieten wir kein Frühstück an. Wählen Sie Ihre Reisedaten und die Anzahl der Gäste, um den Gesamtpreis zu sehen. Zwei der drei Zelte bieten auch Platz für eine Familie. <Link to="/de/boka" className="underline">Termine und Preise ansehen</Link>.</p>
   </div></section>;
 }

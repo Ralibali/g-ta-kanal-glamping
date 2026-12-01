@@ -586,6 +586,7 @@ export default function Stay({ initialLang }: StayProps = {}) {
     const start = new Date(`${data.booking.checkin_date}T12:00:00Z`);
     const end = new Date(`${data.booking.checkout_date}T12:00:00Z`);
     for (let d = new Date(start.getTime() + 86400000); d.getTime() <= end.getTime(); d = new Date(d.getTime() + 86400000)) {
+      if (d.getUTCFullYear() === 2027) continue;
       const wd = d.getUTCDay();
       if (wd === 5 || wd === 6 || wd === 0) return false;
     }
@@ -944,8 +945,8 @@ export default function Stay({ initialLang }: StayProps = {}) {
                 className="mt-1 w-full text-left rounded-lg border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors p-3 text-sm text-foreground/90"
               >
                 {isSv
-                    ? "Vill ni förgylla vistelsen? Lägg till frukost eller mer tid vid kanalen nedan 👇"
-                  : "Want to make your stay even better? Add breakfast or more time by the canal below 👇"}
+                    ? "Vill ni förgylla vistelsen? Se tillvalen för era datum nedan."
+                  : "Want to make your stay even better? See the extras available for your dates below."}
               </button>
             )}
           </CardContent>
@@ -1066,8 +1067,8 @@ export default function Stay({ initialLang }: StayProps = {}) {
                 <Info className="h-5 w-5 shrink-0 text-amber-700 mt-0.5" />
                 <div className="text-sm text-amber-900">
                   {isSv
-                    ? "Frukost går tyvärr inte att beställa denna vistelse — vårt lokala bageri levererar bara fredag, lördag och söndag. Fikapåsen finns fortfarande som ett mysigt alternativ. 🍪"
-                    : "Breakfast can't be ordered for this stay — our local bakery only delivers on Fridays, Saturdays and Sundays. The fika bag is still available as a cozy alternative. 🍪"}
+                    ? "Frukost går inte att beställa för dessa datum."
+                    : "Breakfast is unavailable for these dates."}
                 </div>
               </div>
             )}
