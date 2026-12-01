@@ -43,7 +43,7 @@ const BookingTerms = () => {
             <li><strong className="text-foreground">Utebliven ankomst (no-show):</strong> Ingen återbetalning.</li>
             <li><strong className="text-foreground">Sjukdom/olycka:</strong> Kostnadsfri avbokning mot uppvisande av läkarintyg.</li>
             <li><strong className="text-foreground">Avbokningsskydd:</strong> Köp avbokningsskydd för 399 kr vid bokning – då får du full återbetalning oavsett anledning, ända fram till ankomstdagen.</li>
-            <li>Avbokning görs via gästlänken i bokningsbekräftelsen, där du ser vad som återbetalas innan du bekräftar, eller via e-post till <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>.</li>
+            <li>För att avboka, ange ditt bokningsnummer och ankomstdatum i ett mejl till <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>.</li>
           </ul>
         </section>
 

@@ -17,9 +17,9 @@ const ManageBookingSection = () => {
           <p className="text-muted-foreground max-w-lg mx-auto">
             {t(
               lang,
-              "Öppna gästlänken i din bokningsbekräftelse för att se din vistelse och ditt kvitto. Där kan du också avboka själv enligt avbokningsvillkoren. Kontakta oss om du vill ändra bokningen eller saknar din bekräftelse.",
-              "Open the guest link in your booking confirmation to see your stay and receipt. You can also cancel there under the cancellation terms. Contact us to change a booking or if you cannot find your confirmation.",
-              "Öffnen Sie den Gästelink in Ihrer Buchungsbestätigung, um Ihren Aufenthalt und Ihre Quittung zu sehen. Dort können Sie auch gemäß den Stornobedingungen selbst stornieren. Für Änderungen oder wenn Sie Ihre Bestätigung nicht finden, schreiben Sie uns.",
+              "Öppna gästlänken i din bokningsbekräftelse för att se din vistelse och ditt kvitto. Mejla oss om du vill avboka, ändra bokningen eller saknar din bekräftelse.",
+              "Open the guest link in your booking confirmation to see your stay and receipt. Email us to cancel or change your stay, or if you cannot find your confirmation.",
+              "Öffnen Sie den Gästelink in Ihrer Buchungsbestätigung, um Ihren Aufenthalt und Ihre Quittung zu sehen. Für Stornierungen, Änderungen oder wenn Sie Ihre Bestätigung nicht finden, schreiben Sie uns.",
             )}
           </p>
         </div>
