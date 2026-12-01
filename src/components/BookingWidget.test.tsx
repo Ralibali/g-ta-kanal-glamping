@@ -13,8 +13,7 @@ vi.mock("@/lib/booking-provider", async (original) => ({
 beforeEach(() => { config.provider = "stayboost"; vi.useFakeTimers(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-function openForm() {
-  fireEvent.click(screen.getByRole("button", { name: "Öppna bokningsformuläret" }));
+function getFrame() {
   return document.querySelector("iframe")!;
 }
 
@@ -23,20 +22,19 @@ function send(iframe: HTMLIFrameElement, data: unknown, origin = "https://staybo
 }
 
 describe("StayBoost website integration", () => {
-  it("waits for the visitor before contacting StayBoost and never loads Sirvoy", () => {
+  it("loads the calendar without an activation click and never loads Sirvoy", () => {
     const { container } = render(<><BookingSection /><ManageBookingSection /></>);
-    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Öppna bokningsformuläret" })).toBeNull();
     expect(container.querySelector('script[src*="sirvoy"]')).toBeNull();
     expect(container.innerHTML).not.toMatch(/sirvoy/i);
     expect(screen.queryByRole("button", { name: "Visa tillgänglighet" })).not.toBeInTheDocument();
     expect(screen.getByText(/Öppna gästlänken/)).toBeInTheDocument();
-    openForm();
     expect(container.querySelectorAll("iframe")).toHaveLength(1);
   });
 
   it("requires readiness from the exact StayBoost origin and the active frame", () => {
     render(<BookingWidget />);
-    const iframe = openForm();
+    const iframe = getFrame();
     fireEvent.load(iframe);
     send(iframe, { type: "stayboost:ready" }, "https://stayboost.se.evil.example");
     send(iframe, { type: "stayboost:ready" }, "https://stayboost.se", window);
@@ -50,7 +48,7 @@ describe("StayBoost website integration", () => {
 
   it("shows paused or failed booking as unavailable with a contact address", () => {
     const { container } = render(<BookingWidget />);
-    const iframe = openForm();
+    const iframe = getFrame();
     send(iframe, { type: "stayboost:error" });
     expect(screen.getByRole("link", { name: "hej@goglampingsweden.se" })).toBeInTheDocument();
     expect(iframe).not.toBeVisible();
@@ -59,7 +57,7 @@ describe("StayBoost website integration", () => {
 
   it("recovers after timeout and ignores messages from a discarded frame", () => {
     render(<BookingWidget />);
-    const oldFrame = openForm();
+    const oldFrame = getFrame();
     const oldSource = oldFrame.contentWindow;
     act(() => vi.advanceTimersByTime(20001));
     fireEvent.click(screen.getByRole("button", { name: "Försök igen" }));
@@ -73,7 +71,6 @@ describe("StayBoost website integration", () => {
 
   it("passes the site's language to the booking form and separate-window link", () => {
     render(<LanguageProvider value="de"><BookingWidget /></LanguageProvider>);
-    fireEvent.click(screen.getByRole("button", { name: "Buchungsformular öffnen" }));
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("src", "https://stayboost.se/boka/example?lang=de&embed=goglamping");
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("allow", "clipboard-write");
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
@@ -84,7 +81,7 @@ describe("StayBoost website integration", () => {
     const assign = vi.fn();
     vi.stubGlobal("location", { assign });
     render(<BookingWidget />);
-    const iframe = openForm();
+    const iframe = getFrame();
     const url = "https://checkout.stripe.com/c/pay/cs_test_example";
     send(iframe, { type: "stayboost:checkout", url }, "https://evil.example");
     send(iframe, { type: "stayboost:checkout", url }, "https://stayboost.se", window);
@@ -96,7 +93,7 @@ describe("StayBoost website integration", () => {
 
   it("sizes the frame to the reported content height within bounds", () => {
     render(<BookingWidget />);
-    const iframe = openForm();
+    const iframe = getFrame();
     expect(iframe.style.height).toBe("1100px");
     send(iframe, { type: "stayboost:resize", height: 2310.4 });
     expect(iframe.style.height).toBe("2311px");
@@ -113,7 +110,7 @@ describe("StayBoost website integration", () => {
     const scrollTo = vi.fn();
     vi.stubGlobal("scrollTo", scrollTo);
     render(<BookingWidget />);
-    const iframe = openForm();
+    const iframe = getFrame();
     vi.spyOn(iframe, "getBoundingClientRect").mockReturnValue({ top: 400, bottom: 1500, height: 1100 } as DOMRect);
     vi.spyOn(window, "scrollY", "get").mockReturnValue(1000);
     send(iframe, { type: "stayboost:scroll", top: 300 });
@@ -131,7 +128,7 @@ describe("StayBoost website integration", () => {
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
     render(<BookingWidget />);
-    const iframe = openForm();
+    const iframe = getFrame();
     const post = vi.spyOn(iframe.contentWindow!, "postMessage");
     vi.spyOn(iframe, "getBoundingClientRect").mockReturnValue({ top: -250, bottom: 1850, height: 2100 } as DOMRect);
     vi.stubGlobal("innerHeight", 800);
@@ -148,7 +145,7 @@ describe("StayBoost website integration", () => {
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
     vi.stubGlobal("innerHeight", 800);
     render(<BookingWidget />);
-    const iframe = openForm();
+    const iframe = getFrame();
     const post = vi.spyOn(iframe.contentWindow!, "postMessage");
     const rect = vi.spyOn(iframe, "getBoundingClientRect");
     rect.mockReturnValue({ top: -250, bottom: 1850, height: 2100 } as DOMRect);

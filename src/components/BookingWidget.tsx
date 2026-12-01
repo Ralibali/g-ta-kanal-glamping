@@ -1,8 +1,6 @@
-import { ArrowRight, CalendarDays, ExternalLink } from "lucide-react";
-import tentPhoto from "@/assets/glamping-exterior-deck-720.webp";
+import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLang, t } from "@/i18n/LanguageContext";
-import { trackEvent } from "@/lib/analytics";
 import {
   allowedCheckoutUrl,
   BOOKING_CONTACT,
@@ -145,34 +143,9 @@ function StayboostFrame({ slug }: { slug: string }) {
   </div>;
 }
 
-function StayboostWidget({ slug }: { slug: string }) {
-  const lang = useLang();
-  const [enabled, setEnabled] = useState(false);
-  if (enabled) return <StayboostFrame slug={slug} />;
-  return <div className="grid overflow-hidden rounded-[20px] border border-[#d7d7ca] bg-[#faf8f1] text-[#243027] md:grid-cols-[40%_1fr]">
-    <img src={tentPhoto} alt={t(lang, "Tältets trädäck vid Göta kanal", "Tent deck by the Göta Canal", "Zeltterrasse am Göta-Kanal")} loading="lazy"
-      className="h-36 w-full object-cover object-center sm:h-48 md:h-full md:min-h-64" />
-    <div className="flex flex-col items-start justify-center gap-4 px-5 py-6 sm:px-8 md:py-9">
-      <h3 className="flex items-center gap-3 font-serif text-2xl sm:text-3xl"><CalendarDays size={23} strokeWidth={1.5} aria-hidden="true" />{t(lang, "Välj dina datum", "Choose your dates", "Reisedaten wählen")}</h3>
-      <button type="button" onClick={() => {
-        trackEvent("Booking Started", { product_category: "booking", language: lang, source: "stayboost_widget" });
-        setEnabled(true);
-      }} className="inline-flex min-h-12 w-full items-center justify-between gap-4 rounded-full bg-[#284a39] px-6 text-sm font-semibold text-white hover:bg-[#193a2b] focus-visible:outline-offset-4 sm:w-auto">
-        {t(lang, "Öppna bokningsformuläret", "Open booking form", "Buchungsformular öffnen")}<ArrowRight size={17} aria-hidden="true" />
-      </button>
-      <p className="max-w-lg text-xs leading-relaxed text-[#515e53]">{t(lang,
-        "När du öppnar bokningen delas din IP-adress och webbläsarinformation med StayBoost.",
-        "Opening the form shares your IP address and browser information with StayBoost.",
-        "Beim Öffnen werden Ihre IP-Adresse und Browserinformationen an StayBoost übermittelt.")}{" "}
-        <a href={(lang === "sv" ? "" : "/" + lang) + "/integritet"} className="underline underline-offset-2">{t(lang, "Läs vår integritetspolicy", "Read our privacy policy", "Datenschutzerklärung lesen")}</a>
-      </p>
-    </div>
-  </div>;
-}
-
 function BookingForm() {
   if (bookingConfig.provider === "unavailable") return <BookingHelp />;
-  return <StayboostWidget slug={bookingConfig.slug} />;
+  return <StayboostFrame slug={bookingConfig.slug} />;
 }
 
 export default function BookingWidget() {
