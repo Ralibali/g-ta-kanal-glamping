@@ -91,6 +91,30 @@ describe("StayBoost website integration", () => {
     expect(assign).toHaveBeenCalledExactlyOnceWith(url);
   });
 
+  it("counts the booking steps the frame reports, and nothing that could name a guest", () => {
+    const analyticsEvent = vi.fn();
+    vi.stubGlobal("analyticsEvent", analyticsEvent);
+    render(<BookingWidget />);
+    const iframe = getFrame();
+    send(iframe, { type: "stayboost:event", name: "tents_shown", available: 3 }, "https://evil.example");
+    send(iframe, { type: "stayboost:event", name: "extra_added", extra: "anna@example.se" });
+    send(iframe, { type: "stayboost:event", name: "guest_details", email: "anna@example.se" });
+    send(iframe, { type: "stayboost:event", name: "checkout_started", extras: "1" });
+    expect(analyticsEvent).not.toHaveBeenCalled();
+
+    send(iframe, { type: "stayboost:event", name: "tents_shown", available: 2 });
+    send(iframe, { type: "stayboost:event", name: "tents_shown", available: 0 });
+    send(iframe, { type: "stayboost:event", name: "extra_added", extra: "Sen utcheckning" });
+    send(iframe, { type: "stayboost:event", name: "checkout_started", extras: 1 });
+    const common = { language: "sv", source: "stayboost" };
+    expect(analyticsEvent.mock.calls).toEqual([
+      ["Booking Search", { props: { ...common, product_category: "booking", result: "available" } }],
+      ["Booking Search", { props: { ...common, product_category: "booking", result: "full" } }],
+      ["Booking Add-on Selected", { props: { ...common, product_category: "addon", addon: "Sen utcheckning" } }],
+      ["Booking Checkout Started", { props: { ...common, product_category: "booking", payment_method: "stripe", addons: "1" } }],
+    ]);
+  });
+
   it("sizes the frame to the reported content height within bounds", () => {
     render(<BookingWidget />);
     const iframe = getFrame();

@@ -1,3 +1,5 @@
+import type { BookingEvent } from "@/lib/booking-provider";
+
 /**
  * Central Plausible analytics helper.
  *
@@ -24,6 +26,8 @@ declare global {
 export type AnalyticsEvent =
   | "Booking Search"
   | "Booking Started"
+  | "Booking Add-on Selected"
+  | "Booking Checkout Started"
   | "Booking Completed"
   | "Add-on Checkout Started"
   | "Add-on Purchased"
@@ -35,6 +39,9 @@ const ALLOWED_KEYS = new Set([
   "product_category",
   "payment_method",
   "source",
+  "result",
+  "addon",
+  "addons",
 ]);
 
 /** Paths where tracking must be suppressed (staff / internal tools). */
@@ -73,6 +80,12 @@ export interface TrackOptions {
   product_category?: "booking" | "addon" | "contact" | string;
   payment_method?: "stripe" | "swish" | "manual" | string;
   source?: string;
+  /** Booking Search: "available" when at least one tent is free, else "full". */
+  result?: "available" | "full";
+  /** The operator's name for an extra, such as "Sen utcheckning". */
+  addon?: string;
+  /** How many extras the guest takes to payment, as text: "0", "1" … */
+  addons?: string;
 }
 
 export function trackEvent(event: AnalyticsEvent, options?: TrackOptions): void {
@@ -85,5 +98,20 @@ export function trackEvent(event: AnalyticsEvent, options?: TrackOptions): void 
     fn(event, props ? { props } : undefined);
   } catch {
     // Analytics must never break the app.
+  }
+}
+
+/**
+ * Counts the booking steps that happen inside the StayBoost frame. Together they
+ * show how many visitors see free tents, add an extra and go on to payment.
+ */
+export function trackBookingStep(event: BookingEvent, language: string): void {
+  const common = { language, source: "stayboost" };
+  if (event.name === "tents_shown") {
+    trackEvent("Booking Search", { ...common, product_category: "booking", result: event.available > 0 ? "available" : "full" });
+  } else if (event.name === "extra_added") {
+    trackEvent("Booking Add-on Selected", { ...common, product_category: "addon", addon: event.extra });
+  } else {
+    trackEvent("Booking Checkout Started", { ...common, product_category: "booking", payment_method: "stripe", addons: String(event.extras) });
   }
 }

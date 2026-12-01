@@ -19,6 +19,10 @@ StayBoost is the website's only booking system. Sirvoy's booking, availability a
   - `stayboost:scroll` (`top`): the page scrolls to that place in the form, below
     the fixed navigation.
   - `stayboost:checkout` (`url`): navigation only to HTTPS `checkout.stripe.com`.
+  - `stayboost:event` (`name` and one plain value): a booking step for the page's
+    own analytics: `tents_shown` (`available`, free tents), `extra_added`
+    (`extra`, the extra's name) or `checkout_started` (`extras`, how many). The
+    page drops anything else, so no guest data reaches analytics.
 - The page tells the frame which part of it is visible (`stayboost:viewport`), so
   StayBoost opens its dialogs where the guest is looking.
 - StayBoost answers the handshake from both `goglampingsweden.se` and

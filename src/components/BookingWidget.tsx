@@ -1,11 +1,13 @@
 import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLang, t } from "@/i18n/LanguageContext";
+import { trackBookingStep } from "@/lib/analytics";
 import {
   allowedCheckoutUrl,
   BOOKING_CONTACT,
   bookingBar,
   bookingConfig,
+  bookingEvent,
   frameFillsScreen,
   frameHeight,
   frameScrollOffset,
@@ -82,6 +84,10 @@ function StayboostFrame({ slug }: { slug: string }) {
         }
       }
       if (data.type === "stayboost:bar") setBar(bookingBar(data.bar));
+      if (data.type === "stayboost:event") {
+        const step = bookingEvent(data);
+        if (step) trackBookingStep(step, lang);
+      }
       if (data.type === "stayboost:checkout") {
         const url = allowedCheckoutUrl(data.url);
         if (url) window.location.assign(url);

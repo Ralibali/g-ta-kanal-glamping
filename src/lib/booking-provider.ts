@@ -124,3 +124,26 @@ export function bookingBar(value: unknown): BookingBar | null {
 export function frameFillsScreen(area: { height: number } | null, windowHeight: number): boolean {
   return Boolean(area && area.height >= windowHeight * 0.4);
 }
+
+/** A booking step StayBoost reports for the page's own analytics. No guest data. */
+export type BookingEvent =
+  | { name: "tents_shown"; available: number }
+  | { name: "extra_added"; extra: string }
+  | { name: "checkout_started"; extras: number };
+
+const smallCount = (value: unknown): value is number =>
+  typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 50;
+
+// Names of extras are the operator's own words: letters, digits and a few signs.
+const extraName = (value: unknown): value is string =>
+  typeof value === "string" && /^[\p{L}\p{N} .,()+-]{1,40}$/u.test(value.trim());
+
+/** Known steps with plain values only; anything else is ignored. */
+export function bookingEvent(value: unknown): BookingEvent | null {
+  if (!value || typeof value !== "object") return null;
+  const { name, available, extra, extras } = value as Record<string, unknown>;
+  if (name === "tents_shown" && smallCount(available)) return { name, available };
+  if (name === "extra_added" && extraName(extra)) return { name, extra: extra.trim() };
+  if (name === "checkout_started" && smallCount(extras)) return { name, extras };
+  return null;
+}
