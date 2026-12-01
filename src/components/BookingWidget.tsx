@@ -1,3 +1,5 @@
+import { ArrowRight, CalendarDays, ExternalLink } from "lucide-react";
+import tentPhoto from "@/assets/glamping-exterior-deck-720.webp";
 import { useEffect, useRef, useState } from "react";
 import { useLang, t } from "@/i18n/LanguageContext";
 import { trackEvent } from "@/lib/analytics";
@@ -99,7 +101,7 @@ function StayboostFrame({ slug }: { slug: string }) {
     };
   }, [slug, lang, attempt]);
 
-  return <div className="bg-card rounded-2xl overflow-hidden">
+  return <div className="rounded-2xl border border-[#d9d9cc] bg-[#f3f0e8] text-[#173d2e]">
     <div aria-live="polite">
       {status === "loading" && <p role="status" className="p-4 text-center text-muted-foreground">{t(lang, "Laddar bokningen…", "Loading booking…", "Buchung wird geladen…")}</p>}
       {status === "error" && <><BookingHelp /><div className="pb-4 text-center"><button type="button" onClick={() => setAttempt(value => value + 1)} className="underline text-foreground">{t(lang, "Försök igen", "Try again", "Erneut versuchen")}</button></div></>}
@@ -109,7 +111,7 @@ function StayboostFrame({ slug }: { slug: string }) {
       ref={frame}
       src={stayboostBookingUrl(slug, lang)}
       title={t(lang, "Boka Bergs Slussar Glamping", "Book Bergs Slussar Glamping", "Bergs Slussar Glamping buchen")}
-      className="block w-full border-0"
+      className="block w-full rounded-t-2xl border-0"
       style={{ height }}
       hidden={status === "error"}
       referrerPolicy="strict-origin-when-cross-origin"
@@ -117,7 +119,7 @@ function StayboostFrame({ slug }: { slug: string }) {
       allow="clipboard-write"
       onError={() => setStatus("error")}
     />
-    <p className="p-4 text-center text-sm text-foreground"><a href={stayboostBookingUrl(slug, lang, false)} target="_blank" rel="noopener noreferrer" className="underline">{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>
+    <p className="border-t border-[#d9d9cc] px-4 py-2 text-center text-sm"><a href={stayboostBookingUrl(slug, lang, false)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><ExternalLink size={14} aria-hidden="true" />{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>
     {status === "ready" && bar && frameInView && (
       <div
         role="region"
@@ -147,21 +149,24 @@ function StayboostWidget({ slug }: { slug: string }) {
   const lang = useLang();
   const [enabled, setEnabled] = useState(false);
   if (enabled) return <StayboostFrame slug={slug} />;
-  return <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 rounded-xl border bg-card p-6 text-center text-foreground">
-    <p className="max-w-md text-sm">{t(lang,
-      "Bokningen hanteras av StayBoost. När du öppnar bokningsformuläret ansluter din webbläsare till StayBoost, som får din IP-adress och webbläsarinformation.",
-      "Booking is handled by StayBoost. Opening the booking form connects your browser to StayBoost, which receives your IP address and browser information.",
-      "Die Buchung erfolgt über StayBoost. Wenn Sie das Buchungsformular öffnen, verbindet sich Ihr Browser mit StayBoost und übermittelt Ihre IP-Adresse und Browserinformationen.",
-    )}</p>
-    <a href={(lang === "sv" ? "" : "/" + lang) + "/integritet"} className="text-sm underline">{t(lang, "Läs vår integritetspolicy", "Read our privacy policy", "Unsere Datenschutzerklärung lesen")}</a>
-    <button
-      type="button"
-      onClick={() => {
+  return <div className="grid overflow-hidden rounded-[20px] border border-[#d7d7ca] bg-[#faf8f1] text-[#243027] md:grid-cols-[40%_1fr]">
+    <img src={tentPhoto} alt={t(lang, "Tältets trädäck vid Göta kanal", "Tent deck by the Göta Canal", "Zeltterrasse am Göta-Kanal")} loading="lazy"
+      className="h-36 w-full object-cover object-center sm:h-48 md:h-full md:min-h-64" />
+    <div className="flex flex-col items-start justify-center gap-4 px-5 py-6 sm:px-8 md:py-9">
+      <h3 className="flex items-center gap-3 font-serif text-2xl sm:text-3xl"><CalendarDays size={23} strokeWidth={1.5} aria-hidden="true" />{t(lang, "Välj dina datum", "Choose your dates", "Reisedaten wählen")}</h3>
+      <button type="button" onClick={() => {
         trackEvent("Booking Started", { product_category: "booking", language: lang, source: "stayboost_widget" });
         setEnabled(true);
-      }}
-      className="rounded-full bg-[#617457] px-6 py-3 text-sm font-medium text-white"
-    >{t(lang, "Öppna bokningsformuläret", "Open booking form", "Buchungsformular öffnen")}</button>
+      }} className="inline-flex min-h-12 w-full items-center justify-between gap-4 rounded-full bg-[#284a39] px-6 text-sm font-semibold text-white hover:bg-[#193a2b] focus-visible:outline-offset-4 sm:w-auto">
+        {t(lang, "Öppna bokningsformuläret", "Open booking form", "Buchungsformular öffnen")}<ArrowRight size={17} aria-hidden="true" />
+      </button>
+      <p className="max-w-lg text-xs leading-relaxed text-[#515e53]">{t(lang,
+        "När du öppnar bokningen delas din IP-adress och webbläsarinformation med StayBoost.",
+        "Opening the form shares your IP address and browser information with StayBoost.",
+        "Beim Öffnen werden Ihre IP-Adresse und Browserinformationen an StayBoost übermittelt.")}{" "}
+        <a href={(lang === "sv" ? "" : "/" + lang) + "/integritet"} className="underline underline-offset-2">{t(lang, "Läs vår integritetspolicy", "Read our privacy policy", "Datenschutzerklärung lesen")}</a>
+      </p>
+    </div>
   </div>;
 }
 

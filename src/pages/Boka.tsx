@@ -464,17 +464,17 @@ const Hero = ({ t }: { t: Copy }) => (
 );
 
 const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
-  <section id="boka" className="relative z-20 -mt-24 md:-mt-40 mb-20 md:mb-28">
-    <div className="max-w-[1180px] mx-auto px-4 md:px-8">
+  <section id="boka" className="relative z-20 -mt-10 mb-16 scroll-mt-20 md:-mt-24 md:mb-24">
+    <div className="max-w-[1180px] mx-auto px-2 sm:px-6">
       <div
-        className="rounded-[24px] px-2 py-6 sm:px-6 md:p-12"
+        className="rounded-[24px] px-2 py-5 sm:p-6 md:p-8"
         style={{
           background: PALETTE.white,
           border: `1px solid ${PALETTE.sand}80`,
           boxShadow: "0 30px 80px -30px rgba(36,48,39,0.18), 0 4px 14px -6px rgba(36,48,39,0.06)",
         }}
       >
-        <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+        <div className="max-w-3xl px-3 text-left mb-5 sm:px-0 md:mb-7">
           <p className="boka-eyebrow mb-3" style={{ color: PALETTE.gold }}>{t.bookEyebrow}</p>
           <h2 className="text-4xl md:text-5xl mb-3">{t.bookTitle}</h2>
           <p className="text-base md:text-lg" style={{ color: "#3a4a3d" }}>
@@ -485,7 +485,7 @@ const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
         {notice && <p role="status" className="mb-4 rounded-xl bg-muted p-4">{notice}</p>}
         <BookingWidget />
 
-        <div className="mt-8 md:mt-10 pt-6 md:pt-8 border-t grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-sm" style={{ borderColor: `${PALETTE.sand}66`, color: "#3a4a3d" }}>
+        <div className="mt-8 md:mt-10 px-3 sm:px-0 pt-6 md:pt-8 border-t grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-sm" style={{ borderColor: `${PALETTE.sand}66`, color: "#3a4a3d" }}>
           {[
             { icon: <CalendarCheck size={16} strokeWidth={1.5} />, text: t.bookAssurances[0] },
             { icon: <ShieldCheck size={16} strokeWidth={1.5} />, text: t.bookAssurances[1] },
