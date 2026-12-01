@@ -16,19 +16,19 @@ import sunset2 from "@/assets/img_9377.webp";
 import sunset3 from "@/assets/img_9373.webp";
 
 const images = [
-  { src: arch1, alt: "Glamping Bergs Slussar entré med tält och lyktor i skymning", span: "col-span-2 row-span-2" },
-  { src: img1, alt: "Cosy glamping interior at Bergs Slussar", span: "col-span-1 row-span-2" },
-  { src: sunset1, alt: "Kvällsutsikt från glampingen mot kanalen", span: "col-span-2 row-span-1" },
-  { src: img2, alt: "Glamping tent with deck by Göta Canal", span: "col-span-1 row-span-1" },
-  { src: img3, alt: "Evening lighting glamping Bergs Slussar", span: "col-span-1 row-span-1" },
-  { src: arch2, alt: "Stigen genom ängen fram till glampingtälten", span: "col-span-2 row-span-1" },
-  { src: img4, alt: "Nature view from glamping near Linköping", span: "col-span-2 row-span-1" },
-  { src: sunset2, alt: "Skymning över hamnen vid Bergs Slussar", span: "col-span-1 row-span-1" },
-  { src: img5, alt: "Guest enjoying glamping by Göta Canal Sweden", span: "col-span-1 row-span-1" },
-  { src: img6, alt: "Relaxation in glamping tent Bergs Slussar", span: "col-span-1 row-span-1" },
-  { src: sunset3, alt: "Träd längs gångvägen i skymningen", span: "col-span-1 row-span-1" },
-  { src: img7, alt: "Children in nature camping Göta Canal", span: "col-span-1 row-span-1" },
-  { src: img8, alt: "Comfortable beds glamping Sweden", span: "col-span-1 row-span-2" },
+  { src: arch1, alt: {"sv": "Entrén till tälten i skymningen", "en": "Entrance to the tents at dusk", "de": "Eingang zu den Zelten in der Dämmerung"}, span: "col-span-2 row-span-2" },
+  { src: img1, alt: {"sv": "Inne i ett av tälten", "en": "Interior of a furnished tent", "de": "Innenraum eines Zeltes"}, span: "col-span-1 row-span-2" },
+  { src: sunset1, alt: {"sv": "Kvällsutsikt mot kanalen", "en": "Evening view towards the canal", "de": "Abendblick zum Kanal"}, span: "col-span-2 row-span-1" },
+  { src: img2, alt: {"sv": "Glampingtält med trädäck", "en": "Tent with a wooden deck", "de": "Zelt mit Holzterrasse"}, span: "col-span-1 row-span-1" },
+  { src: img3, alt: {"sv": "Upplysta tält vid Bergs slussar", "en": "Tents lit up in the evening", "de": "Beleuchtete Zelte am Abend"}, span: "col-span-1 row-span-1" },
+  { src: arch2, alt: {"sv": "Stigen genom ängen", "en": "Path through the meadow", "de": "Weg durch die Wiese"}, span: "col-span-2 row-span-1" },
+  { src: img4, alt: {"sv": "Utsikt över fälten", "en": "View across the fields", "de": "Blick über die Felder"}, span: "col-span-2 row-span-1" },
+  { src: sunset2, alt: {"sv": "Hamnen i skymningen", "en": "Harbour at dusk", "de": "Hafen in der Dämmerung"}, span: "col-span-1 row-span-1" },
+  { src: img5, alt: {"sv": "En gäst på trädäcket", "en": "Guest on the deck", "de": "Gast auf der Terrasse"}, span: "col-span-1 row-span-1" },
+  { src: img6, alt: {"sv": "En lässtund i tältet", "en": "Reading in the tent", "de": "Lesen im Zelt"}, span: "col-span-1 row-span-1" },
+  { src: sunset3, alt: {"sv": "Träd längs gångvägen", "en": "Trees along the path", "de": "Bäume am Weg"}, span: "col-span-1 row-span-1" },
+  { src: img7, alt: {"sv": "Barn på ängen", "en": "Children in the meadow", "de": "Kinder auf der Wiese"}, span: "col-span-1 row-span-1" },
+  { src: img8, alt: {"sv": "Bäddade sängar i tältet", "en": "Made beds inside the tent", "de": "Bezogene Betten im Zelt"}, span: "col-span-1 row-span-2" },
 ];
 
 const GallerySection = () => {
@@ -53,7 +53,7 @@ const GallerySection = () => {
           {images.map((img, i) => (
             <ScrollReveal key={i} delay={i * 80}>
               <button onClick={() => setLightboxIdx(i)} className="block w-full overflow-hidden rounded-2xl break-inside-avoid group cursor-pointer relative">
-                <img src={img.src} alt={img.alt} className="w-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <img src={img.src} alt={img.alt[lang]} className="w-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-300 rounded-2xl" />
               </button>
             </ScrollReveal>
@@ -63,8 +63,9 @@ const GallerySection = () => {
 
       {lightboxIdx !== null && (
         <div className="fixed inset-0 z-[100] bg-foreground/95 backdrop-blur-xl flex items-center justify-center p-4 animate-fade-in" onClick={() => setLightboxIdx(null)}>
-          <button className="absolute top-6 right-6 text-primary-foreground/80 hover:text-primary-foreground text-3xl font-light transition-colors" onClick={() => setLightboxIdx(null)}>✕</button>
-          <img src={images[lightboxIdx].src} alt={images[lightboxIdx].alt} className="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl" onClick={(e) => e.stopPropagation()} />
+          <span aria-live="polite" className="absolute top-8 left-6 text-white">{lightboxIdx + 1} / {images.length}</span>
+          <button aria-label={t(lang, "Stäng", "Close", "Schließen")} className="min-h-11 min-w-11 absolute top-6 right-6 text-primary-foreground/80 hover:text-primary-foreground text-3xl font-light transition-colors" onClick={() => setLightboxIdx(null)}>✕</button>
+          <img src={images[lightboxIdx].src} alt={images[lightboxIdx].alt[lang]} className="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl" onClick={(e) => e.stopPropagation()} />
           {lightboxIdx > 0 && (
             <button className="absolute left-4 md:left-8 text-primary-foreground/60 hover:text-primary-foreground text-5xl transition-colors" onClick={(e) => { e.stopPropagation(); setLightboxIdx(lightboxIdx - 1); }}>‹</button>
           )}

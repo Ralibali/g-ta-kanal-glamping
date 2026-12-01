@@ -3,7 +3,7 @@ import type { Lang } from "@/i18n/LanguageContext";
 export const STAYBOOST_ORIGIN = "https://stayboost.se";
 // The property's public booking identifier in StayBoost.
 export const STAYBOOST_PROPERTY_SLUG = "anlaggning-c96440";
-export const BOOKING_CONTACT = "info@auroramedia.se";
+export const BOOKING_CONTACT = "hej@goglampingsweden.se";
 
 // Bounds for the frame height StayBoost reports. A malfunctioning layout can
 // neither collapse the booking form nor grow it without limit.

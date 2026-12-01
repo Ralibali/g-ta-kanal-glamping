@@ -4,7 +4,7 @@ import { JsonLd } from "./SiteMetaManager";
 
 const questions = {
   sv: [
-    ["Vad kostar en natt och vad ingår?", `Ett tält kostar från ${rate()} kr per natt. Datum och antal gäster avgör totalpriset. Sänglinne, handdukar, värme, el, minikyl, kaffe, te och slutstädning ingår.`],
+    ["Vad kostar en natt och vad ingår?", `Ett tält kostar från ${rate()} kr per natt för en vuxen. För två vuxna börjar priset på 1 295 kr. Välj datum för att se priset för just din natt. Sänglinne, handdukar, värme, el, minikyl, kaffe, te och slutstädning ingår.`],
     ["Var ligger tälten?", "Vid Oscars sluss i Berg, några minuters promenad från den stora slusstrappan och ungefär 15 minuter med bil från Linköping."],
     ["Finns dusch och toalett?", "Ja, det gemensamma servicehuset ligger omkring 150 meter från tälten. Ta gärna med skor som fungerar på fuktigt gräs."],
     ["Hur många får plats?", "Tält ett och två har en dubbelsäng och en mindre bäddsoffa för två. De rymmer högst fyra gäster vardera. Tält tre rymmer två."],
@@ -12,10 +12,10 @@ const questions = {
     ["När är incheckning och utcheckning?", "Incheckning från klockan 15 och utcheckning senast klockan 11. En eventuell sen utcheckning behöver avtalas med värden."],
     ["Var parkerar vi?", "Använd den skyltade besöksparkeringen vid Bergs slussar och följ avgiften på plats. Därifrån går ni till fots fram till tältet."],
     ["Kan vi ta med hund?", "Hör av er före bokningen så att vi kan kontrollera lämpligt tält och tillgänglighet för era datum."],
-    ["När är säsongen?", "Normalt från maj till september. Bokningen visar tillgängliga nätter för det tält och det antal gäster ni väljer."],
+    ["När är säsongen?", "Säsongsöppningen kan variera. Kalendern visar tillgängliga nätter för det tält och det antal gäster ni väljer."],
   ],
   en: [
-    ["What does a night cost?", `Rates start at SEK ${rate("en")} per tent per night. The total depends on your dates and party size. Linen, towels, heating, electricity, a small fridge and cleaning are included.`],
+    ["What does a night cost?", `Rates start at SEK ${rate("en")} per night for one adult. Two adults can stay from SEK 1,295. Select your dates for the actual nightly price. Linen, towels, heating, electricity, a small fridge and cleaning are included.`],
     ["Where are the tents?", "At Oscars Lock in Berg, a short walk from the flight of locks and about 15 minutes by car from Linköping."],
     ["Where are the showers?", "The shared service building with toilets and showers is about 150 metres from the tents."],
     ["How many people can stay?", "Tents one and two sleep up to four each. Tent three sleeps two. Enter everyone in your party when checking dates."],
@@ -24,7 +24,7 @@ const questions = {
     ["Can we bring a dog?", "Contact us before booking so we can check which tent is available for your stay."],
   ],
   de: [
-    ["Was kostet eine Nacht?", `Ab ${rate("de")} SEK pro Zelt und Nacht. Der Gesamtpreis hängt vom Datum und der Anzahl der Gäste ab. Bettwäsche, Handtücher, Heizung, Strom und Endreinigung sind inbegriffen.`],
+    ["Was kostet eine Nacht?", `Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen. Für zwei Erwachsene beginnen die Preise bei 1.295 SEK. Den Preis für Ihre Nacht sehen Sie im Kalender. Bettwäsche, Handtücher, Heizung, Strom und Endreinigung sind inbegriffen.`],
     ["Wo liegen die Zelte?", "An der Oscar-Schleuse in Berg, wenige Gehminuten von der Schleusentreppe und etwa 15 Autominuten von Linköping entfernt."],
     ["Wo befinden sich Dusche und WC?", "Im gemeinsamen Servicehaus, rund 150 Meter von den Zelten entfernt."],
     ["Wie viele Gäste können übernachten?", "Zelt eins und zwei bieten jeweils Platz für bis zu vier Personen. Zelt drei ist für höchstens zwei Personen ausgelegt."],

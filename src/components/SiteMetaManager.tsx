@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
-import { bookUrl, brand, homeUrl, siteOrigin } from "@/data/lodging";
+import { languageUrl, brand, siteOrigin } from "@/data/lodging";
 
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{
@@ -19,14 +19,14 @@ export default function PageHead({ title, description, article = false }: {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, "") || "/";
   const lang = /^\/de(?:\/|$)/.test(path) ? "de" : /^\/en(?:\/|$)/.test(path) ? "en" : "sv";
-  const translated = path === homeUrl(lang) ? homeUrl : path === bookUrl(lang) ? bookUrl : null;
+  const translated = path === languageUrl(path, lang);
   const fullTitle = title.includes(brand) ? title : title + " | " + brand;
   return <Helmet>
     <html lang={lang} /><title>{fullTitle}</title>
     <meta name="description" content={description} /><meta name="robots" content="index,follow" />
     <link rel="canonical" href={siteOrigin + path} />
     {translated && (["sv", "en", "de", "x-default"] as const).map(code =>
-      <link key={code} rel="alternate" hrefLang={code} href={siteOrigin + translated(code === "x-default" ? "sv" : code)} />)}
+      <link key={code} rel="alternate" hrefLang={code} href={siteOrigin + languageUrl(path, code === "x-default" ? "sv" : code)} />)}
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content={brand} /><meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} /><meta property="og:url" content={siteOrigin + path} />

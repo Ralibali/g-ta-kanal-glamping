@@ -13,7 +13,12 @@ import GlampingVretaKloster from "./pages/GlampingVretaKloster";
 import RomantiskWeekendOstergotland from "./pages/RomantiskWeekendOstergotland";
 import { May, September, Contact } from "./pages/VisitPages";
 
+import GuestInformation from "./pages/GuestInformation";
+
 export const publicPages: Record<string, ReactElement> = {
+  ...Object.fromEntries((["en", "de"] as const).flatMap(lang =>
+    (["kontakt", "integritet", "bokningsvillkor", "glamping-linkoping"] as const).map(topic =>
+      [`/${lang}/${topic}`, <GuestInformation lang={lang} topic={topic} />]))),
   "/": <Index />, "/en": <Index lang="en" />, "/de": <Index lang="de" />,
   "/boka": <Boka />, "/en/boka": <Boka lang="en" />, "/de/boka": <Boka lang="de" />,
   "/boende-bergs-slussar": <BoendeBergsSlussar />, "/boende-gota-kanal": <BoendeGotaKanal />,

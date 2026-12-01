@@ -64,12 +64,12 @@ const IncludedSection = () => {
           className="bg-accent/15 border border-accent/30 rounded-2xl p-5 flex items-center gap-3"
         >
           <span className="bg-accent text-accent-foreground text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shrink-0">
-            {lang === "en" ? "New" : "Nyhet"}
+            {lang === "en" ? "Breakfast" : "Frukost"}
           </span>
           <p className="text-foreground font-medium text-sm">
             {lang === "en"
-              ? "Breakfast via Bostället – choose as an add-on when booking"
-              : "Frukost via Bostället – välj som tillval vid bokning"}
+              ? "You can bring breakfast and keep it in the fridge in your tent."
+              : "Ta gärna med egen frukost. Det finns en minikyl i tältet."}
           </p>
         </motion.div>
       </div>

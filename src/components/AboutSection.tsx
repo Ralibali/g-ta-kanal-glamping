@@ -45,7 +45,7 @@ const AboutSection = () => {
             </p>
             <p className="text-muted-foreground leading-relaxed mb-6">
               {lang === "en"
-                ? "You sleep in a real bed with linen and towels, and the tents are equipped with heating, electricity, mini fridge and a fan. The service house with shower and toilet is on-site. It's a calm, naturnära alternative for couples, families and weekend guests who want comfort without losing the connection to nature."
+                ? "You sleep in a real bed with linen and towels, and the tents are equipped with heating, electricity, mini fridge and a fan. The service house with shower and toilet is on-site. It's a peaceful canalside stay for couples, families and weekend guests who want comfort without losing the connection to nature."
                 : "Du sover i en riktig säng med sänglinne och handdukar, och tälten har värme, el, minikylskåp och fläkt. Servicehuset med dusch och toalett ligger på området. Det är ett lugnt och naturnära alternativ för par, familjer och weekendgäster som vill ha komfort utan att tappa kontakten med naturen."}
             </p>
             <p className="text-muted-foreground leading-relaxed mb-10">
@@ -103,7 +103,7 @@ const AboutSection = () => {
                   Vår glamping vid Göta kanal är gjord för dig som vill vara nära naturen utan att kompromissa på sömnen. Tälten har bäddade sängar, värme, el, minikylskåp och fläkt. Sänglinne och handdukar är framlagda, kaffe och te står framme och en flaska vatten väntar på bordet. Servicehuset med dusch och toalett ligger cirka hundrafemtio meter från tälten.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Frukost kan bokas som tillval via Bostället på området. Det är en enkel övernattning vid Göta kanal där det praktiska är förberett, så att du kan fokusera på utsikten, promenaderna och stillheten.
+                  Ta gärna med egen frukost. Det är en enkel övernattning vid Göta kanal där det praktiska är förberett, så att du kan fokusera på utsikten, promenaderna och stillheten.
                 </p>
               </div>
             </ScrollReveal>

@@ -27,7 +27,6 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <AnalyticsConsent />
       <TrackingProvider>
         <LanguageRedirect />
         <Routes>
@@ -37,6 +36,7 @@ const App = () => (
           <Route path="*" element={<Suspense fallback={null}><PrivateRoutes /></Suspense>} />
         </Routes>
       </TrackingProvider>
+      <AnalyticsConsent />
     </TooltipProvider>
   </QueryClientProvider>
 );

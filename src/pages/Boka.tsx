@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import "./Boka.css";
 import PageHead from "@/components/SiteMetaManager";
 import { bookUrl, rate } from "@/data/lodging";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ShieldCheck, CalendarCheck, MailCheck, ChevronDown, ArrowRight, Mail } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
 import { LanguageProvider, type Lang } from "@/i18n/LanguageContext";
+import heroMobile from "@/assets/glamping-sunset-720.webp";
 import heroImg from "@/assets/glamping-sunset.jpg";
 import editorialA from "@/assets/glamping-exterior-deck.jpg";
 import editorialB from "@/assets/glamping-interior-beds.jpg";
@@ -41,7 +42,7 @@ const COPY = {
     heroTitle1: "Sov mjukt.",
     heroTitle2: "Vakna vid vattnet.",
     heroLead: "Ombonade glampingtält med bäddade sängar, värme och el – mitt vid Bergs slussar, 15 minuter från Linköping.",
-    heroPrice: `Från ${rate("sv")} kr per tält och natt`,
+    heroPrice: `Från ${rate("sv")} kr per natt för en vuxen`,
     heroCta: "Se lediga datum",
     heroChip1: "Bäddade sängar",
     heroChip2: "Privat uteplats",
@@ -110,7 +111,7 @@ const COPY = {
     heroTitle1: "Sleep softly.",
     heroTitle2: "Wake up by the water.",
     heroLead: "Cosy glamping tents with made-up beds, heating and electricity – right by Bergs Locks, 15 minutes from Linköping.",
-    heroPrice: `From SEK ${rate("en")} per tent per night`,
+    heroPrice: `From SEK ${rate("en")} per night for one adult`,
     heroCta: "See available dates",
     heroChip1: "Made-up beds",
     heroChip2: "Private terrace",
@@ -179,7 +180,7 @@ const COPY = {
     heroTitle1: "Weich schlafen.",
     heroTitle2: "Am Wasser aufwachen.",
     heroLead: "Gemütliche Glamping-Zelte mit bezogenen Betten, Heizung und Strom – direkt an den Schleusen von Berg, 15 Minuten von Linköping entfernt.",
-    heroPrice: `Ab ${rate("de")} SEK pro Zelt und Nacht`,
+    heroPrice: `Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen`,
     heroCta: "Verfügbare Daten ansehen",
     heroChip1: "Bezogene Betten",
     heroChip2: "Private Terrasse",
@@ -372,7 +373,7 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
           <ArrowRight size={17} strokeWidth={1.8} />
         </a>
         <a
-          href="mailto:info@auroramedia.se"
+          href="mailto:hej@goglampingsweden.se"
           aria-label={t.stickyCall}
           className="flex items-center justify-center rounded-full"
           style={{ width: 52, height: 52, border: `1px solid ${PALETTE.primary}55`, color: PALETTE.primary, background: PALETTE.white }}
@@ -391,6 +392,8 @@ const Hero = ({ t }: { t: Copy }) => (
   <section className="relative w-full min-h-[88vh] md:min-h-[92vh]">
     <img
       src={heroImg}
+      srcSet={`${heroMobile} 720w, ${heroImg} 1080w`}
+      sizes="100vw"
       alt={t.heroEyebrow}
       width={1920}
       height={1280}
@@ -438,12 +441,12 @@ const Hero = ({ t }: { t: Copy }) => (
           <ArrowRight size={18} strokeWidth={1.8} />
         </a>
         <a
-          href="mailto:info@auroramedia.se"
+          href="mailto:hej@goglampingsweden.se"
           className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium border transition-colors"
           style={{ borderColor: `${PALETTE.white}66`, color: PALETTE.white, minHeight: 56, background: "rgba(255,253,248,0.08)", backdropFilter: "blur(6px)" }}
         >
           <Mail size={17} strokeWidth={1.6} />
-          info@auroramedia.se
+          hej@goglampingsweden.se
         </a>
       </div>
 
@@ -460,11 +463,11 @@ const Hero = ({ t }: { t: Copy }) => (
   </section>
 );
 
-const BookingCard = ({ t }: { t: Copy }) => (
+const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
   <section id="boka" className="relative z-20 -mt-24 md:-mt-40 mb-20 md:mb-28">
     <div className="max-w-[1180px] mx-auto px-4 md:px-8">
       <div
-        className="rounded-[24px] p-6 md:p-12"
+        className="rounded-[24px] px-2 py-6 sm:px-6 md:p-12"
         style={{
           background: PALETTE.white,
           border: `1px solid ${PALETTE.sand}80`,
@@ -479,6 +482,7 @@ const BookingCard = ({ t }: { t: Copy }) => (
           </p>
         </div>
 
+        {notice && <p role="status" className="mb-4 rounded-xl bg-muted p-4">{notice}</p>}
         <BookingWidget />
 
         <div className="mt-8 md:mt-10 pt-6 md:pt-8 border-t grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-sm" style={{ borderColor: `${PALETTE.sand}66`, color: "#3a4a3d" }}>
@@ -628,6 +632,7 @@ interface BokaProps {
 const Boka = ({ lang: initialLang }: BokaProps = {}) => {
   const lang = initialLang ?? "sv";
   const navigate = useNavigate();
+  const cancelled = new URLSearchParams(useLocation().search).get("payment") === "cancelled";
   const t = COPY[lang];
 
   return (
@@ -638,7 +643,11 @@ const Boka = ({ lang: initialLang }: BokaProps = {}) => {
           <Header t={t} lang={lang} onLang={next => navigate(bookUrl(next))} />
           <main>
             <Hero t={t} />
-            <BookingCard t={t} />
+            <BookingCard t={t} notice={cancelled ? {
+              sv: "Du lämnade betalningen. Ett tält som reserverats i kassan hålls i högst 31 minuter från det att betalningen startade.",
+              en: "You left checkout. A tent held for payment is reserved for up to 31 minutes from the start of checkout.",
+              de: "Sie haben die Zahlung verlassen. Das Zelt bleibt ab Zahlungsbeginn bis zu 31 Minuten reserviert.",
+            }[lang] : undefined} />
             <Benefits t={t} />
             <Editorial t={t} />
             <Steps t={t} />

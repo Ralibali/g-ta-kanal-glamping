@@ -7,17 +7,23 @@ import heroImg2 from "@/assets/glamping-night-lights.jpg";
 import heroImg3 from "@/assets/glamping-exterior-deck.jpg";
 import { useLang, t } from "@/i18n/LanguageContext";
 
+import sunsetMobile from "@/assets/glamping-sunset-720.webp";
+import lightsMobile from "@/assets/glamping-night-lights-720.webp";
+import deckMobile from "@/assets/glamping-exterior-deck-720.webp";
+const mobileSlides = [sunsetMobile, lightsMobile, deckMobile];
 const slides = [heroImg, heroImg2, heroImg3];
 
 const HeroSection = () => {
   const lang = useLang();
+  const [paused, setPaused] = useState(false);
   const [current, setCurrent] = useState(0);
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => setCurrent((c) => (c + 1) % slides.length), 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY);
@@ -31,6 +37,8 @@ const HeroSection = () => {
         <img
           key={i}
           src={img}
+          srcSet={`${mobileSlides[i]} 720w, ${img} 1080w`}
+          sizes="100vw"
           alt={i === 0 ? "Glamping tält vid Göta kanal, Bergs Slussar i Östergötland" : ""}
           width={1920}
           height={1280}
@@ -64,9 +72,9 @@ const HeroSection = () => {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="text-white text-base md:text-xl font-sans mb-6 md:mb-8 max-w-2xl mx-auto leading-relaxed"
         >
-          {t(lang, `Bo vid Oscars sluss, några minuters promenad från slusstrappan och cirka 15 minuter från Linköping. Från ${rate()} kr per tält och natt. Frukost finns som tillval.`,
-            `Stay at Oscars Lock, a short walk from the lock staircase and about 15 minutes from Linköping. From SEK ${rate("en")} per tent per night. Breakfast is optional.`,
-            `Wenige Gehminuten von der Schleusentreppe und etwa 15 Autominuten von Linköping. Ab ${rate("de")} SEK pro Zelt und Nacht. Frühstück ist optional.`)}
+          {t(lang, `Bo vid Oscars sluss, några minuters promenad från slusstrappan och cirka 15 minuter från Linköping. Från ${rate()} kr per natt för en vuxen.`,
+            `Stay at Oscars Lock, a short walk from the lock staircase and about 15 minutes from Linköping. From SEK ${rate("en")} per night for one adult.`,
+            `Wenige Gehminuten von der Schleusentreppe und etwa 15 Autominuten von Linköping. Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen.`)}
         </motion.p>
 
         <motion.div
@@ -105,6 +113,7 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
+      <button type="button" className="absolute bottom-4 right-4 z-10 min-h-11 rounded-full bg-black/60 px-4 text-sm text-white" onClick={() => setPaused(!paused)}>{paused ? t(lang, "Spela bildspel", "Play slideshow", "Diashow starten") : t(lang, "Pausa bildspel", "Pause slideshow", "Diashow pausieren")}</button>
       {/* Slide indicators */}
       <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2.5" role="tablist" aria-label={lang === "en" ? "Hero image slides" : "Bildspel"}>
         {slides.map((_, i) => (

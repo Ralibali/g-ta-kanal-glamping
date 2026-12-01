@@ -1,0 +1,74 @@
+import { Link } from "react-router-dom";
+import { LanguageProvider } from "@/i18n/LanguageContext";
+import ChatWidget from "@/components/ChatWidget";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import PageHead from "@/components/SiteMetaManager";
+import { mapUrl, bookUrl } from "@/data/lodging";
+
+type Topic = "kontakt" | "glamping-linkoping" | "bokningsvillkor" | "integritet";
+type Article = { title: string; sections: [string, string][] };
+
+const articles: Record<"en" | "de", Record<Topic, Article>> = {
+  en: {
+    kontakt: { title: "Contact Bergs Slussar Glamping", sections: [
+      ["Before booking", "Tell us your dates and how many adults and children will be staying. We can help with beds, pets, arrival times and questions about getting to the tents."],
+      ["For an existing booking", "Have your arrival date and booking reference ready. Your confirmation email lists the tent and the extras you ordered. Keep the personal guest link within your travelling party."],
+    ] },
+    "glamping-linkoping": { title: "Glamping near Linköping", sections: [
+      ["Getting to Berg", "Our three tents stand beside Oscars Lock on the Göta Canal, about 15 minutes by car from Linköping. Follow the signs to Bergs slussar, park in the marked visitor parking area and walk the last stretch to the tents. The map below takes you to Oscars Slussar 2."],
+      ["By bus or bicycle", "For buses from Linköping resecentrum, look up Bergs slussar in Östgötatrafiken’s journey planner for your travel date. If you cycle, bring a lock and take the towpath for a walk along the canal once you arrive."],
+    ] },
+    bokningsvillkor: { title: "Booking terms", sections: [
+      ["Booking and payment", "Aurora Media AB operates Bergs Slussar Glamping. Its name may appear on your receipt. Prices are in Swedish kronor and include VAT. Full payment is due when you book unless stated otherwise. We send confirmation by email."],
+      ["Cancellation", "More than five days before arrival, you receive a full refund. Three to five days before arrival, 50% is refunded. Less than three days before arrival, or if you do not arrive, there is no refund. Cancellation due to illness or an accident is free with a medical certificate. If you purchase cancellation protection for SEK 399 when booking, you can receive a full refund for any reason up to the day of arrival. Cancel using your guest link to see your refund before confirming, or email us."],
+      ["Arrival and departure", "Check in digitally using your confirmation link. Standard check-in is from 15:00 and check-out is by 11:00. Early check-in and late check-out each cost SEK 400 when offered. Check the time shown for the extra you select."],
+      ["Your tent", "Bed linen, towels, heating, electricity, a fan, a mini fridge, coffee, tea, a bottle of water and final cleaning are included. The shared building about 150 metres away has toilets, showers, a changing table and a washing-up area. Breakfast is included only if listed in your confirmation."],
+      ["House rules and responsibility", "Please keep noise down, particularly in the evening. No smoking in or near the tents. Contact us before booking a pet. Remove rubbish and food on departure and leave the shared kitchen clean. Guests are responsible for damage to the tent and its contents. We accept no responsibility for lost or stolen personal belongings. In the event of force majeure, including natural disasters or government decisions, we offer rebooking or a full refund."],
+    ] },
+    integritet: { title: "Privacy and cookies", sections: [
+      ["Who handles your information", "Aurora Media AB (559272-0220) operates the site. For privacy requests, email info@auroramedia.se. We use your name, email, phone number, optional postal address, dates, tent, orders, payment status, booking reference and messages to answer enquiries and fulfil the booking. Share only necessary dietary information."],
+      ["Booking and communication", "Opening the form connects you to StayBoost. Stripe handles payments. Resend and 46elks deliver emails and text messages. Lovable Cloud/Supabase provides database and login services. Staff portals use work, time and payroll records with role-based access."],
+      ["Optional services", "Google Analytics 4 and visitor statistics operate after consent. Events can include page views, device type and standard clicks. Form text, contact details, booking references and private links are excluded. Google may process data outside the EU/EEA. Maps load only on request, sharing your IP and browser information with Google. Fonts are hosted locally."],
+      ["Your choices", "Cookie settings let you accept, decline or withdraw consent. The choice is stored locally for up to 365 days. After consent, Google may set pseudonymous _ga cookies for up to two years after last use. Withdrawal stops new events and removes accessible analytics cookies. Necessary storage supports login, language and your choices."],
+      ["Retention and rights", "Data is kept to handle enquiries, stays and employment, and as required for accounting, legal obligations or disputes. Contact us about retention, recipients, transfers, access, correction, erasure, restriction, portability, objection or withdrawal of consent. We check identity before disclosing private records. You may complain to Sweden’s privacy authority, IMY. Keep your personal guest link within your party."],
+    ] },
+  },
+  de: {
+    kontakt: { title: "Kontakt zu Bergs Slussar Glamping", sections: [
+      ["Vor der Buchung", "Nennen Sie Ihre Reisedaten und die Anzahl der Erwachsenen und Kinder. Wir helfen bei Fragen zu Schlafplätzen, Haustieren, Anreise und dem Weg zum Zelt."],
+      ["Bei bestehender Buchung", "Halten Sie Anreisedatum und Buchungsnummer bereit. In der Bestätigung stehen Ihr Zelt und Ihre gebuchten Extras. Teilen Sie den persönlichen Gästelink nur mit Ihren Mitreisenden."],
+    ] },
+    "glamping-linkoping": { title: "Glamping bei Linköping", sections: [
+      ["Anfahrt nach Berg", "Die drei Zelte stehen an der Oscar-Schleuse am Göta-Kanal, etwa 15 Autominuten von Linköping entfernt. Folgen Sie den Schildern nach Bergs slussar und nutzen Sie den ausgeschilderten Besucherparkplatz. Gehen Sie das letzte Stück zu Fuß. Die Karte zeigt Oscars Slussar 2."],
+      ["Mit Bus oder Fahrrad", "Suchen Sie im Routenplaner von Östgötatrafiken nach Verbindungen von Linköping resecentrum nach Bergs slussar für Ihren Reisetag. Bringen Sie bei einer Radtour ein Schloss mit. Der Treidelpfad lädt zu einem Spaziergang am Kanal ein."],
+    ] },
+    bokningsvillkor: { title: "Buchungsbedingungen", sections: [
+      ["Buchung und Zahlung", "Aurora Media AB betreibt Bergs Slussar Glamping und kann auf der Quittung stehen. Alle Preise sind in schwedischen Kronen inklusive Mehrwertsteuer angegeben. Sofern nicht anders angegeben, zahlen Sie bei der Buchung den Gesamtbetrag. Die Bestätigung erhalten Sie per E-Mail."],
+      ["Stornierung", "Mehr als fünf Tage vor Anreise erstatten wir den gesamten Betrag. Drei bis fünf Tage vorher erstatten wir 50 %. Bei weniger als drei Tagen oder Nichterscheinen erfolgt keine Erstattung. Bei Krankheit oder Unfall ist die Stornierung mit ärztlichem Attest kostenlos. Mit dem bei der Buchung erhältlichen Stornoschutz für 399 SEK erhalten Sie unabhängig vom Grund bis zum Anreisetag eine vollständige Erstattung. Über den Gästelink sehen Sie den Erstattungsbetrag vor der Bestätigung. Sie können auch per E-Mail stornieren."],
+      ["Ankunft und Abreise", "Der digitale Check-in erfolgt über den Bestätigungslink. Sie können ab 15 Uhr einchecken und müssen bis 11 Uhr auschecken. Frühe Anreise und späte Abreise kosten, sofern angeboten, jeweils 400 SEK. Die Zeit steht beim jeweiligen Extra."],
+      ["Ausstattung", "Bettwäsche, Handtücher, Strom, Heizung, Ventilator, Minikühlschrank, Kaffee, Tee, eine Flasche Wasser und Endreinigung sind inbegriffen. Im etwa 150 Meter entfernten Servicehaus finden Sie Toiletten, Duschen, Wickeltisch und Spülbereich. Frühstück ist nur enthalten, wenn es in der Bestätigung steht."],
+      ["Hausordnung und Haftung", "Bitte nehmen Sie besonders abends Rücksicht. Rauchen im Zelt und in Zeltnähe ist untersagt. Fragen Sie vor der Buchung nach Haustieren. Entfernen Sie bei Abreise Müll und Essensreste und verlassen Sie die Gemeinschaftsküche sauber. Gäste haften für Schäden am Zelt und Inventar. Für verlorene oder gestohlene Gegenstände übernehmen wir keine Haftung. Bei höherer Gewalt wie Naturkatastrophen oder behördlichen Entscheidungen bieten wir Umbuchung oder vollständige Erstattung an."],
+    ] },
+    integritet: { title: "Datenschutz und Cookies", sections: [
+      ["Verantwortlicher", "Aurora Media AB (559272-0220) betreibt diese Website. Datenschutzanfragen richten Sie an info@auroramedia.se. Zur Beantwortung von Anfragen und Vertragserfüllung verarbeiten wir Name, E-Mail, Telefonnummer, optionale Postanschrift, Buchungsnummer, Reisedaten, Zelt, Bestellungen, Zahlungsstatus und Nachrichten. Teilen Sie nur erforderliche Ernährungswünsche mit."],
+      ["Buchung und Nachrichten", "Das Buchungsformular von StayBoost wird auf Ihren Wunsch geladen. Stripe verarbeitet Zahlungen, Resend und 46elks versenden E-Mails und SMS. Datenbank und Anmeldung laufen über Lovable Cloud/Supabase. Mitarbeiterportale nutzen Arbeits-, Zeit- und Abrechnungsdaten mit rollenbasiertem Zugriff."],
+      ["Optionale Dienste", "Google Analytics 4 und Besucherstatistik werden nach Einwilligung aktiviert. Erfasst werden können Seitenaufrufe, Gerätetyp und standardisierte Klicks. Formulartexte, Kontaktdaten, Buchungsnummern und private Links sind ausgeschlossen. Google kann Daten außerhalb der EU/des EWR verarbeiten. Google Maps lädt erst auf Wunsch und erhält dann IP-Adresse und Browserinformationen. Schriftarten liegen auf unserer Website."],
+      ["Ihre Wahl", "Über Cookie-Einstellungen können Sie zustimmen, ablehnen oder widerrufen. Ihre Wahl wird lokal höchstens 365 Tage gespeichert. Nach Zustimmung können pseudonyme _ga-Cookies bis zu zwei Jahre nach der letzten Nutzung bestehen. Beim Widerruf stoppen neue Ereignisse und zugängliche Statistikcookies werden gelöscht. Notwendiger Speicher dient Anmeldung, Sprache und Einstellungen."],
+      ["Speicherung und Rechte", "Wir speichern Daten für die Bearbeitung von Anfragen, Buchungen und Beschäftigung sowie für gesetzliche Pflichten, Buchhaltung und Streitfälle. Kontaktieren Sie uns zu Fristen, Empfängern, Übermittlungen, Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit, Widerspruch und Widerruf. Vor der Herausgabe privater Daten prüfen wir die Identität. Beschwerden können Sie an die schwedische Datenschutzbehörde IMY richten. Teilen Sie den Gästelink nur mit Mitreisenden."],
+    ] },
+  },
+};
+
+export default function GuestInformation({ lang, topic }: { lang: "en" | "de"; topic: Topic }) {
+  const { title, sections } = articles[lang][topic];
+  return <LanguageProvider value={lang}><PageHead title={title} description={sections[0][1].split(". ")[0] + "."} /><Navbar solid />
+    <main className="container max-w-3xl space-y-8 pb-16 pt-28">
+      <h1 className="font-serif text-4xl font-bold">{title}</h1>
+      {sections.map(([heading, body]) => <section key={heading}><h2 className="mb-2 text-xl font-semibold">{heading}</h2><p>{body}</p></section>)}
+      {topic === "kontakt" && <><ChatWidget /><button className="min-h-11 underline" onClick={() => window.dispatchEvent(new Event("open-chat"))}>{lang === "en" ? "Message the host" : "Nachricht an den Gastgeber"}</button></>}
+      <address className="flex flex-wrap gap-4 not-italic underline"><a href="mailto:hej@goglampingsweden.se">hej@goglampingsweden.se</a><a href="tel:+46722254993">+46 72 225 49 93</a></address>
+      {(topic === "kontakt" || topic === "glamping-linkoping") && <a className="block underline" href={mapUrl}>Oscars Slussar 2 · Google Maps</a>}
+      <Link to={bookUrl(lang)} className="inline-block rounded-full bg-primary px-6 py-3 text-white">{lang === "en" ? "Check available dates" : "Freie Termine ansehen"}</Link>
+    </main><Footer /></LanguageProvider>;
+}

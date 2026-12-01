@@ -29,10 +29,10 @@ const Footer = () => {
               <a href={sectionHref("kontakt")} className="hover:text-white transition-colors">{t(lang, "Hitta hit", "Find us", "Anfahrt")}</a>
               <a href={sectionHref("faq")} className="hover:text-white transition-colors">FAQ</a>
               <a href="/blogg" className="hover:text-white transition-colors">{t(lang, "Guider och inspiration", "Guides and inspiration", "Reiseführer (Schwedisch)")}</a>
-              <a href="/integritet" className="hover:text-white transition-colors">{t(lang, "Integritet och cookies", "Privacy and cookies", "Datenschutz (Schwedisch)")}</a>
-              <a href="/bokningsvillkor" className="hover:text-white transition-colors">{t(lang, "Bokningsvillkor", "Booking terms", "Buchungsbedingungen (Schwedisch)")}</a>
-              {lang === "sv" && <><a href="/boende-bergs-slussar">Boende vid Bergs slussar</a><a href="/blogg/infor-din-vistelse">Inför din vistelse</a></>}
-              <a href="/glamping-linkoping" className="hover:text-white transition-colors">Glamping nära Linköping</a>
+              <a href={(lang === "sv" ? "" : "/" + lang) + "/integritet"} className="hover:text-white transition-colors">{t(lang, "Integritet och cookies", "Privacy and cookies", "Datenschutz")}</a>
+              <a href={(lang === "sv" ? "" : "/" + lang) + "/bokningsvillkor"} className="hover:text-white transition-colors">{t(lang, "Bokningsvillkor", "Booking terms", "Buchungsbedingungen")}</a>
+              {lang === "sv" && <><a href="/boende-bergs-slussar">Boende vid Bergs slussar</a><a href="/blogg/infor-din-vistelse">Inför din vistelse</a><a href="/glamping-i-maj">Glamping i maj</a><a href="/hostglamping">Höstglamping</a></>}
+              <a href={(lang === "sv" ? "" : "/" + lang) + "/glamping-linkoping"} className="hover:text-white transition-colors">{t(lang, "Glamping nära Linköping", "Glamping near Linköping", "Glamping bei Linköping")}</a>
               <a href="/glamping-gota-kanal" className="hover:text-white transition-colors">Glamping vid Göta kanal</a>
               <a href="/glamping-ostergotland" className="hover:text-white transition-colors">Glamping i Östergötland</a>
             </nav>
@@ -41,13 +41,14 @@ const Footer = () => {
           <div>
             <p className="font-semibold mb-4 text-white/90">{t(lang, "Kontakt", "Contact", "Kontakt")}</p>
             <div className="flex flex-col gap-3 text-sm text-white/60">
-              <a href="/kontakt"
+              <a href={(lang === "sv" ? "" : "/" + lang) + "/kontakt"}
                 className="hover:text-white flex items-center gap-2 transition-colors text-left"
               >
                 <MessageCircle size={14} aria-hidden="true" /> {t(lang, "Kontakta oss", "Contact us", "Kontakt")}
               </a>
-              <a href="mailto:info@auroramedia.se" className="hover:text-white flex items-center gap-2 transition-colors">
-                <Mail size={14} aria-hidden="true" /> info@auroramedia.se
+              <a href="tel:+46722254993" className="hover:text-white">+46 72 225 49 93</a>
+              <a href="mailto:hej@goglampingsweden.se" className="hover:text-white flex items-center gap-2 transition-colors">
+                <Mail size={14} aria-hidden="true" /> hej@goglampingsweden.se
               </a>
               <a
                 href={mapUrl}
@@ -58,14 +59,6 @@ const Footer = () => {
                 {t(lang, "Öppna i Google Maps", "Open in Google Maps", "In Google Maps öffnen")}
               </a>
               <div className="flex gap-4 mt-2">
-                <a
-                  href="https://www.instagram.com/bergsslussar.glamping/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Instagram
-                </a>
                 <a
                   href="https://www.facebook.com/goglampingsweden"
                   target="_blank"

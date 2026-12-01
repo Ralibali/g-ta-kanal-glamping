@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import PageHead from "@/components/SiteMetaManager";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -6,6 +7,7 @@ const BookingTerms = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="h-16"><Navbar solid /></div>
       <PageHead title="Bokningsvillkor" description="Villkor för din vistelse vid Bergs slussar. Läs om betalning, avbokning, incheckning, utcheckning och vad som ingår i boendet." />
       {/* Header */}
       <div className="bg-primary text-primary-foreground py-16">
@@ -25,7 +27,7 @@ const BookingTerms = () => {
           <h2 className="font-serif text-xl font-bold text-foreground mb-3">Bokning och betalning</h2>
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
             <li>Bokning sker via vår hemsida eller genom vårt bokningssystem.</li>
-            <li>Full betalning sker vid bokningstillfället om inte annat anges.</li>
+            <li>Bergs Slussar Glamping drivs av Aurora Media AB, som kan stå på betalningskvittot. Full betalning sker vid bokningstillfället om inte annat anges.</li>
             <li>En bokningsbekräftelse skickas via e-post efter genomförd bokning.</li>
             <li>Alla priser anges i svenska kronor (SEK) inklusive moms.</li>
           </ul>
@@ -41,7 +43,7 @@ const BookingTerms = () => {
             <li><strong className="text-foreground">Utebliven ankomst (no-show):</strong> Ingen återbetalning.</li>
             <li><strong className="text-foreground">Sjukdom/olycka:</strong> Kostnadsfri avbokning mot uppvisande av läkarintyg.</li>
             <li><strong className="text-foreground">Avbokningsskydd:</strong> Köp avbokningsskydd för 399 kr vid bokning – då får du full återbetalning oavsett anledning, ända fram till ankomstdagen.</li>
-            <li>Avbokning görs via gästlänken i bokningsbekräftelsen, där du ser vad som återbetalas innan du bekräftar, eller via e-post till <a href="mailto:info@auroramedia.se" className="text-accent font-medium hover:underline">info@auroramedia.se</a>.</li>
+            <li>Avbokning görs via gästlänken i bokningsbekräftelsen, där du ser vad som återbetalas innan du bekräftar, eller via e-post till <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>.</li>
           </ul>
         </section>
 
@@ -51,7 +53,8 @@ const BookingTerms = () => {
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
             <li><strong className="text-foreground">Incheckning:</strong> Från kl. 15:00 på ankomstdagen.</li>
             <li><strong className="text-foreground">Utcheckning:</strong> Senast kl. 11:00 på avresedagen.</li>
-            <li><strong className="text-foreground">Sen utcheckning:</strong> Kan erbjudas till kl. 12:00 mot en avgift på 399 kr (Swish). Meddela oss i förväg.</li>
+            <li><strong className="text-foreground">Sen utcheckning:</strong> 400 kr när tillvalet erbjuds. Se tiden i bokningen.</li>
+            <li><strong className="text-foreground">Tidig incheckning:</strong> 400 kr när tillvalet erbjuds. Se tiden i bokningen.</li>
             <li>Incheckning sker digitalt via länk som skickas med bokningsbekräftelsen.</li>
           </ul>
         </section>
@@ -79,7 +82,7 @@ const BookingTerms = () => {
             <li>Kaffe, te och en flaska vatten.</li>
             <li>Städning vid utcheckning.</li>
             <li>Tillgång till servicehus med toalett, dusch och skötrum.</li>
-            <li>Frukost kan läggas till som tillval vid bokning (via Boställets Vedugnsbageri).</li>
+            <li>Frukost ingår bara om den anges i bokningsbekräftelsen.</li>
           </ul>
         </section>
 
@@ -104,7 +107,7 @@ const BookingTerms = () => {
           <h2 className="font-serif text-lg font-bold text-foreground mb-2">Frågor?</h2>
           <p className="text-muted-foreground text-sm leading-relaxed">
             Kontakta oss på{" "}
-            <a href="mailto:info@auroramedia.se" className="text-accent font-medium hover:underline">info@auroramedia.se</a>
+            <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>
             {" "}så hjälper vi dig.
           </p>
         </section>

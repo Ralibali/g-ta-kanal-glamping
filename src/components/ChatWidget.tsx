@@ -37,7 +37,7 @@ function genToken() {
 
 const ChatWidget = () => {
   const lang = useLang();
-  const t = (sv: string, en: string) => (lang === "en" ? en : sv);
+  const t = (sv: string, en: string, de: string) => ({ sv, en, de })[lang];
 
   const [open, setOpen] = useState(false);
   const [conversation, setConversation] = useState<Conversation | null>(null);
@@ -101,7 +101,7 @@ const ChatWidget = () => {
     setError(null);
     const parsed = startSchema.safeParse(form);
     if (!parsed.success) {
-      setError(t("Fyll i namn, e-post och meddelande.", "Please fill in name, email and message."));
+      setError(t("Fyll i namn, e-post och meddelande.", "Please fill in name, email and message.", "Bitte Name, E-Mail und Nachricht eingeben."));
       return;
     }
     setLoading(true);
@@ -116,7 +116,7 @@ const ChatWidget = () => {
 
     if (convoErr) {
       setLoading(false);
-      setError(t("Något gick fel. Försök igen.", "Something went wrong. Please try again."));
+      setError(t("Något gick fel. Försök igen.", "Something went wrong. Please try again.", "Bitte versuchen Sie es erneut."));
       return;
     }
 
@@ -129,7 +129,7 @@ const ChatWidget = () => {
 
     if (msgErr || !msg) {
       setLoading(false);
-      setError(t("Kunde inte skicka meddelandet.", "Couldn't send message."));
+      setError(t("Kunde inte skicka meddelandet.", "Couldn't send message.", "Die Nachricht konnte nicht gesendet werden."));
       return;
     }
 
@@ -137,7 +137,7 @@ const ChatWidget = () => {
     const convo = (chat as any)?.conversation as Conversation | undefined;
     if (!convo) {
       setLoading(false);
-      setError(t("Något gick fel. Försök igen.", "Something went wrong. Please try again."));
+      setError(t("Något gick fel. Försök igen.", "Something went wrong. Please try again.", "Bitte versuchen Sie es erneut."));
       return;
     }
 
@@ -177,7 +177,7 @@ const ChatWidget = () => {
     });
 
     if (msgErr || !data) {
-      setError(t("Kunde inte skicka meddelandet.", "Couldn't send message."));
+      setError(t("Kunde inte skicka meddelandet.", "Couldn't send message.", "Die Nachricht konnte nicht gesendet werden."));
       return;
     }
     const msg = data as unknown as Message;
@@ -214,21 +214,21 @@ const ChatWidget = () => {
             transition={{ duration: 0.2 }}
             className="fixed bottom-24 right-5 md:right-6 z-[60] w-[min(380px,calc(100vw-2.5rem))] h-[min(560px,calc(100vh-8rem))] rounded-2xl bg-card border border-border shadow-2xl flex flex-col overflow-hidden"
             role="dialog"
-            aria-label={t("Chatt med Bergs Slussar Glamping", "Chat with Bergs Slussar Glamping")}
+            aria-label={t("Chatt med Bergs Slussar Glamping", "Chat with Bergs Slussar Glamping", "Chat mit Bergs Slussar Glamping")}
           >
             {/* Header */}
             <div className="bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between">
               <div>
                 <p className="font-serif font-semibold text-base leading-tight">
-                  {t("Chatta med oss", "Chat with us")}
+                  {t("Chatta med oss", "Chat with us", "Chat starten")}
                 </p>
                 <p className="text-xs opacity-80">
-                  {t("Vi svarar inom 24 timmar", "We reply within 24 hours")}
+                  {t("Vi svarar inom 24 timmar", "We reply within 24 hours", "Wir antworten innerhalb von 24 Stunden")}
                 </p>
               </div>
               <button
                 onClick={() => setOpen(false)}
-                aria-label={t("Stäng", "Close")}
+                aria-label={t("Stäng", "Close", "Schließen")}
                 className="p-1 hover:bg-white/10 rounded"
               >
                 <X size={18} />
@@ -242,6 +242,7 @@ const ChatWidget = () => {
                   {t(
                     "Skriv ett meddelande så svarar vi på mail och här i chatten.",
                     "Send us a message — we reply by email and right here in the chat.",
+                    "Schreiben Sie uns. Wir antworten per E-Mail und hier im Chat.",
                   )}
                 </p>
                 <input
@@ -250,7 +251,7 @@ const ChatWidget = () => {
                   maxLength={100}
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder={t("Ditt namn", "Your name")}
+                  placeholder={t("Ditt namn", "Your name", "Ihr Name")}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                 />
                 <input
@@ -259,7 +260,7 @@ const ChatWidget = () => {
                   maxLength={255}
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder={t("Din e-post", "Your email")}
+                  placeholder={t("Din e-post", "Your email", "Ihre E-Mail")}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                 />
                 <textarea
@@ -268,7 +269,7 @@ const ChatWidget = () => {
                   rows={4}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder={t("Skriv ditt meddelande...", "Type your message...")}
+                  placeholder={t("Skriv ditt meddelande...", "Type your message...", "Ihre Nachricht …")}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm resize-none"
                 />
                 {error && <p className="text-xs text-destructive">{error}</p>}
@@ -278,7 +279,7 @@ const ChatWidget = () => {
                   className="w-full bg-primary text-primary-foreground rounded-full py-2.5 text-sm font-semibold disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {loading ? <Loader2 className="animate-spin" size={16} /> : <Send size={16} />}
-                  {t("Skicka", "Send")}
+                  {t("Skicka", "Send", "Senden")}
                 </button>
               </form>
             ) : (
@@ -313,13 +314,13 @@ const ChatWidget = () => {
                         sendMessage();
                       }
                     }}
-                    placeholder={t("Skriv ett meddelande...", "Type a message...")}
+                    placeholder={t("Skriv ett meddelande...", "Type a message...", "Nachricht eingeben …")}
                     className="flex-1 rounded-full border border-input bg-background px-3 py-2 text-sm"
                   />
                   <button
                     onClick={sendMessage}
                     disabled={!draft.trim()}
-                    aria-label={t("Skicka", "Send")}
+                    aria-label={t("Skicka", "Send", "Senden")}
                     className="h-9 w-9 shrink-0 rounded-full bg-primary text-primary-foreground flex items-center justify-center disabled:opacity-50"
                   >
                     <Send size={16} />

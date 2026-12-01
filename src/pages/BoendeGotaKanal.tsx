@@ -64,8 +64,7 @@ Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats
                 ligger på området.
               </p>
               <p>
-                Frukost går att boka som tillval via Bostället på området,
-                så att du slipper tänka på matsäck. Är du nyfiken på alla
+                Egen frukost kan förvaras i minikylen. Är du nyfiken på alla
                 detaljer kring just glamping-konceptet hittar du dem på vår
                 sida om{" "}
                 <Link

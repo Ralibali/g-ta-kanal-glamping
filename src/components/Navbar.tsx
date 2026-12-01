@@ -1,3 +1,5 @@
+import { languageUrl } from "@/data/lodging";
+import { useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Leaf } from "lucide-react";
@@ -6,6 +8,7 @@ import { useLang, type Lang } from "@/i18n/LanguageContext";
 
 const Navbar = ({ solid = false }: { solid?: boolean }) => {
   const lang = useLang();
+  const { pathname } = useLocation();
   const [pastTop, setScrolled] = useState(false);
   const scrolled = solid || pastTop;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -90,7 +93,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
             }`}
           >
             {LANGS.map((l) => (
-              <a key={l} href={l === "sv" ? "/" : "/" + l} hrefLang={l}
+              <a key={l} href={languageUrl(pathname, l)} hrefLang={l}
                 onClick={() => pickLang(l)} aria-current={lang === l ? "page" : undefined}
                 className={`px-2 py-0.5 rounded-full transition-colors ${
                   lang === l
@@ -100,7 +103,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
               >{l}</a>
             ))}
           </div>
-          <a href="/kontakt"
+          <a href={(lang === "sv" ? "" : "/" + lang) + "/kontakt"}
             className={`text-sm font-medium transition-all hover:opacity-80 ${
               scrolled ? "text-foreground" : "text-white/90"
             }`}
@@ -126,7 +129,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
             }`}
           >
             {LANGS.map((l) => (
-              <a key={l} href={l === "sv" ? "/" : "/" + l} hrefLang={l}
+              <a key={l} href={languageUrl(pathname, l)} hrefLang={l}
                 onClick={() => pickLang(l)} aria-current={lang === l ? "page" : undefined}
                 className={`px-1.5 py-0.5 rounded-full transition-colors ${
                   lang === l
@@ -168,7 +171,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
                 {link.label}
               </a>
             ))}
-            <a href="/kontakt" className="text-foreground text-lg font-medium py-2 border-b border-border/50 text-left">{contactLabel}</a>
+            <a href={(lang === "sv" ? "" : "/" + lang) + "/kontakt"} className="text-foreground text-lg font-medium py-2 border-b border-border/50 text-left">{contactLabel}</a>
             <a
               href={bookingPath}
               onClick={() => setMenuOpen(false)}

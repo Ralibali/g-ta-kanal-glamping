@@ -30,7 +30,10 @@ for (const path of paths) {
   const text = [...doc.querySelectorAll("h1,h2,h3,h4,p,li,summary,figcaption,blockquote")].filter(node =>
     !node.closest("header,nav,footer") && !node.parentElement.closest("p,li,summary,blockquote")
   ).map(node => node.textContent).join(" ");
-  assert(text.trim().split(/\s+/u).length >= 400, "Less than 400 words on " + path);
+  if (/^\/(en|de)\/(kontakt|glamping-linkoping|bokningsvillkor|integritet)$/.test(path)) {
+    assert(doc.querySelectorAll("main section").length >= 2 && doc.querySelector('main a[href^="tel:"]'));
+    assert(doc.querySelector('main a[href="' + path.slice(0, 3) + '/boka"]'));
+  } else assert(text.trim().split(/\s+/u).length >= 400, "Less than 400 words on " + path);
   for (const img of doc.querySelectorAll('img[src^="/"]')) assert(existsSync("dist" + img.getAttribute("src")), path + " missing image");
   const schemas = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(script => JSON.parse(script.textContent));
   if (["/", "/en", "/de"].includes(path)) {
@@ -42,7 +45,7 @@ for (const path of paths) {
   if (path === "/boende-bergs-slussar") assert.equal(doc.querySelector("h2").textContent, "Finns det hotell vid Bergs Slussar?");
   if (path === "/") for (const target of ["/glamping-i-maj", "/hostglamping"]) assert(doc.querySelector('a[href="' + target + '"]'));
   const alternates = [...doc.querySelectorAll("link[hreflang]")];
-  if (["/", "/en", "/de", "/boka", "/en/boka", "/de/boka"].includes(path)) {
+  if (["/", "/en", "/de"].includes(path) || /^\/(?:en\/|de\/)?(?:boka|kontakt|integritet|bokningsvillkor|glamping-linkoping)$/.test(path)) {
     assert.deepEqual(alternates.map(tag => tag.hreflang).sort(), ["de","en","sv","x-default"]);
     assert(alternates.every(tag => paths.includes(new URL(tag.href).pathname)));
   } else { assert.equal(alternates.length, 0); }

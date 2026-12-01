@@ -52,7 +52,7 @@ describe("StayBoost website integration", () => {
     const { container } = render(<BookingWidget />);
     const iframe = openForm();
     send(iframe, { type: "stayboost:error" });
-    expect(screen.getByRole("link", { name: "info@auroramedia.se" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "hej@goglampingsweden.se" })).toBeInTheDocument();
     expect(iframe).not.toBeVisible();
     expect(container.querySelector('script[src*="sirvoy"]')).toBeNull();
   });

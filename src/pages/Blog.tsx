@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import PageHead, { JsonLd } from "@/components/SiteMetaManager";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Clock } from "lucide-react";
@@ -9,6 +10,7 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="h-16"><Navbar solid /></div>
       <PageHead title="Guider till Bergs slussar och Göta kanal" description="Planera en utflykt till Bergs slussar. Hitta lokala promenader, matställen och praktiska råd inför en natt vid Göta kanal." />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Hem", item: SITE + "/" },
@@ -36,7 +38,7 @@ const Blog = () => {
       {/* Posts */}
       <div className="container max-w-4xl py-16 md:py-24">
         <div className="flex flex-col gap-12">
-          {blogPosts.map((post) => (
+          {[...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).map((post) => (
             <Link
               key={post.slug}
               to={`/blogg/${post.slug}`}

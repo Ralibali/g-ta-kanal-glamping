@@ -28,9 +28,9 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
-  ...editorialArticles.map(article => ({
+  ...editorialArticles.map((article, index) => ({
     slug: article.slug, title: article.title, excerpt: article.intro, date: article.publishedDate,
-    readTime: '5 min', heroImage: glampingReading, images: [], metaDescription: article.metaDescription,
+    readTime: '5 min', heroImage: [entrancePhoto, glampingInterior, eveningPhoto, glampingInteriorWide, glampingView, pathPhoto, glampingSunset, glampingExterior][index % 8], images: [], metaDescription: article.metaDescription,
     content: article.intro + '\n\n' + article.sections.map(s => `## ${s.heading}\n\n${s.content}`).join('\n\n'),
   })),
   {
@@ -76,7 +76,7 @@ Det du inte behöver packa hos oss är sänglinne, handdukar eller köksutrustni
 
 ## Praktiskt om incheckning och tider
 
-Incheckningen sker från klockan femton och utcheckning klockan tio. Det ger oss tid att städa noggrant mellan gästerna. Behöver du stanna lite längre kan sen utcheckning bokas som tillval i mån av plats. Frukost kan beställas via Bostället på området, vilket sparar dig stress på morgonen.
+Incheckningen sker från klockan femton och utcheckning klockan elva. Det ger oss tid att städa noggrant mellan gästerna. Behöver du stanna lite längre kan sen utcheckning bokas som tillval i mån av plats. Ta gärna med egen frukost till minikylen.
 
 Vägen hit är enkel. Från Linköping kör du norrut mot Vreta Kloster i ungefär femton minuter. Östgötatrafikens bussar trafikerar också området. Mer detaljerad info finns på sidan om [glamping nära Linköping](/glamping-linkoping).
 
@@ -157,7 +157,7 @@ Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats för
 Några saker som gör resan smidigare:
 
 - **Kom på eftermiddagen** – då hinner ni installera er och barnen får utforska området innan middag.
-- **Boka frukost via Bostället** – sparar tid och stress på morgonen.
+- **Packa frukost** till morgonen vid kanalen.
 - **Ha en regnplan** – tälten är torra och varma, men ta gärna med kortlek eller spel.
 - **Stanna minst två nätter** – en enda natt blir ofta för kort när ni precis har kommit till ro.
 - **Lägg in en lugn dag** – det är på "ingenting"-dagarna barnen oftast trivs bäst.
@@ -220,10 +220,10 @@ Vill du läsa mer om läget och vägen hit finns sidan om [glamping nära Linkö
 Det fina med en weekend här är att ni kan göra mycket eller väldigt lite. Båda fungerar.
 
 - **Fredagskväll**: Anlände, packa upp, ta en kvällspromenad ner till slusstrappan.
-- **Lördag förmiddag**: Frukost från Bostället, en längre vandring eller cykeltur längs kanalen.
+- **Lördag förmiddag**: Frukost vid kanalen, en längre vandring eller cykeltur längs kanalen.
 - **Lördag eftermiddag**: Bad eller paddleboard på Roxen.
 - **Lördag kväll**: Middag på en av närliggande restauranger eller grilla vid tältet.
-- **Söndag morgon**: Långsam frukost, ännu en promenad och utcheckning klockan tio.
+- **Söndag morgon**: Långsam frukost, ännu en promenad och utcheckning klockan elva.
 
 Ingen behöver göra allt. Ofta är det den dag ni inte planerar något som blir bäst.
 
@@ -360,7 +360,7 @@ Båda har sina styrkor. Den här texten är ett ärligt försök att hjälpa dig
 Ett glamping-tält hos oss vid Bergs Slussar är inte en traditionell tältplats. Det är en permanent plattform med ett robust tält som står uppe hela säsongen. Inuti finns:
 
 - **Riktig säng** med madrass, sänglinne och handdukar – allt bäddat vid ankomst.
-- **Värme** – en gasolvärmare för svala kvällar.
+- **Värme** – värmeelement för svala kvällar.
 - **El** – för laddning, lampor och övriga behov.
 - **Minikylskåp** – för dryck och mat som behöver kylas.
 - **Fläkt** – för varma sommardagar.
@@ -370,7 +370,7 @@ Servicehuset med dusch och toalett ligger ungefär hundrafemtio meter bort. Mer 
 
 ## Vad camping kräver av dig
 
-Klassisk camping är något helt annat. Du behöver tält, sovsäck, liggunderlag, kök, vatten, mat och allt däremellan. Ditt tält ska byggas upp och rivas. Du lagar din egen mat på en gasolkök eller över öppen eld. Toalett och dusch finns oftast i ett gemensamt servicehus, precis som hos oss, men allt annat ligger på dig.
+Klassisk camping är något helt annat. Du behöver tält, sovsäck, liggunderlag, kök, vatten, mat och allt däremellan. Ditt tält ska byggas upp och rivas. Du lagar din egen mat på ett gasolkök eller över öppen eld. Toalett och dusch finns oftast i ett gemensamt servicehus, precis som hos oss, men allt annat ligger på dig.
 
 För många är just det charmen – det är en helt annan känsla av frihet och självständighet. För andra är det själva tröskeln som gör att man aldrig kommer iväg.
 
@@ -401,11 +401,11 @@ Det beror på vad du jämför med. Mot hotell är det ofta mycket prisvärt. Mot
 
 ## Är det varmt i tältet på natten?
 
-Ja. Tälten har gasolvärmare som klarar både svala vårnätter och augustinätter. Du sover gott även när det är kyligt ute.
+Ja. Tälten har värmeelement som klarar både svala vårnätter och augustinätter. Du sover gott även när det är kyligt ute.
 
 ## Kan man laga mat i tältet?
 
-Nej, av brandsäkerhetsskäl. Du kan grilla på området och äta på närliggande restauranger. Frukost kan bokas via Bostället.
+Nej, av brandsäkerhetsskäl. Du kan grilla på området och äta på närliggande restauranger. En minikyl finns i tältet.
 
 ## Prova glamping vid Bergs Slussar
 
@@ -558,7 +558,7 @@ Säsongen är begränsad och platserna fylls snabbt. Om du drömmer om en natt u
     content: `
 ## Hur många slussar finns i Berg?
 
-Berg har elva slussar. De sju som sitter ihop nere vid sjön Roxen heter Carl Johans slusstrappa. Längre västerut ligger Oscars och Bergs dubbelslussar med två kammare vardera. Det är därför du kan läsa både sju och elva på skyltar och kartor. De sju stegen i trappan tar båtarna ungefär 19 meter upp eller ner. Genom hela området skiljer det närmare 29 meter i vattennivå.
+Berg har elva slussar. De sju som sitter ihop nere vid sjön Roxen heter Carl Johans slusstrappa. Längre västerut ligger Oscars och Bergs dubbelslussar med två kammare vardera. Det är därför du kan läsa både sju och elva på skyltar och kartor. De sju stegen i trappan tar båtarna 18,8 meter upp eller ner. Genom hela området skiljer det närmare 29 meter i vattennivå.
 
 ## Hur lång tid tar slussningen för en båt?
 

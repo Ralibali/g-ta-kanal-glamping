@@ -1,18 +1,29 @@
-import { readPrivacyConsent, storePrivacyConsent } from '@/lib/privacyConsent';
-import { useEffect, useState } from 'react';
-import { setAnalyticsConsent } from '@/lib/ga4Runtime';
-const KEY = 'glamping_ga4_consent_v2';
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { readPrivacyConsent, storePrivacyConsent } from "@/lib/privacyConsent";
+import { setAnalyticsConsent } from "@/lib/ga4Runtime";
+
+const key = "glamping_ga4_consent_v2";
+const copy = {
+  sv: ["Cookieinställningar", "Valfri statistik", "Vi använder Google Analytics 4 för besöksstatistik om du godkänner det. Du kan ändra ditt val här.", "Integritet och cookies", "Endast nödvändiga", "Acceptera statistik"],
+  en: ["Cookie settings", "Optional analytics", "With your permission we use Google Analytics 4 for visitor statistics. You can change your choice here.", "Privacy and cookies", "Necessary only", "Accept analytics"],
+  de: ["Cookie-Einstellungen", "Optionale Statistik", "Mit Ihrer Zustimmung verwenden wir Google Analytics 4 für Besucherstatistiken. Ihre Wahl können Sie hier ändern.", "Datenschutz und Cookies", "Nur notwendige", "Statistik zulassen"],
+};
 export default function AnalyticsConsent() {
+  const { pathname } = useLocation();
+  const lang = /^\/en(?:\/|$)/.test(pathname) ? "en" : /^\/de(?:\/|$)/.test(pathname) ? "de" : "sv";
+  const [settings, heading, body, policy, decline, accept] = copy[lang];
   const [open, setOpen] = useState(false);
-  useEffect(() => { setOpen(!readPrivacyConsent(KEY)); }, []);
+  useEffect(() => { setOpen(!readPrivacyConsent(key)); }, []);
   const choose = (accepted: boolean) => {
-    storePrivacyConsent(KEY, accepted);
-    setAnalyticsConsent(accepted); setOpen(false);
+    storePrivacyConsent(key, accepted);
+    setAnalyticsConsent(accepted);
+    setOpen(false);
   };
-  if (!open) return <button type="button" onClick={() => setOpen(true)} className="fixed bottom-2 left-2 z-40 rounded border bg-background px-2 py-1 text-xs">Cookieinställningar</button>;
-  return <section role="dialog" aria-labelledby="analytics-consent-title" className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-lg rounded-xl border bg-background p-4 text-foreground shadow-lg">
-    <h2 id="analytics-consent-title" className="font-semibold">Valfri statistik</h2>
-    <p className="my-2 text-sm">Med ditt samtycke använder vi Google Analytics 4 och statistikcookies för att förstå hur webbplatsen används. Du kan ändra ditt val via Cookieinställningar. <a href="/integritet" className="underline">Läs om integritet och cookies</a>.</p>
-    <div className="flex gap-3"><button type="button" className="rounded border px-3 py-2" onClick={() => choose(false)}>Endast nödvändiga</button><button type="button" className="rounded border px-3 py-2" onClick={() => choose(true)}>Acceptera statistik</button></div>
-  </section>;
+  return <aside aria-label={settings} className="bg-background px-4 pb-24 pt-3 text-center sm:pb-4">
+    {open ? <section className="mx-auto max-w-lg rounded-xl border p-4 text-left">
+      <h2 className="font-semibold">{heading}</h2><p className="my-2 text-sm">{body} <a className="underline" href={(lang === "sv" ? "" : "/" + lang) + "/integritet"}>{policy}</a></p>
+      <div className="flex flex-wrap gap-3">{[decline, accept].map((label, i) => <button key={label} type="button" className="min-h-11 rounded border px-3" onClick={() => choose(i === 1)}>{label}</button>)}</div>
+    </section> : <button type="button" onClick={() => setOpen(true)} className="min-h-11 rounded border px-4 text-sm">{settings}</button>}
+  </aside>;
 }

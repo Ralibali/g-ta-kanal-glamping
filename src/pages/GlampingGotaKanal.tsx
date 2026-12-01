@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Waves, Footprints, Ship, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import LandingPhotos from "@/components/LandingPhotos";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
@@ -57,6 +58,7 @@ const GlampingGotaKanal = () => {
               Tänk dig att vakna till ljudet av vatten som forslar genom historiska slussar, omgiven av Östergötlands gröna landskap. Bergs Slussar Glamping ger dig precis den upplevelsen – komfortabla tält med alla bekvämligheter, placerade alldeles intill en av Göta kanals mest ikoniska platser.
             </p>
 
+            <LandingPhotos />
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Göta kanals historia och Bergs Slussar</h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
               Göta kanal, ofta kallad "Sveriges blå band", invigdes 1832 efter över 20 års byggtid. Kanalen sträcker sig 190 km genom Sverige och förbinder Göteborg med Östersjön. Bergs Slussar är en av kanalens mest spektakulära platser – här finns en slusstrappa med hela sju slussar som lyfter båtarna 18,8 meter. Det är den längsta sammanhängande slusstappan i hela kanalsystemet, och varje sommar lockar den tusentals besökare som vill se båtarna passera genom de handmanövrerade slussarna.
@@ -69,7 +71,7 @@ const GlampingGotaKanal = () => {
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Aktiviteter vid kanalen</h2>
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
               {[
-                { icon: Waves, title: "SUP & paddling", text: "Hyr SUP-bräda direkt på plats och glid fram på det lugna kanalvattnet. En unik upplevelse!" },
+                { icon: Waves, title: "SUP & paddling", text: "Kontakta oss före besöket för aktuell information om SUP-uthyrning." },
                 { icon: Footprints, title: "Vandring", text: "Stjärnorpsravinen och kanalpromenaden bjuder på varierande terräng och vacker natur." },
                 { icon: Ship, title: "Båttrafik", text: "Följ båtarna genom de sju slussarna – ett fascinerande skådespel varje dag under sommaren." },
                 { icon: Waves, title: "Bad i Roxen", text: "Sjön Roxen ligger alldeles intill med badplatser och klart vatten för ett uppfriskande dopp." },
@@ -86,7 +88,7 @@ const GlampingGotaKanal = () => {
 
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Varför glamping vid kanalen?</h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Glamping kombinerar det bästa av camping och hotellkomfort. Du sover nära naturen men med riktiga sängar, värme och el. Vid Bergs Slussar får du dessutom en unik plats som inte går att replikera – kanalen, slussarna och den historiska miljön skapar en atmosfär som inget hotell kan matcha. Tälten är ombonade med dubbelsängar, minikylskåp och allt sänglinne inkluderat. Frukost kan bokas som tillval via Bostället, och servicehuset med dusch och toalett ligger bara 150 meter bort.
+              Glamping kombinerar det bästa av camping och hotellkomfort. Du sover nära naturen men med riktiga sängar, värme och el. Vid Bergs Slussar får du dessutom en unik plats som inte går att replikera – kanalen, slussarna och den historiska miljön skapar en atmosfär som inget hotell kan matcha. Tälten är ombonade med dubbelsängar, minikylskåp och allt sänglinne inkluderat. Servicehuset med dusch och toalett ligger bara 150 meter bort.
             </p>
 
             <p className="text-muted-foreground leading-relaxed mb-8">

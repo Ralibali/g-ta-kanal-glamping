@@ -32,7 +32,7 @@ const MobileBookingBar = () => {
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xs text-muted-foreground font-medium">
-            {t(lang, `Från ${rate()} kr/natt`, `From SEK ${rate("en")}/night`, `Ab ${rate("de")} SEK/Nacht`)}
+            {t(lang, `Från ${rate()} kr/natt · 1 vuxen`, `From SEK ${rate("en")}/night · 1 adult`, `Ab ${rate("de")} SEK/Nacht · 1 Erw.`)}
           </p>
           <p className="text-sm font-semibold text-foreground">
             {lang === "en" ? "Glamping by Göta Canal" : "Glamping vid Göta kanal"}

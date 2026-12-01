@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import PageHead from "./SiteMetaManager";
 import Navbar from "@/components/Navbar";
+import LandingPhotos from "./LandingPhotos";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
@@ -115,6 +116,7 @@ const SeoLanding = ({
               {intro}
             </div>
 
+            {!canonical.endsWith("/kontakt") && <LandingPhotos />}
             {sections.map((s) => (
               <section key={s.h2} className="mb-10">
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">

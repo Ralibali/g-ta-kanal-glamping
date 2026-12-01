@@ -8,13 +8,13 @@ const ActivitiesSection = () => {
 
   const activities = lang === "en"
     ? [
-        { icon: Waves, title: "Paddleboard on Göta Canal", text: "We offer SUP boards for rent right on-site.", color: "from-primary to-primary/70" },
+        { icon: Waves, title: "Paddleboard on Göta Canal", text: "Ask us about paddleboard availability for your dates.", color: "from-primary to-primary/70" },
         { icon: Footprints, title: "Hiking & nature", text: "Picturesque trails, Stjärnorp ravine and Lake Roxen.", color: "from-primary/90 to-primary/60" },
         { icon: Bike, title: "Cycling along the canal", text: "Cycle along Göta Canal – bike rental available nearby.", color: "from-primary/80 to-primary/50" },
         { icon: Waves, title: "Swimming in Lake Roxen", text: "Refreshing dip in clear water during summer.", color: "from-blue-700 to-blue-500" },
       ]
     : [
-        { icon: Waves, title: "Paddleboard på Göta kanal", text: "Vi erbjuder SUP-bräda för uthyrning direkt på plats.", color: "from-primary to-primary/70" },
+        { icon: Waves, title: "Paddleboard på Göta kanal", text: "Fråga oss om möjligheten att hyra SUP för dina datum.", color: "from-primary to-primary/70" },
         { icon: Footprints, title: "Vandring & natur", text: "Pittoreska vandringsleder, Stjärnorpsravinen och Roxen.", color: "from-primary/90 to-primary/60" },
         { icon: Bike, title: "Cykling längs kanalen", text: "Cykla längs Göta kanal – cykeluthyrning finns nära.", color: "from-primary/80 to-primary/50" },
         { icon: Waves, title: "Badplats vid sjön Roxen", text: "Uppfriskande dopp i det klara vattnet sommartid.", color: "from-blue-700 to-blue-500" },

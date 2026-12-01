@@ -153,7 +153,7 @@ function StayboostWidget({ slug }: { slug: string }) {
       "Booking is handled by StayBoost. Opening the booking form connects your browser to StayBoost, which receives your IP address and browser information.",
       "Die Buchung erfolgt über StayBoost. Wenn Sie das Buchungsformular öffnen, verbindet sich Ihr Browser mit StayBoost und übermittelt Ihre IP-Adresse und Browserinformationen.",
     )}</p>
-    <a href="/integritet" className="text-sm underline">{t(lang, "Läs vår integritetspolicy", "Read our privacy policy", "Unsere Datenschutzerklärung lesen")}</a>
+    <a href={(lang === "sv" ? "" : "/" + lang) + "/integritet"} className="text-sm underline">{t(lang, "Läs vår integritetspolicy", "Read our privacy policy", "Unsere Datenschutzerklärung lesen")}</a>
     <button
       type="button"
       onClick={() => {

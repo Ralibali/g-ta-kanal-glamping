@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import editorialArticles from '@/content/editorial/articles.json';
 import { EditorialBody } from '@/components/EditorialBody';
 import NotFound from "./NotFound";
@@ -85,6 +86,7 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="h-16"><Navbar solid /></div>
       <PageHead title={post.title} description={post.metaDescription} article />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title,
         author: { "@type": "Organization", name: brand }, publisher: { "@type": "Organization", name: brand },

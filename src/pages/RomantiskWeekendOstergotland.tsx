@@ -117,7 +117,7 @@ const RomantiskWeekendOstergotland = () => {
                 Linköping centrum. Incheckning sker från klockan 15:00 och
                 utcheckning klockan 11:00, men sen utcheckning kan bokas
                 som tillval i mån av plats om ni vill njuta lite längre.
-                Frukost kan bokas via Bostället på området.
+                Ni kan ta med egen frukost.
               </p>
               <p>
                 Behöver ni mer info om vägen hit kan ni läsa om{" "}
