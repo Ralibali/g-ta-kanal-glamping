@@ -1,11 +1,14 @@
 import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useLang, t } from "@/i18n/LanguageContext";
+import { trackBookingStep } from "@/lib/analytics";
 import {
   allowedCheckoutUrl,
   BOOKING_CONTACT,
   bookingBar,
   bookingConfig,
+  bookingEvent,
   frameFillsScreen,
   frameHeight,
   frameScrollOffset,
@@ -31,6 +34,10 @@ function BookingHelp() {
 
 function StayboostFrame({ slug }: { slug: string }) {
   const lang = useLang();
+  // Stripe sends the guest back with `payment=paid` or `payment=cancelled`; a
+  // paid booking is shown in the frame.
+  const payment = new URLSearchParams(useLocation().search).get("payment");
+  const paid = payment === "paid";
   const frame = useRef<HTMLIFrameElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
@@ -82,6 +89,10 @@ function StayboostFrame({ slug }: { slug: string }) {
         }
       }
       if (data.type === "stayboost:bar") setBar(bookingBar(data.bar));
+      if (data.type === "stayboost:event") {
+        const step = bookingEvent(data);
+        if (step) trackBookingStep(step, lang);
+      }
       if (data.type === "stayboost:checkout") {
         const url = allowedCheckoutUrl(data.url);
         if (url) window.location.assign(url);
@@ -97,7 +108,14 @@ function StayboostFrame({ slug }: { slug: string }) {
       window.removeEventListener("scroll", scheduleViewport);
       window.removeEventListener("resize", scheduleViewport);
     };
-  }, [slug, lang, attempt]);
+  }, [slug, lang, paid, attempt]);
+
+  // The browser looks for #boka before the page has drawn it, so back from
+  // Stripe the page would open at the top, far from the booking.
+  useEffect(() => {
+    if (payment !== "paid" && payment !== "cancelled") return;
+    (frame.current?.closest("#boka") ?? frame.current)?.scrollIntoView({ block: "start" });
+  }, [payment]);
 
   return <div className="rounded-2xl border border-[#d9d9cc] bg-[#f3f0e8] text-[#173d2e]">
     <div aria-live="polite">
@@ -105,9 +123,9 @@ function StayboostFrame({ slug }: { slug: string }) {
       {status === "error" && <><BookingHelp /><div className="pb-4 text-center"><button type="button" onClick={() => setAttempt(value => value + 1)} className="underline text-foreground">{t(lang, "Försök igen", "Try again", "Erneut versuchen")}</button></div></>}
     </div>
     <iframe
-      key={`${slug}-${lang}-${attempt}`}
+      key={`${slug}-${lang}-${paid}-${attempt}`}
       ref={frame}
-      src={stayboostBookingUrl(slug, lang)}
+      src={stayboostBookingUrl(slug, lang, true, paid ? "paid" : undefined)}
       title={t(lang, "Boka Bergs Slussar Glamping", "Book Bergs Slussar Glamping", "Bergs Slussar Glamping buchen")}
       className="block w-full rounded-t-2xl border-0"
       style={{ height }}
