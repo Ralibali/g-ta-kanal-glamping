@@ -26,8 +26,10 @@ describe("StayBoost booking provider", () => {
   });
 
   it("uses the fixed StayBoost host and the requested language", () => {
-    expect(stayboostBookingUrl("example", "de")).toBe("https://stayboost.se/boka/example?lang=de&embed=goglamping");
+    expect(stayboostBookingUrl("example", "de")).toBe("https://stayboost.se/boka/example?lang=de&embed=goglamping&returnTo=goglamping");
+    expect(stayboostBookingUrl("example", "sv", true, "paid")).toBe("https://stayboost.se/boka/example?lang=sv&embed=goglamping&returnTo=goglamping&payment=paid");
     expect(stayboostBookingUrl("example", "en", false)).toBe("https://stayboost.se/boka/example?lang=en");
+    expect(stayboostBookingUrl("example", "en", false, "paid")).toBe("https://stayboost.se/boka/example?lang=en");
   });
 
   it("opens a synced booking, or a new one, in StayBoost's admin", () => {

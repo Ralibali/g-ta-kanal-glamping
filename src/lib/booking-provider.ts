@@ -25,10 +25,19 @@ export function resolveBookingConfig(slug?: string): BookingConfig {
 
 export const bookingConfig = resolveBookingConfig(import.meta.env.VITE_STAYBOOST_PROPERTY_SLUG);
 
-export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true) {
+/**
+ * The booking form. Framed, it asks Stripe to send a paying guest back to this
+ * page (`returnTo`); the page then opens the frame with `payment: "paid"`, and
+ * the frame shows the booking and reports it once the payment is in.
+ */
+export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true, payment?: "paid") {
   const url = new URL(`/boka/${encodeURIComponent(slug)}`, STAYBOOST_ORIGIN);
   url.searchParams.set("lang", lang);
-  if (embedded) url.searchParams.set("embed", "goglamping");
+  if (embedded) {
+    url.searchParams.set("embed", "goglamping");
+    url.searchParams.set("returnTo", "goglamping");
+    if (payment) url.searchParams.set("payment", payment);
+  }
   return url.href;
 }
 
@@ -129,10 +138,15 @@ export function frameFillsScreen(area: { height: number } | null, windowHeight: 
 export type BookingEvent =
   | { name: "tents_shown"; available: number }
   | { name: "extra_added"; extra: string }
-  | { name: "checkout_started"; extras: number };
+  | { name: "checkout_started"; extras: number }
+  | { name: "booking_paid"; extras: number; total: number };
 
 const smallCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 50;
+
+// A booking's total in kronor.
+const amount = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 1_000_000;
 
 // Names of extras are the operator's own words: letters, digits and a few signs.
 const extraName = (value: unknown): value is string =>
@@ -141,9 +155,10 @@ const extraName = (value: unknown): value is string =>
 /** Known steps with plain values only; anything else is ignored. */
 export function bookingEvent(value: unknown): BookingEvent | null {
   if (!value || typeof value !== "object") return null;
-  const { name, available, extra, extras } = value as Record<string, unknown>;
+  const { name, available, extra, extras, total } = value as Record<string, unknown>;
   if (name === "tents_shown" && smallCount(available)) return { name, available };
   if (name === "extra_added" && extraName(extra)) return { name, extra: extra.trim() };
   if (name === "checkout_started" && smallCount(extras)) return { name, extras };
+  if (name === "booking_paid" && smallCount(extras) && amount(total)) return { name, extras, total };
   return null;
 }

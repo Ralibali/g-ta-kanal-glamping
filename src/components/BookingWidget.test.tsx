@@ -1,4 +1,6 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render as renderPage, screen } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import BookingWidget from "./BookingWidget";
@@ -12,6 +14,11 @@ vi.mock("@/lib/booking-provider", async (original) => ({
 
 beforeEach(() => { config.provider = "stayboost"; vi.useFakeTimers(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+// The widget reads the page address, as on the site, where Stripe returns with `?payment=…`.
+function render(ui: ReactElement, address = "/boka") {
+  return renderPage(<MemoryRouter initialEntries={[address]}>{ui}</MemoryRouter>);
+}
 
 function getFrame() {
   return document.querySelector("iframe")!;
@@ -71,10 +78,35 @@ describe("StayBoost website integration", () => {
 
   it("passes the site's language to the booking form and separate-window link", () => {
     render(<LanguageProvider value="de"><BookingWidget /></LanguageProvider>);
-    expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("src", "https://stayboost.se/boka/example?lang=de&embed=goglamping");
+    expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("src", "https://stayboost.se/boka/example?lang=de&embed=goglamping&returnTo=goglamping");
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("allow", "clipboard-write");
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     expect(screen.getByRole("link", { name: "Buchung in einem eigenen Fenster öffnen" })).toHaveAttribute("href", "https://stayboost.se/boka/example?lang=de");
+  });
+
+  it("opens the frame on the paid booking when Stripe sends the guest back", () => {
+    // jsdom has no scrolling; record which element the page brings into view.
+    const scrollIntoView = vi.fn();
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scrollIntoView });
+    try {
+      render(<BookingSection />, "/boka?payment=paid");
+      const src = new URL(getFrame().getAttribute("src")!);
+      expect(src.searchParams.get("payment")).toBe("paid");
+      expect(src.searchParams.get("returnTo")).toBe("goglamping");
+      expect(screen.getByRole("link", { name: "Öppna bokningen i ett eget fönster" })).toHaveAttribute("href", "https://stayboost.se/boka/example?lang=sv");
+      expect(scrollIntoView.mock.contexts).toEqual([document.getElementById("boka")]);
+      cleanup();
+      render(<BookingSection />, "/boka?payment=cancelled");
+      expect(new URL(getFrame().getAttribute("src")!).searchParams.has("payment")).toBe(false);
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+      cleanup();
+      render(<BookingSection />, "/boka");
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+    } finally {
+      if (original) Object.defineProperty(Element.prototype, "scrollIntoView", original);
+      else delete (Element.prototype as Partial<Element>).scrollIntoView;
+    }
   });
 
   it("redirects only trusted checkout messages to the approved Stripe host", () => {
@@ -100,18 +132,21 @@ describe("StayBoost website integration", () => {
     send(iframe, { type: "stayboost:event", name: "extra_added", extra: "anna@example.se" });
     send(iframe, { type: "stayboost:event", name: "guest_details", email: "anna@example.se" });
     send(iframe, { type: "stayboost:event", name: "checkout_started", extras: "1" });
+    for (const total of ["4390", -1, 0, Number.NaN, 2_000_000]) send(iframe, { type: "stayboost:event", name: "booking_paid", extras: 1, total });
     expect(analyticsEvent).not.toHaveBeenCalled();
 
     send(iframe, { type: "stayboost:event", name: "tents_shown", available: 2 });
     send(iframe, { type: "stayboost:event", name: "tents_shown", available: 0 });
     send(iframe, { type: "stayboost:event", name: "extra_added", extra: "Sen utcheckning" });
     send(iframe, { type: "stayboost:event", name: "checkout_started", extras: 1 });
+    send(iframe, { type: "stayboost:event", name: "booking_paid", extras: 1, total: 4390, token: "0123456789abcdef01234567" });
     const common = { language: "sv", source: "stayboost" };
     expect(analyticsEvent.mock.calls).toEqual([
       ["Booking Search", { props: { ...common, product_category: "booking", result: "available" } }],
       ["Booking Search", { props: { ...common, product_category: "booking", result: "full" } }],
       ["Booking Add-on Selected", { props: { ...common, product_category: "addon", addon: "Sen utcheckning" } }],
       ["Booking Checkout Started", { props: { ...common, product_category: "booking", payment_method: "stripe", addons: "1" } }],
+      ["Booking Completed", { props: { ...common, product_category: "booking", payment_method: "stripe", addons: "1", value: 4390, currency: "SEK" } }],
     ]);
   });
 

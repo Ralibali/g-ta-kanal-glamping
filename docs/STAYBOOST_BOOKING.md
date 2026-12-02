@@ -6,8 +6,7 @@ StayBoost is the website's only booking system. Sirvoy's booking, availability a
 ## Booking form
 
 - The home page and the Swedish, English and German booking pages embed
-  `https://stayboost.se/boka/anlaggning-c96440?lang=sv|en|de&embed=goglamping`
-  after the visitor chooses to open the form.
+  `https://stayboost.se/boka/anlaggning-c96440?lang=sv|en|de&embed=goglamping&returnTo=goglamping`.
 - `VITE_STAYBOOST_PROPERTY_SLUG` is an optional build setting for another property.
   An invalid value shows the contact fallback instead of a form.
 - The parent accepts messages only from the mounted frame at exactly
@@ -19,10 +18,17 @@ StayBoost is the website's only booking system. Sirvoy's booking, availability a
   - `stayboost:scroll` (`top`): the page scrolls to that place in the form, below
     the fixed navigation.
   - `stayboost:checkout` (`url`): navigation only to HTTPS `checkout.stripe.com`.
-  - `stayboost:event` (`name` and one plain value): a booking step for the page's
+  - `stayboost:event` (`name` and plain values): a booking step for the page's
     own analytics: `tents_shown` (`available`, free tents), `extra_added`
-    (`extra`, the extra's name) or `checkout_started` (`extras`, how many). The
-    page drops anything else, so no guest data reaches analytics.
+    (`extra`, the extra's name), `checkout_started` (`extras`, how many) or
+    `booking_paid` (`extras` and `total`). The page drops anything else, so no
+    guest data reaches analytics.
+- `returnTo=goglamping` asks StayBoost to send a paying guest back here, to
+  `/boka?payment=paid#boka` (`/en/boka` and `/de/boka` in those languages). The
+  page then opens the frame with `payment=paid`. The frame shows the booking it
+  saved before Stripe, with the link to the guest page, and sends `booking_paid`
+  once StayBoost has the payment. The address carries no booking data. A guest
+  who leaves Stripe without paying comes back to `?payment=cancelled`, as before.
 - The page tells the frame which part of it is visible (`stayboost:viewport`), so
   StayBoost opens its dialogs where the guest is looking.
 - StayBoost answers the handshake from both `goglampingsweden.se` and
