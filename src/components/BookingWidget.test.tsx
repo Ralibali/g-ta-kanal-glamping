@@ -1,6 +1,9 @@
 import { act, cleanup, fireEvent, render as renderPage, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
+import { StaticRouter } from "react-router-dom/server.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import BookingWidget from "./BookingWidget";
@@ -104,6 +107,43 @@ describe("StayBoost website integration", () => {
       render(<BookingSection />, "/boka");
       expect(scrollIntoView).toHaveBeenCalledTimes(2);
     } finally {
+      if (original) Object.defineProperty(Element.prototype, "scrollIntoView", original);
+      else delete (Element.prototype as Partial<Element>).scrollIntoView;
+    }
+  });
+
+  it("opens the paid booking on the site's prebuilt /boka page after Stripe", () => {
+    // The site serves /boka as HTML built without a query. Stripe sends a paying
+    // guest to /boka?payment=paid, and React takes over that HTML. Hydration
+    // keeps the frame address the HTML started with, so the frame must still
+    // end up on payment=paid, or the guest sees an empty form instead of the booking.
+    const scrollIntoView = vi.fn();
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scrollIntoView });
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(<StaticRouter location="/boka"><BookingSection /></StaticRouter>);
+    document.body.appendChild(page);
+    expect(new URL(page.querySelector("iframe")!.src).searchParams.has("payment")).toBe(false);
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    let root: ReturnType<typeof hydrateRoot> | undefined;
+    try {
+      act(() => {
+        root = hydrateRoot(page, <MemoryRouter initialEntries={["/boka?payment=paid"]}><BookingSection /></MemoryRouter>);
+      });
+      // The first render matches the built HTML, so React has nothing to keep stale.
+      expect(errors.mock.calls.filter(([message]) => String(message).includes("did not match"))).toEqual([]);
+      const frames = page.querySelectorAll("iframe");
+      expect(frames).toHaveLength(1);
+      const src = new URL(frames[0].src);
+      expect(src.searchParams.get("payment")).toBe("paid");
+      expect(src.searchParams.get("returnTo")).toBe("goglamping");
+      expect(scrollIntoView).toHaveBeenCalled();
+      // The new frame is the one the page listens to.
+      send(frames[0], { type: "stayboost:ready" });
+      expect(screen.queryByText("Laddar bokningen…")).not.toBeInTheDocument();
+    } finally {
+      act(() => root?.unmount());
+      page.remove();
       if (original) Object.defineProperty(Element.prototype, "scrollIntoView", original);
       else delete (Element.prototype as Partial<Element>).scrollIntoView;
     }

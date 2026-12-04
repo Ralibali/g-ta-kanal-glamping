@@ -35,9 +35,13 @@ function BookingHelp() {
 function StayboostFrame({ slug }: { slug: string }) {
   const lang = useLang();
   // Stripe sends the guest back with `payment=paid` or `payment=cancelled`; a
-  // paid booking is shown in the frame.
+  // paid booking is shown in the frame. The page's HTML is built without the
+  // query, and React keeps that HTML's frame address when it takes over the
+  // page. So the frame first renders as built and opens the paid booking
+  // after that.
   const payment = new URLSearchParams(useLocation().search).get("payment");
-  const paid = payment === "paid";
+  const [paid, setPaid] = useState(false);
+  useEffect(() => setPaid(payment === "paid"), [payment]);
   const frame = useRef<HTMLIFrameElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
