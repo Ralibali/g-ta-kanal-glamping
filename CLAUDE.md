@@ -10,3 +10,13 @@ From George Orwell, "Politics and the English Language" (1946). These govern pro
 6. Break any of these rules sooner than say anything outright barbarous.
 
 Review every prose output against these rules before delivering.
+
+## Beständiga lärdomar
+
+Christoffer har rättat det här mer än en gång. Följ det utan att fråga.
+
+- Ordinarie utcheckning är kl 11:00. Tidig incheckning och sen utcheckning kostar 399 kr var.
+- Ingen frukost under 2027. Erbjud inte frukost för datum 2027, varken i text, tillval, sms eller mejl.
+- Lägg inte tillbaka information eller erbjudanden om besökscentret. `ConstructionNotice.tsx` används inte och ska inte användas.
+- Christoffer undertecknar gästtexter, med Bergs Slussar Glamping under namnet. Skriv aldrig "Go Glamping Sweden" eller två namn.
+- Bokningen ska ligga inbäddad på sajten och fungera på mobil.
