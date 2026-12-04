@@ -98,7 +98,7 @@ const BookingTerms = () => {
 
         <section>
           <h2 className="font-serif text-xl font-bold mb-3">Hitta uppgifterna för just din bokning</h2>
-          <p className="text-muted-foreground leading-relaxed">Datum, antal gäster, bokat tält och de tillval du har valt står i bekräftelsen. Läs igenom den när du har bokat. Om ni reser i flera sällskap med olika bokningsnummer, kontrollera uppgifterna för varje bokning så att alla vet var de ska bo och vilka måltider de har beställt.</p>
+          <p className="text-muted-foreground leading-relaxed">Datum, antal gäster, bokat tält och de tillval du har valt står i bekräftelsen. Läs igenom den när du har bokat. Om ni reser i flera sällskap med olika bokningsnummer, kontrollera uppgifterna för varje bokning så att alla vet vilket tält och vilka tillval som hör till deras bokning.</p>
           <p className="mt-3 text-muted-foreground leading-relaxed">Den personliga informationen inför ankomst skickas separat. Spara meddelandet så att du kan hitta det på resan. För frågor om att ta sig till tältet, parkera eller packa finns guiden <Link to="/blogg/infor-din-vistelse" className="underline">Inför din vistelse</Link>. Behöver du hjälp att hitta en bekräftelse, använd vår <Link to="/kontakt" className="underline">kontaktsida</Link> och ange datumet du planerar att komma.</p>
         </section>
 
