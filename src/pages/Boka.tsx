@@ -3,17 +3,18 @@ import "./Boka.css";
 import PageHead from "@/components/SiteMetaManager";
 import { bookUrl, rate } from "@/data/lodging";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ShieldCheck, CalendarCheck, MailCheck, ChevronDown, ArrowRight, Mail } from "lucide-react";
+import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ShieldCheck, CalendarCheck, MailCheck, ArrowRight, Mail } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
 import { LanguageProvider, type Lang } from "@/i18n/LanguageContext";
-import heroMobile from "@/assets/glamping-sunset-720.webp";
-import heroImg from "@/assets/glamping-sunset.jpg";
-import editorialA from "@/assets/glamping-exterior-deck.jpg";
+import heroImg from "@/assets/glamping-exterior-deck.jpg";
+import editorialA from "@/assets/img_9376.webp";
 import editorialB from "@/assets/glamping-interior-beds.jpg";
 import editorialC from "@/assets/glamping-night-lights.jpg";
 
 const PALETTE = {
+  // Every booking action, here and inside the StayBoost booking, uses this colour.
+  book: "#173D2E",
   primary: "#617457",
   text: "#243027",
   cream: "#F6F2E9",
@@ -38,18 +39,14 @@ const COPY = {
     stickyCta: "Se lediga datum",
     stickyCall: "Mejla oss",
     stickyStrap: "Direktbokning · Bästa pris · Bekräftelse direkt",
-    heroEyebrow: "Glamping vid Göta kanal",
     heroTitle1: "Sov mjukt.",
     heroTitle2: "Vakna vid vattnet.",
     heroLead: "Ombonade glampingtält med bäddade sängar, värme och el – mitt vid Bergs slussar, 15 minuter från Linköping.",
     heroPrice: `Från ${rate("sv")} kr per natt för en vuxen`,
-    heroCta: "Se lediga datum",
+    heroAlt: "Glampingtält med öppen dörr och trädäck vid Bergs slussar",
     heroChip1: "Bäddade sängar",
-    heroChip2: "Privat uteplats",
-    heroChip3: "Värme och el",
-    bookEyebrow: "Bokning",
     bookTitle: "Hitta din vistelse",
-    bookLead: "Välj datum och antal gäster för att se lediga tält och aktuellt pris. Tält 1 och 2 har plats för upp till fyra gäster vardera; tält 3 har plats för högst två.",
+    editorialAlt: "Vägen genom ängen till de tre tälten vid Bergs slussar",
     bookAssurances: [
       "Direkt bekräftelse",
       "Säker betalning",
@@ -107,18 +104,14 @@ const COPY = {
     stickyCta: "See available dates",
     stickyCall: "Email us",
     stickyStrap: "Direct booking · Best price · Instant confirmation",
-    heroEyebrow: "Glamping by the Göta Canal",
     heroTitle1: "Sleep softly.",
     heroTitle2: "Wake up by the water.",
     heroLead: "Cosy glamping tents with made-up beds, heating and electricity – right by Bergs Locks, 15 minutes from Linköping.",
     heroPrice: `From SEK ${rate("en")} per night for one adult`,
-    heroCta: "See available dates",
+    heroAlt: "Glamping tent with an open door and a wooden deck at Bergs Locks",
     heroChip1: "Made-up beds",
-    heroChip2: "Private terrace",
-    heroChip3: "Heating & electricity",
-    bookEyebrow: "Booking",
     bookTitle: "Find your stay",
-    bookLead: "Pick dates and number of guests to see available tents and current prices. Tents 1 and 2 accommodate up to four guests each; tent 3 accommodates up to two.",
+    editorialAlt: "The path through the meadow to the three tents at Bergs Locks",
     bookAssurances: [
       "Instant confirmation",
       "Secure payment",
@@ -176,18 +169,14 @@ const COPY = {
     stickyCta: "Verfügbare Daten ansehen",
     stickyCall: "Schreiben Sie uns",
     stickyStrap: "Direktbuchung · Bester Preis · Sofortige Bestätigung",
-    heroEyebrow: "Glamping am Göta-Kanal",
     heroTitle1: "Weich schlafen.",
     heroTitle2: "Am Wasser aufwachen.",
     heroLead: "Gemütliche Glamping-Zelte mit bezogenen Betten, Heizung und Strom – direkt an den Schleusen von Berg, 15 Minuten von Linköping entfernt.",
     heroPrice: `Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen`,
-    heroCta: "Verfügbare Daten ansehen",
+    heroAlt: "Glamping-Zelt mit offener Tür und Holzdeck an den Schleusen von Berg",
     heroChip1: "Bezogene Betten",
-    heroChip2: "Private Terrasse",
-    heroChip3: "Heizung & Strom",
-    bookEyebrow: "Buchung",
     bookTitle: "Finden Sie Ihren Aufenthalt",
-    bookLead: "Wählen Sie Daten und Gästezahl, um verfügbare Zelte und aktuelle Preise zu sehen. Zelt 1 und Zelt 2 bieten jeweils Platz für bis zu vier Gäste; Zelt 3 bietet Platz für höchstens zwei.",
+    editorialAlt: "Der Weg über die Wiese zu den drei Zelten an den Schleusen von Berg",
     bookAssurances: [
       "Sofortige Bestätigung",
       "Sichere Zahlung",
@@ -247,19 +236,22 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const textColor = scrolled ? PALETTE.text : PALETTE.white;
+  // The page opens on a light ground, so the header is solid from the start. It
+  // stays in the flow at a fixed height, so the title below is never covered,
+  // even when the name wraps on a narrow phone.
+  const textColor = PALETTE.text;
 
   return (
     <header
-      className="fixed top-0 inset-x-0 z-50 transition-all duration-500"
+      className="sticky top-0 inset-x-0 z-50 transition-shadow duration-500"
       style={{
-        background: scrolled ? PALETTE.white : "transparent",
-        borderBottom: scrolled ? `1px solid ${PALETTE.sand}66` : "1px solid transparent",
+        background: PALETTE.white,
+        borderBottom: `1px solid ${PALETTE.sand}66`,
         boxShadow: scrolled ? "0 6px 30px rgba(36,48,39,0.06)" : "none",
       }}
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between" style={{ paddingTop: scrolled ? 14 : 22, paddingBottom: scrolled ? 14 : 22, transition: "padding 300ms" }}>
-        <Link to={lang === "en" ? "/en" : lang === "de" ? "/de" : "/"} className="flex items-center gap-2.5" style={{ color: textColor }}>
+      <div className="max-w-7xl mx-auto px-4 min-[360px]:px-5 md:px-8 py-4 flex items-center justify-between gap-2">
+        <Link to={lang === "en" ? "/en" : lang === "de" ? "/de" : "/"} className="flex min-w-0 items-center gap-2 min-[360px]:gap-2.5" style={{ color: textColor }}>
           <Leaf size={20} strokeWidth={1.6} />
           <span className="font-serif text-lg md:text-xl tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500 }}>
             Bergs Slussar Glamping
@@ -285,20 +277,20 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
           </div>
           <a
             href="#boka"
-            className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition-all hover:brightness-110"
-            style={{ background: PALETTE.primary, color: PALETTE.white }}
+            className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition-all hover:brightness-125"
+            style={{ background: PALETTE.book, color: PALETTE.white }}
           >
             {t.navBook}
           </a>
         </nav>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="md:hidden flex shrink-0 items-center gap-1.5 min-[360px]:gap-2">
           <div className="flex items-center gap-1 text-[11px]" style={{ color: textColor }}>
             {(["sv", "en", "de"] as BokaLang[]).map((l) => (
               <button key={l} onClick={() => onLang(l)} className={`px-1.5 py-0.5 rounded-full border ${lang === l ? "font-semibold" : "opacity-70"}`} style={{ borderColor: `${textColor}55` }} aria-pressed={lang === l}>{l.toUpperCase()}</button>
             ))}
           </div>
-          <a href="#boka" className="rounded-full px-4 py-2 text-sm font-medium" style={{ background: PALETTE.primary, color: PALETTE.white }}>
+          <a href="#boka" className="rounded-full px-4 py-2 text-sm font-medium" style={{ background: PALETTE.book, color: PALETTE.white }}>
             {t.navBookShort}
           </a>
           <button
@@ -313,7 +305,7 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
       </div>
 
       {open && (
-        <div className="md:hidden" style={{ background: PALETTE.white, borderTop: `1px solid ${PALETTE.sand}55` }}>
+        <div className="md:hidden absolute inset-x-0 top-full" style={{ background: PALETTE.white, borderTop: `1px solid ${PALETTE.sand}55`, boxShadow: "0 16px 30px -18px rgba(36,48,39,0.35)" }}>
           <div className="px-6 py-5 flex flex-col gap-4">
             {t.nav.map((l) => (
               <a
@@ -367,7 +359,7 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
         <a
           href="#boka"
           className="flex-1 flex items-center justify-center gap-2 rounded-full text-[15px] font-medium"
-          style={{ background: PALETTE.primary, color: PALETTE.white, minHeight: 52 }}
+          style={{ background: PALETTE.book, color: PALETTE.white, minHeight: 52 }}
         >
           {t.stickyCta}
           <ArrowRight size={17} strokeWidth={1.8} />
@@ -376,7 +368,7 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
           href="mailto:hej@goglampingsweden.se"
           aria-label={t.stickyCall}
           className="flex items-center justify-center rounded-full"
-          style={{ width: 52, height: 52, border: `1px solid ${PALETTE.primary}55`, color: PALETTE.primary, background: PALETTE.white }}
+          style={{ width: 52, height: 52, border: `1px solid ${PALETTE.text}33`, color: PALETTE.text, background: PALETTE.white }}
         >
           <Mail size={18} strokeWidth={1.7} />
         </a>
@@ -388,100 +380,43 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
   );
 };
 
+// The tent with its door open, nothing laid over it. A wide frame on a computer;
+// on a phone a 4:3 crop that still shows the door, with the dates directly below.
 const Hero = ({ t }: { t: Copy }) => (
-  <section className="relative w-full min-h-[88vh] md:min-h-[92vh]">
-    <img
-      src={heroImg}
-      srcSet={`${heroMobile} 720w, ${heroImg} 1080w`}
-      sizes="100vw"
-      alt={t.heroEyebrow}
-      width={1920}
-      height={1280}
-      fetchPriority="high"
-      decoding="async"
-      className="absolute inset-0 w-full h-full object-cover"
-    />
-    <div
-      className="absolute inset-0"
-      style={{
-        background: `linear-gradient(180deg, rgba(36,48,39,0.55) 0%, rgba(36,48,39,0.35) 45%, rgba(36,48,39,0.7) 100%)`,
-      }}
-    />
-
-    <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8 pt-32 md:pt-44 pb-28 md:pb-56" style={{ color: PALETTE.white }}>
-      <p className="boka-eyebrow mb-5" style={{ color: PALETTE.sand }}>
-        {t.heroEyebrow}
-      </p>
-      <h1 className="text-[2.75rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.02] max-w-3xl mb-6" style={{ color: PALETTE.white }}>
-        {t.heroTitle1}
-        <br />
-        <em className="not-italic" style={{ fontStyle: "italic", color: PALETTE.white }}>{t.heroTitle2}</em>
-      </h1>
-      <p className="text-base md:text-lg max-w-xl leading-relaxed mb-7" style={{ color: "#FFFDF8e0" }}>
-        {t.heroLead}
-      </p>
-
-      <div className="flex flex-wrap items-center gap-2.5 mb-7">
-        <span
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
-          style={{ background: `${PALETTE.white}`, color: PALETTE.text }}
-        >
-          <Sparkles size={15} strokeWidth={1.6} style={{ color: PALETTE.gold }} />
-          {t.heroPrice}
-        </span>
+  <section aria-labelledby="boka-title">
+    <div className="max-w-[1180px] mx-auto sm:px-6">
+      <div className="px-5 pt-5 pb-4 sm:px-0 md:grid md:grid-cols-12 md:items-end md:gap-10 md:pt-10 md:pb-7">
+        <h1 id="boka-title" className="md:col-span-7 text-[2.25rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+          {t.heroTitle1}
+          <br />
+          <em style={{ fontStyle: "italic" }}>{t.heroTitle2}</em>
+        </h1>
+        <div className="md:col-span-5 mt-2 md:mt-0">
+          <p className="hidden md:block text-lg leading-relaxed mb-3" style={{ color: "#3a4a3d" }}>{t.heroLead}</p>
+          <p className="text-[15px] md:text-base font-semibold" style={{ color: PALETTE.text }}>{t.heroPrice}</p>
+        </div>
       </div>
-
-      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-        <a
-          href="#boka"
-          className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium transition-transform hover:scale-[1.02]"
-          style={{ background: PALETTE.primary, color: PALETTE.white, minHeight: 56, boxShadow: "0 14px 30px -10px rgba(36,48,39,0.55)" }}
-        >
-          {t.heroCta}
-          <ArrowRight size={18} strokeWidth={1.8} />
-        </a>
-        <a
-          href="mailto:hej@goglampingsweden.se"
-          className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium border transition-colors"
-          style={{ borderColor: `${PALETTE.white}66`, color: PALETTE.white, minHeight: 56, background: "rgba(255,253,248,0.08)", backdropFilter: "blur(6px)" }}
-        >
-          <Mail size={17} strokeWidth={1.6} />
-          hej@goglampingsweden.se
-        </a>
-      </div>
-
-      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm" style={{ color: "#FFFDF8cc" }}>
-        <span className="inline-flex items-center gap-2"><BedDouble size={16} strokeWidth={1.5} /> {t.heroChip1}</span>
-        <span className="inline-flex items-center gap-2"><TreePine size={16} strokeWidth={1.5} /> {t.heroChip2}</span>
-        <span className="inline-flex items-center gap-2"><Flame size={16} strokeWidth={1.5} /> {t.heroChip3}</span>
-      </div>
-    </div>
-
-    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:block" style={{ color: `${PALETTE.white}99` }}>
-      <ChevronDown size={26} />
+      <img
+        src={heroImg}
+        alt={t.heroAlt}
+        width={1080}
+        height={1080}
+        fetchPriority="high"
+        decoding="async"
+        className="block w-full aspect-[4/3] object-cover object-[50%_18%] sm:rounded-[24px] md:aspect-[9/4] md:object-[46%_9%]"
+      />
     </div>
   </section>
 );
 
 const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
-  <section id="boka" className="relative z-20 -mt-10 mb-16 scroll-mt-20 md:-mt-24 md:mb-24">
+  <section id="boka" aria-labelledby="boka-booking-title" className="relative mt-2 mb-16 scroll-mt-20 sm:mt-4 md:mt-6 md:mb-24">
+    <h2 id="boka-booking-title" className="sr-only">{t.bookTitle}</h2>
     <div className="max-w-[1180px] mx-auto px-2 sm:px-6">
       <div
-        className="rounded-[24px] px-2 py-5 sm:p-6 md:p-8"
-        style={{
-          background: PALETTE.white,
-          border: `1px solid ${PALETTE.sand}80`,
-          boxShadow: "0 30px 80px -30px rgba(36,48,39,0.18), 0 4px 14px -6px rgba(36,48,39,0.06)",
-        }}
+        className="rounded-[24px] px-0 pb-5 sm:p-6 md:p-8"
+        style={{ background: PALETTE.white }}
       >
-        <div className="max-w-3xl px-3 text-left mb-5 sm:px-0 md:mb-7">
-          <p className="boka-eyebrow mb-3" style={{ color: PALETTE.gold }}>{t.bookEyebrow}</p>
-          <h2 className="text-4xl md:text-5xl mb-3">{t.bookTitle}</h2>
-          <p className="text-base md:text-lg" style={{ color: "#3a4a3d" }}>
-            {t.bookLead}
-          </p>
-        </div>
-
         {notice && <p role="status" className="mb-4 rounded-xl bg-muted p-4">{notice}</p>}
         <BookingWidget />
 
@@ -548,7 +483,7 @@ const Editorial = ({ t }: { t: Copy }) => (
           <a
             href="#boka"
             className="inline-flex items-center rounded-full px-6 py-3 text-sm font-medium border transition-colors"
-            style={{ borderColor: PALETTE.primary, color: PALETTE.primary, minHeight: 48 }}
+            style={{ borderColor: PALETTE.book, color: PALETTE.book, minHeight: 48 }}
           >
             {t.editorialCta}
           </a>
@@ -556,7 +491,7 @@ const Editorial = ({ t }: { t: Copy }) => (
 
         <div className="md:col-span-7 grid grid-cols-6 gap-4 md:gap-5">
           <div className="col-span-6">
-            <img src={editorialA} alt={t.editorialTitle} loading="lazy" width={1200} height={800} className="w-full h-[280px] md:h-[420px] object-cover rounded-[20px]" />
+            <img src={editorialA} alt={t.editorialAlt} loading="lazy" width={1200} height={900} className="w-full h-[280px] md:h-[420px] object-cover object-[60%_50%] rounded-[20px]" />
           </div>
           <div className="col-span-3">
             <img src={editorialB} alt={t.heroChip1} loading="lazy" width={800} height={800} className="w-full h-[180px] md:h-[260px] object-cover rounded-[20px]" />
@@ -615,7 +550,7 @@ const FAQ = ({ t }: { t: Copy }) => {
           <a
             href="#boka"
             className="inline-flex items-center rounded-full px-7 py-4 text-base font-medium"
-            style={{ background: PALETTE.primary, color: PALETTE.white, minHeight: 52 }}
+            style={{ background: PALETTE.book, color: PALETTE.white, minHeight: 52 }}
           >
             {t.faqCta}
           </a>
