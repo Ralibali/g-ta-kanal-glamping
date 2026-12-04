@@ -42,6 +42,12 @@ for (const path of paths) {
     assert(schemas.find(s => s["@type"] === "FAQPage").mainEntity.every(q => text.includes(q.name) && text.includes(q.acceptedAnswer.text)));
     assert.equal(doc.querySelectorAll("blockquote").length, 3);
   }
+  if (path === "/" || path === "/en") {
+    const fridgeHeading = path === "/" ? "Minikyl i tältet" : "Mini fridge in your tent";
+    const breakfastPolicy = path === "/" ? "Vi erbjuder ingen frukost under säsongen 2027." : "We do not serve breakfast during the 2027 season.";
+    const heading = [...doc.querySelectorAll("h3")].find(h => h.textContent === fridgeHeading);
+    assert(heading?.nextElementSibling?.textContent.includes(breakfastPolicy), path + " missing seasonal breakfast information");
+  }
   if (path === "/boende-bergs-slussar") assert.equal(doc.querySelector("h2").textContent, "Finns det hotell vid Bergs Slussar?");
   if (path === "/") for (const target of ["/glamping-i-maj", "/hostglamping"]) assert(doc.querySelector('a[href="' + target + '"]'));
   const alternates = [...doc.querySelectorAll("link[hreflang]")];

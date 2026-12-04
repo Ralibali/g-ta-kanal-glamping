@@ -9,7 +9,6 @@ const IncludedSection = () => {
     ? [
         "Made beds, bed linen & towels",
         "Electricity for charging and equipment",
-        "Mini fridge",
         "Fan",
         "Coffee, tea & a bottle of water",
         "Cleaning at check-out",
@@ -18,7 +17,6 @@ const IncludedSection = () => {
     : [
         "Bäddade sängar, sänglinne & handdukar",
         "El för mobilladdning och utrustning",
-        "Minikylskåp",
         "Fläkt",
         "Kaffe, te & en flaska vatten",
         "Städning vid utcheckning",
@@ -61,15 +59,15 @@ const IncludedSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="bg-accent/15 border border-accent/30 rounded-2xl p-5 flex items-center gap-3"
+          className="bg-accent/15 border border-accent/30 rounded-2xl p-5"
         >
-          <span className="bg-accent text-accent-foreground text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shrink-0">
-            {lang === "en" ? "Breakfast" : "Frukost"}
-          </span>
-          <p className="text-foreground font-medium text-sm">
+          <h3 className="font-semibold text-foreground">
+            {lang === "en" ? "Mini fridge in your tent" : "Minikyl i tältet"}
+          </h3>
+          <p className="mt-1 text-foreground text-sm">
             {lang === "en"
-              ? "You can bring breakfast and keep it in the fridge in your tent."
-              : "Ta gärna med egen frukost. Det finns en minikyl i tältet."}
+              ? "Bring your own breakfast and keep it in the mini fridge. We do not serve breakfast during the 2027 season."
+              : "Ta gärna med egen frukost och förvara den i minikylen. Vi erbjuder ingen frukost under säsongen 2027."}
           </p>
         </motion.div>
       </div>
