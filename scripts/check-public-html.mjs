@@ -56,6 +56,24 @@ for (const path of paths) {
     const heading = [...doc.querySelectorAll("h3")].find(h => h.textContent === fridgeHeading);
     assert(heading?.nextElementSibling?.textContent.includes(breakfastPolicy), path + " missing seasonal breakfast information");
   }
+  if (["/boka", "/en/boka", "/de/boka", "/boende-bergs-slussar"].includes(path)) {
+    const table = one("main table#tent-comparison");
+    assert(table.caption?.textContent.trim(), path + " missing tent table caption");
+    assert.equal(table.querySelectorAll('thead th[scope="col"]').length, 3);
+    const rows = [...table.querySelectorAll("tbody tr")];
+    const names = ["Sjöbrisretreatet", "Naturkärnan", "Lugnets yta"];
+    const sofaBed = { sv: "bäddsoffa", en: "sofa bed", de: "Schlafsofa" }[doc.documentElement.lang];
+    assert.deepEqual(rows.map(row => row.cells[1].textContent.trim()), ["4", "4", "2"]);
+    rows.forEach((row, index) => {
+      const header = row.querySelector('th[scope="row"]');
+      assert(header?.textContent.includes(names[index]), path + " missing tent name");
+      assert(header.querySelector("img")?.alt.includes(names[index]), path + " missing tent photo");
+      assert.equal(row.cells[2].textContent.includes(sofaBed), index < 2);
+    });
+    if (path.endsWith("/boka")) {
+      assert(doc.querySelector('#boka a[href="#talten"]') && doc.querySelector('#talten a[href="#boka"]'));
+    }
+  }
   if (path === "/boende-bergs-slussar") assert.equal(doc.querySelector("h2").textContent, "Finns det hotell vid Bergs Slussar?");
   if (path === "/") for (const target of ["/glamping-i-maj", "/hostglamping"]) assert(doc.querySelector('a[href="' + target + '"]'));
   const alternates = [...doc.querySelectorAll("link[hreflang]")];
