@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render as renderPage, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { MemoryRouter } from "react-router-dom";
+import { Link, MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { tents } from "@/data/tents";
 import BookingWidget from "./BookingWidget";
 import BookingSection from "./BookingSection";
 import ManageBookingSection from "./ManageBookingSection";
@@ -82,6 +83,25 @@ describe("StayBoost website integration", () => {
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("allow", "clipboard-write");
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     expect(screen.getByRole("link", { name: "Buchung in einem eigenen Fenster öffnen" })).toHaveAttribute("href", "https://stayboost.se/boka/example?lang=de");
+  });
+
+  it("passes the tent to deep links and changes the choice inside the same frame", () => {
+    const scroll = vi.fn();
+    Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scroll });
+    render(<><Link to="/?talt=1#bokningskalender">Byt tält</Link><BookingWidget /></>, "/?talt=2#bokningskalender");
+    const iframe = getFrame();
+    const initialUrl = iframe.src;
+    expect(new URL(initialUrl).searchParams.get("unit")).toBe(tents[1].unitId);
+    expect(scroll).toHaveBeenCalled();
+    const post = vi.spyOn(iframe.contentWindow!, "postMessage");
+    send(iframe, { type: "stayboost:ready" });
+    fireEvent.click(screen.getByText("Byt tält"));
+    expect(getFrame()).toBe(iframe);
+    expect(getFrame().src).toBe(initialUrl);
+    expect(post).toHaveBeenCalledWith({ type: "stayboost:prefer-unit", unit: tents[0].unitId }, "https://stayboost.se");
+    const separate = screen.getByText("Öppna bokningen i ett eget fönster").closest("a")!;
+    expect(new URL(separate.href).searchParams.get("unit")).toBe(tents[0].unitId);
+    Reflect.deleteProperty(Element.prototype, "scrollIntoView");
   });
 
   it("opens the frame on the paid booking when Stripe sends the guest back", () => {

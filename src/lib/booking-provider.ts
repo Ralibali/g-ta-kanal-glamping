@@ -30,7 +30,7 @@ export const bookingConfig = resolveBookingConfig(import.meta.env.VITE_STAYBOOST
  * page (`returnTo`); the page then opens the frame with `payment: "paid"`, and
  * the frame shows the booking and reports it once the payment is in.
  */
-export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true, payment?: "paid") {
+export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true, payment?: "paid", unitId?: string) {
   const url = new URL(`/boka/${encodeURIComponent(slug)}`, STAYBOOST_ORIGIN);
   url.searchParams.set("lang", lang);
   if (embedded) {
@@ -38,6 +38,7 @@ export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true, p
     url.searchParams.set("returnTo", "goglamping");
     if (payment) url.searchParams.set("payment", payment);
   }
+  if (unitId && !payment) url.searchParams.set("unit", unitId);
   return url.href;
 }
 

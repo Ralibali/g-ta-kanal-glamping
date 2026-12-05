@@ -1,4 +1,5 @@
-import { bookUrl } from "@/data/lodging";
+import { Link } from "react-router-dom";
+import { trackEvent } from "@/lib/analytics";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { tents } from "@/data/tents";
@@ -53,14 +54,14 @@ const TentsSection = () => {
                     </div>
                   ))}
                 </div>
-                <motion.a
-                  href={bookUrl(lang)}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <Link
+                  to={`?talt=${tent.number}#bokningskalender`}
+                  aria-label={t(lang, `Se lediga datum för ${tent.name}`, `Check dates for ${tent.name}`, `Verfügbarkeit für ${tent.name} prüfen`)}
+                  onClick={() => trackEvent("Booking Started", { language: lang, product_category: "booking", source: `tent_${tent.number}` })}
                   className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-full text-sm font-bold w-full text-center shadow-lg shadow-primary/20"
                 >
                   {t(lang, "Se lediga datum", "Check dates", "Verfügbarkeit prüfen")}
-                </motion.a>
+                </Link>
               </div>
             </motion.div>
           ))}

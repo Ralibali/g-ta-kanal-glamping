@@ -4,7 +4,7 @@ import lugnetsPhoto from "@/assets/glamping-interior-beds.jpg";
 
 export const tents = [
   {
-    number: 1, name: "Sjöbrisretreatet", guests: 4, sofaBed: true, image: sjobrisPhoto,
+    number: 1, unitId: "6451e6b0-2048-4176-9786-2df9d2d97c66", name: "Sjöbrisretreatet", guests: 4, sofaBed: true, image: sjobrisPhoto,
     position: { sv: "Till höger", en: "On the right", de: "Rechts" },
     photoAlt: {
       sv: "Bord med en vas bredvid sängen i Sjöbrisretreatet",
@@ -13,7 +13,7 @@ export const tents = [
     },
   },
   {
-    number: 2, name: "Naturkärnan", guests: 4, sofaBed: true, image: naturkarnanPhoto,
+    number: 2, unitId: "e21c21e8-6ee0-45de-b3da-7bff0bf20aa6", name: "Naturkärnan", guests: 4, sofaBed: true, image: naturkarnanPhoto,
     position: { sv: "Till vänster", en: "On the left", de: "Links" },
     photoAlt: {
       sv: "Sängen och soffan i Naturkärnan sedda från tältöppningen",
@@ -22,7 +22,7 @@ export const tents = [
     },
   },
   {
-    number: 3, name: "Lugnets yta", guests: 2, sofaBed: false, image: lugnetsPhoto,
+    number: 3, unitId: "1d873a3c-09a7-4680-87ec-bddd97be2534", name: "Lugnets yta", guests: 2, sofaBed: false, image: lugnetsPhoto,
     position: { sv: "I mitten", en: "In the middle", de: "In der Mitte" },
     photoAlt: {
       sv: "Bäddad säng med gul pläd i Lugnets yta",
