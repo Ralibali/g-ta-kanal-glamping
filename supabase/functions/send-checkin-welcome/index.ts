@@ -1,3 +1,4 @@
+import { makeProof, parseProof, verifyProof } from "../_shared/guest-checkin-proof.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { reportStayBoostCheckIn } from '../_shared/stayboost-checkin.ts'
@@ -15,9 +16,9 @@ function normalizePhone(raw: string | null | undefined): string | null {
 const SLUG_CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 function genSlug(): string {
   let s = ''
-  const buf = new Uint8Array(6)
+  const buf = new Uint8Array(16)
   crypto.getRandomValues(buf)
-  for (let i = 0; i < 6; i++) s += SLUG_CHARS[buf[i] % SLUG_CHARS.length]
+  for (let i = 0; i < buf.length; i++) s += SLUG_CHARS[buf[i] % SLUG_CHARS.length]
   return s
 }
 
@@ -108,48 +109,63 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
   const supabase = createClient(supabaseUrl, serviceKey)
 
-  let body: any = {}
-  try { body = await req.json() } catch { /* ignore */ }
-  const bookingNumber: string | undefined = body?.booking_number
-  if (!bookingNumber) {
-    return new Response(JSON.stringify({ error: 'missing_booking_number' }), {
-      status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
+  const json = (data: unknown, status=200) => new Response(JSON.stringify(data), {status, headers: {...corsHeaders, "Content-Type":"application/json", "Cache-Control":"no-store", "Referrer-Policy":"no-referrer"}});
+  if (req.method !== "POST") return json({error:"method_not_allowed"},405);
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") return json({error:"invalid_request"},400);
+  const baseUrl = "https://goglampingsweden.se";
+  const fields = "id,public_token,guest_first_name,guest_name,phone,email,language,raw,booking_number,checkin_date";
+  const neutral = {ok:true};
+  if (body.action === "request_link") {
+    const reference = String(body.reference ?? "").trim().toUpperCase();
+    const email = String(body.email ?? "").trim().toLowerCase();
+    if (!reference || reference.length > 80 || !email || email.length > 254) return json(neutral);
+    const {data: booking, error} = await supabase.from("bookings").select(fields).eq("booking_number",reference).maybeSingle();
+    if (error) return json({error:"unavailable"},503);
+    if (!booking?.public_token || !booking.email || booking.email.trim().toLowerCase() !== email) return json(neutral);
+    const tents = await supabase.rpc("current_guest_tents",{p_booking:booking.id});
+    if (tents.error) return json({error:"unavailable"},503);
+    if (!tents.data?.length) return json(neutral);
+    const period = Math.floor(Date.now()/900000);
+    const claim = {booking_id:booking.id,kind:"verification",arrival:booking.checkin_date,period};
+    const {error: reserveError} = await supabase.from("guest_checkin_deliveries").insert(claim);
+    if (reserveError) return reserveError.code === "23505" ? json(neutral) : json({error:"unavailable"},503);
+    const proof = await makeProof(booking.id, booking.public_token);
+    const lang = ["en","de"].includes(body.lang) ? body.lang : "sv";
+    const path = lang === "sv" ? "/checkin" : "/" + lang + "/checkin";
+    const mail = await supabase.functions.invoke("send-transactional-email",{body:{
+      templateName:"checkin-link",recipientEmail:booking.email,idempotencyKey:`checkin-link-${booking.id}-${period}`,
+      templateData:{lang,url:`${baseUrl}${path}#${proof}`},
+    }});
+    if (mail.error) return json({error:"unavailable"},503);
+    return json(neutral);
   }
-
-  const { data: settings } = await supabase
-    .from('app_settings').select('key, value').in('key', ['public_base_url'])
-  const settingsMap: Record<string, any> = {}
-  for (const r of (settings ?? [])) settingsMap[r.key] = r.value
-  const baseUrl = String(settingsMap['public_base_url'] ?? 'https://goglampingsweden.se').replace(/\/$/, '')
-
-  const { data: b } = await supabase
-    .from('bookings')
-    .select('id, public_token, guest_first_name, guest_name, phone, language, raw')
-    .eq('booking_number', bookingNumber)
-    .maybeSingle()
-
-  if (!b) {
-    return new Response(JSON.stringify({ status: 'booking_not_found' }), {
-      status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
+  const proof = typeof body.proof === "string" ? body.proof : "";
+  const parsed = parseProof(proof);
+  const privateLink = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(proof);
+  if ((!parsed && !privateLink) || !["view","confirm"].includes(body.action)) return json({error:"invalid_link"},403);
+  const bookingResult = await supabase.from("bookings").select(fields)
+    .eq(parsed ? "id" : "public_token", parsed?.id ?? proof).maybeSingle();
+  if (bookingResult.error) return json({error:"unavailable"},503);
+  const b = bookingResult.data;
+  if (!b?.public_token || (parsed && !await verifyProof(proof,b.public_token))) return json({error:"invalid_link"},403);
+  const lang = ["en","de"].includes(body.lang) ? body.lang : "sv";
+  if (body.action === "confirm" && body.acceptTerms !== true) return json({error:"terms_required"},400);
+  const current = body.action === "confirm"
+    ? await supabase.rpc("complete_verified_checkin",{p_booking:b.id,p_binding:b.public_token,p_lang:lang})
+    : await supabase.rpc("current_guest_tents",{p_booking:b.id});
+  if (current.error) return json({error:"unavailable"},503);
+  if (!current.data?.length) return json({error:"invalid_link"},403);
+  const tents = [...new Set(current.data.map((v: {tent_id:string})=>v.tent_id))];
+  if (body.action === "view") return json({tents});
+  const bookingNumber = b.booking_number;
+  async function claimOnce(kind: string) {
+    const { error } = await supabase.from("guest_checkin_deliveries").insert({booking_id:b.id,kind,arrival:b.checkin_date,period:0});
+    if (error && error.code !== "23505") throw Error("delivery_claim_failed");
+    return !error;
   }
-
-  // Mark the same stays as checked in in StayBoost, but only right after a
-  // check-in on this website: the check-in page saves check_ins first.
-  const { data: recentCheckIn } = await supabase
-    .from('check_ins')
-    .select('id')
-    .eq('booking_number', bookingNumber)
-    .gte('checked_in_at', new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString())
-    .limit(1)
-  if (recentCheckIn?.length) {
-    await reportStayBoostCheckIn(b.raw, {
-      token: Deno.env.get('STAYBOOST_FEED_TOKEN'),
-      feedUrl: Deno.env.get('STAYBOOST_FEED_URL'),
-    })
-  }
-
+  // The StayBoost check-in endpoint is itself idempotent. Retry after a transport failure.
+  await reportStayBoostCheckIn(b.raw, {token:Deno.env.get("STAYBOOST_FEED_TOKEN"),feedUrl:Deno.env.get("STAYBOOST_FEED_URL")});
   // Fire-and-forget admin notification email
   const tentLabels: Record<string, string> = {
     sjobris: 'Tält 1 – Sjöbrisretreatet',
@@ -174,11 +190,11 @@ Deno.serve(async (req) => {
       `Språk: ${b.language ?? '-'}`,
       `Tid: ${stockholmTime}`,
     ].join('\n')
-    supabase.functions.invoke('send-transactional-email', {
+    if (await claimOnce("arrival_owner")) await supabase.functions.invoke('send-transactional-email', {
       body: {
         templateName: 'simple-owner-notice',
         recipientEmail: 'info@auroramedia.se',
-        idempotencyKey: `checkin-notify-${bookingNumber}-${Date.now()}`,
+        idempotencyKey: `checkin-notify-${b.id}-${b.checkin_date}`,
         templateData: {
           subject: `Incheckning: ${bookingNumber} (${tentLabel})`,
           body: bodyText,
@@ -189,27 +205,21 @@ Deno.serve(async (req) => {
     console.error('checkin admin email prep failed', err)
   }
 
-  const toPhone = normalizePhone(b.phone)
-  if (!toPhone) {
-    return new Response(JSON.stringify({ status: 'skipped_no_phone' }), {
-      status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
-
-  const lang = pickLang(b.language)
+  const toPhone = normalizePhone(b.phone);
+  if (!toPhone || !await claimOnce("welcome_sms")) return json({ok:true,tents});
+  const smsLang = pickLang(b.language);
   const firstName = b.guest_first_name || (b.guest_name ? b.guest_name.split(',').pop()!.trim().split(' ')[0] : null)
   const targetUrl = `${baseUrl}/under-vistelsen?t=${b.public_token}`
 
   try {
     const link = await getOrCreateShortLink(supabase, baseUrl, targetUrl, b.id, 'uv')
-    const msg = buildBody(firstName, link, lang)
-    const result = await sendSms(toPhone, msg)
-    return new Response(JSON.stringify({ status: result ? 'sent' : 'no_provider' }), {
+    const msg = buildBody(firstName, link, smsLang)
+    await sendSms(toPhone, msg)
+    return new Response(JSON.stringify({ ok:true,tents }), {
       status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (err) {
-    return new Response(JSON.stringify({ status: 'failed' }), {
-      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
+    console.error("Check-in welcome SMS could not be confirmed");
+    return json({ok:true,tents});
   }
 })
