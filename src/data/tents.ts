@@ -2,6 +2,9 @@ import sjobrisPhoto from "@/assets/glamping-interior-cozy.jpg";
 import naturkarnanPhoto from "@/assets/glamping-interior-wide.jpg";
 import lugnetsPhoto from "@/assets/glamping-interior-beds.jpg";
 
+// The booking engine offers the pet add-on only for this tent.
+export const dogFriendlyTent = { number: 3, name: "Lugnets yta", guests: 2 } as const;
+
 export const tents = [
   {
     number: 1, name: "Sjöbrisretreatet", guests: 4, sofaBed: true, image: sjobrisPhoto,
@@ -22,7 +25,7 @@ export const tents = [
     },
   },
   {
-    number: 3, name: "Lugnets yta", guests: 2, sofaBed: false, image: lugnetsPhoto,
+    ...dogFriendlyTent, sofaBed: false, image: lugnetsPhoto,
     position: { sv: "I mitten", en: "In the middle", de: "In der Mitte" },
     photoAlt: {
       sv: "Bäddad säng med gul pläd i Lugnets yta",
