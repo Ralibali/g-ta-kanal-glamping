@@ -742,6 +742,11 @@ export default function Stay({ initialLang }: StayProps = {}) {
       </header>
 
       <main className="max-w-2xl mx-auto p-4 space-y-5 -mt-4 relative">
+        {token && daysLeft <= 0 && data.booking.checkout_date >= new Date().toLocaleDateString("sv-SE", {timeZone:"Europe/Stockholm"}) &&
+          <a href={`${lang === "de" ? "/de/checkin" : lang === "sv" ? "/checkin" : "/en/checkin"}#${token}`} className="block rounded-xl bg-primary px-4 py-3 text-center font-semibold text-primary-foreground">
+            {lang === "sv" ? "Checka in" : lang === "de" ? "Einchecken" : "Check in"}
+          </a>}
+
 
         {/* Language switcher (SV / EN / DE) */}
         <div className="flex justify-end -mb-2">

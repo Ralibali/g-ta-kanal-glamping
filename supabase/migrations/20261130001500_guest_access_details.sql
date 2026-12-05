@@ -50,4 +50,5 @@ AS $$
   ORDER BY d.tent_id;
 $$;
 REVOKE ALL ON FUNCTION public.get_stay_access(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_stay_access(uuid) TO anon, authenticated;
+-- Guest execution is enabled by the subsequent active-assignment migration.
+REVOKE EXECUTE ON FUNCTION public.get_stay_access(uuid) FROM anon, authenticated;

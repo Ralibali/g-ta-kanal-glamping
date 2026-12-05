@@ -1,8 +1,8 @@
 import { GuestAccess } from "@/components/GuestAccess";
-import { useEffect, useState } from "react";
+
 import { useSearchParams, Link, useLocation } from "react-router-dom";
 import { CheckCircle, MapPin, KeyRound, ArrowRight, Mail } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+
 
 type TentId = "sjobris" | "naturkarnan" | "lugnetsyta";
 type Lang = "sv" | "en" | "de";
@@ -124,30 +124,7 @@ const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
     .map((s) => s.trim())
     .filter((s): s is TentId => VALID_TENT_IDS.includes(s as TentId));
 
-  const bookingNumber = (params.get("b") ?? "").trim();
-  const [liveTents, setLiveTents] = useState<TentId[] | null>(null);
-
-  // Hämta alltid aktuella tält från bokningen så koden stämmer även om
-  // gästen flyttats till ett annat tält efter incheckningen.
-  useEffect(() => {
-    if (!bookingNumber) return;
-    let cancelled = false;
-    (async () => {
-      const { data } = await supabase.rpc("list_tents_for_booking", {
-        p_booking_number: bookingNumber.toUpperCase(),
-      });
-      if (cancelled || !Array.isArray(data)) return;
-      const ids = data
-        .map((r: { tent_id: string }) => r.tent_id as TentId)
-        .filter((id): id is TentId => VALID_TENT_IDS.includes(id));
-      if (ids.length > 0) setLiveTents(ids);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [bookingNumber]);
-
-  const tents = liveTents ?? urlTents;
+  const tents = urlTents;
 
   const stayPath = lang === "en" ? "/during-your-stay" : lang === "de" ? "/de/under-vistelsen" : "/under-vistelsen";
 

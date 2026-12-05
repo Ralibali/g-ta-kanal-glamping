@@ -17,9 +17,9 @@ function normalizePhone(raw: string | null | undefined): string | null {
 const SLUG_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 function genSlug(): string {
   let s = "";
-  const buf = new Uint8Array(6);
+  const buf = new Uint8Array(16);
   crypto.getRandomValues(buf);
-  for (let i = 0; i < 6; i++) s += SLUG_CHARS[buf[i] % SLUG_CHARS.length];
+  for (let i = 0; i < buf.length; i++) s += SLUG_CHARS[buf[i] % SLUG_CHARS.length];
   return s;
 }
 

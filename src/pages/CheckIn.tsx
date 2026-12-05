@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle, KeyRound, ShieldCheck, ArrowLeft, MapPin, AlertCircle, MessageSquare, Mail } from "lucide-react";
+import { CheckCircle, KeyRound, ShieldCheck, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 type TentId = "sjobris" | "naturkarnan" | "lugnetsyta";
@@ -8,11 +8,6 @@ type Lang = "sv" | "en" | "de";
 
 interface CheckInProps {
   initialLang?: Lang;
-}
-
-interface Booking {
-  tentId: TentId;
-  lang: Lang;
 }
 
 const VALID_TENT_IDS: TentId[] = ["sjobris", "naturkarnan", "lugnetsyta"];
@@ -168,135 +163,55 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
   const [step, setStep] = useState<Step>("booking");
   const [bookingNumber, setBookingNumber] = useState("");
   const [error, setError] = useState("");
-  const [notFound, setNotFound] = useState(false);
-  const [tentId, setTentId] = useState<TentId | null>(null);
+  const [email,setEmail] = useState("");
+  const [proof] = useState(() => typeof window === "undefined" ? "" : window.location.hash.slice(1));
+  const [sent,setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [tentIds, setTentIds] = useState<TentId[]>([]);
   const [lang, setLang] = useState<Lang>(initialLang);
   const [termsAccepted, setTermsAccepted] = useState<boolean[]>([]);
-
   const t = T[lang];
+  const copy = {
+    sv: {instructions:"Ange bokningsnummer och e-postadressen från din bokning.", ref:"Bokningsnummer", email:"E-postadress", send:"Skicka incheckningslänk", sent:"Om uppgifterna stämmer och vistelsen har börjat skickar vi en länk till din bokade e-postadress. Länken gäller i 20 minuter.", invalid:"Länken är ogiltig eller vistelsen är inte aktuell. Begär en ny länk eller kontakta värden.", failed:"Incheckningen kunde inte slutföras. Försök igen."},
+    en: {instructions:"Enter your booking reference and the email address on your booking.", ref:"Booking reference", email:"Email address", send:"Send check-in link", sent:"If the details match and your stay has started, we will send a link to your booking email. It expires in 20 minutes.", invalid:"The link has expired or the stay is not current. Request a new link or contact the host.", failed:"Check-in could not be completed. Please try again."},
+    de: {instructions:"Geben Sie Ihre Buchungsnummer und die E-Mail-Adresse der Buchung ein.", ref:"Buchungsnummer", email:"E-Mail-Adresse", send:"Check-in-Link senden", sent:"Wenn die Angaben stimmen und Ihr Aufenthalt begonnen hat, senden wir einen Link an die E-Mail-Adresse der Buchung. Er ist 20 Minuten gültig.", invalid:"Der Link ist abgelaufen oder der Aufenthalt ist nicht aktuell. Fordern Sie einen neuen Link an oder kontaktieren Sie uns.", failed:"Der Check-in konnte nicht abgeschlossen werden. Bitte erneut versuchen."}
+  }[lang];
   const currentTerms = TERMS[lang];
-
-  const [lookupLoading, setLookupLoading] = useState(false);
-
-  const handleBookingSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setNotFound(false);
-    const raw = bookingNumber.trim();
-    if (!raw) {
-      setError(t.enterBookingError);
-      return;
-    }
-    const trimmedUpper = raw.toUpperCase();
-
-    let matchedBooking: Booking | null = null;
-    let resolvedBookingNumber = trimmedUpper;
-
-    // Heuristik: innehåller bokstav + mellanslag => troligen namn
-    const hasLetters = /[A-Za-zÀ-ÿ]/.test(raw);
-    const hasDigits = /\d/.test(raw);
-
-    // 2) Slå upp på bokningsnummer först (om det ser ut som ett)
-    if (!matchedBooking && !(hasLetters && !hasDigits && /\s/.test(raw))) {
-      setLookupLoading(true);
-      const { data } = await supabase.rpc("lookup_booking_for_checkin", {
-        p_booking_number: trimmedUpper,
-      });
-      setLookupLoading(false);
-      const row = Array.isArray(data) ? data[0] : null;
-      if (row && VALID_TENT_IDS.includes(row.tent_id as TentId)) {
-        const dbLang: Lang = row.lang === "de" ? "de" : row.lang === "en" ? "en" : "sv";
-        // Respektera användarens valda språk om det skiljer sig
-        matchedBooking = { tentId: row.tent_id as TentId, lang: lang !== "sv" ? lang : dbLang };
-      }
-    }
-
-    // 3) Slå upp på namn om vi inte hittade något och inputet innehåller bokstäver
-    if (!matchedBooking && hasLetters && raw.length >= 3) {
-      setLookupLoading(true);
-      const { data } = await supabase.rpc("lookup_booking_for_checkin_by_name", {
-        p_name: raw,
-      });
-      setLookupLoading(false);
-      const row = Array.isArray(data) ? data[0] : null;
-      if (row && VALID_TENT_IDS.includes(row.tent_id as TentId)) {
-        const dbLang: Lang = row.lang === "de" ? "de" : row.lang === "en" ? "en" : "sv";
-        matchedBooking = { tentId: row.tent_id as TentId, lang: lang !== "sv" ? lang : dbLang };
-        resolvedBookingNumber = row.booking_number ?? trimmedUpper;
-      }
-    }
-
-    if (!matchedBooking) {
-      setError(t.bookingNotFound);
-      setNotFound(true);
-      return;
-    }
-    setNotFound(false);
-    setBookingNumber(resolvedBookingNumber);
-    setTentId(matchedBooking.tentId);
-
-    // Hämta alla tält kopplade till bokningen (för flertältsbokningar)
-    let allTents: TentId[] = [matchedBooking.tentId];
+  const allTermsAccepted = termsAccepted.length === currentTerms.length && termsAccepted.every(Boolean);
+  const invalid = copy.invalid;
+  useEffect(() => {
+    if (!proof) return;
+    let stale = false;
+    supabase.functions.invoke("send-checkin-welcome", {body:{action:"view",proof}}).then(({data,error}) => {
+      if (stale) return;
+      if (error || !data?.tents?.length) { setError(invalid); return; }
+      setTermsAccepted(TERMS[initialLang].map(() => false));
+      setStep("terms");
+    });
+    return () => { stale = true; };
+  }, [proof,initialLang,invalid]);
+  const handleBookingSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (submitting) return;
+    setSubmitting(true); setError("");
     try {
-      const { data: tentsData } = await supabase.rpc("list_tents_for_booking", {
-        p_booking_number: resolvedBookingNumber,
-      });
-      if (Array.isArray(tentsData) && tentsData.length > 0) {
-        const ids = tentsData
-          .map((r: { tent_id: string }) => r.tent_id as TentId)
-          .filter((id): id is TentId => VALID_TENT_IDS.includes(id));
-        if (ids.length > 0) {
-          allTents = ids.includes(matchedBooking.tentId)
-            ? ids
-            : [matchedBooking.tentId, ...ids];
-        }
-      }
-    } catch (err) {
-      console.error("Failed to fetch all tents for booking", err);
-    }
-    setTentIds(allTents);
-    setLang(matchedBooking.lang);
-    setTermsAccepted(TERMS[matchedBooking.lang].map(() => false));
-    setError("");
-    setStep("terms");
+      const response = await supabase.functions.invoke("send-checkin-welcome", {body:{action:"request_link",reference:bookingNumber,email,lang}});
+      if (response.error) throw response.error;
+      setSent(true);
+    } catch { setError(copy.failed); }
+    finally { setSubmitting(false); }
   };
-
-  const allTermsAccepted = termsAccepted.every(Boolean);
-
   const handleTermsSubmit = async () => {
-    if (allTermsAccepted && tentId && !submitting) {
-      setSubmitting(true);
-      setError("");
-      // Save all tent check-ins before directing the guest to the welcome page.
-      const bn = bookingNumber.trim().toUpperCase();
-      const tents = tentIds.length > 0 ? tentIds : [tentId];
-      try {
-        const { error: saveError } = await supabase.from("check_ins").insert(
-          tents.map(tid => ({
-            booking_number: bn, tent_id: tid, lang,
-            user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
-          }))
-        );
-        if (saveError) throw saveError;
-        setStep("code");
-      } catch {
-        setError(lang === "sv" ? "Incheckningen kunde inte sparas. Försök igen eller kontakta värden." : lang === "de" ? "Der Check-in konnte nicht gespeichert werden. Bitte erneut versuchen." : "We could not save your check-in. Please try again or contact the host.");
-        setSubmitting(false);
-        return;
-      }
-      // Skicka ett välkomst-SMS (edge-funktionen slår upp bokningen själv)
-      try {
-        supabase.functions.invoke("send-checkin-welcome", {
-          body: { booking_number: bn },
-        });
-      } catch (err) {
-        console.error("Failed to send check-in welcome SMS", err);
-      }
-      // Personal booking details stay out of the URL.
+    if (!allTermsAccepted || submitting || !proof) return;
+    setSubmitting(true); setError("");
+    try {
+      const {data,error} = await supabase.functions.invoke("send-checkin-welcome",{body:{action:"confirm",proof,lang,acceptTerms:true}});
+      if (error || !Array.isArray(data?.tents)) throw Error("checkin_failed");
+      const tents = data.tents.filter((id: TentId) => VALID_TENT_IDS.includes(id));
+      if (!tents.length) throw Error("missing_stay");
       const path = lang === "en" ? "/en/checked-in" : lang === "de" ? "/de/eingecheckt" : "/incheckad";
-      navigate(path, { state: { tents, lang }, replace: true });
-    }
+      navigate(path, {state:{tents,lang},replace:true});
+    } catch { setError(copy.failed); }
+    finally { setSubmitting(false); }
   };
 
   return (
@@ -379,54 +294,14 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
               {t.welcome}
             </h1>
             <p className="text-muted-foreground text-center text-sm mb-8">
-              {t.enterBooking}
+              {copy.instructions}
             </p>
-            <form onSubmit={handleBookingSubmit}>
-              <input
-                type="text"
-                value={bookingNumber}
-                onChange={(e) => {
-                  setBookingNumber(e.target.value);
-                  setError("");
-                  setNotFound(false);
-                }}
-                placeholder={t.bookingPlaceholder}
-                className={`w-full bg-muted border rounded-xl px-5 py-4 text-foreground text-center text-base placeholder:text-muted-foreground/50 placeholder:text-sm focus:outline-none focus:ring-2 transition-all ${
-                  notFound
-                    ? "border-destructive ring-2 ring-destructive/30 focus:ring-destructive/50"
-                    : "border-border focus:ring-accent/50"
-                }`}
-                autoFocus
-                maxLength={80}
-              />
-              {notFound ? (
-                <div className="mt-4 rounded-2xl border-2 border-destructive/30 bg-destructive/5 p-4 animate-fade-in">
-                  <div className="flex items-start gap-3 mb-3">
-                    <AlertCircle className="text-destructive shrink-0 mt-0.5" size={20} />
-                    <div>
-                      <p className="font-semibold text-foreground text-sm">{t.notFoundTitle}</p>
-                      <p className="text-muted-foreground text-xs mt-1 leading-relaxed">{t.notFoundHelp}</p>
-                    </div>
-                  </div>
-                  <a
-                    href="mailto:info@auroramedia.se"
-                    className="flex items-center justify-center gap-2 w-full bg-accent text-accent-foreground py-3 rounded-xl font-semibold text-sm hover:scale-[1.02] transition-transform shadow-md"
-                  >
-                    <MessageSquare size={16} />
-                    {t.smsNow}
-                  </a>
-                </div>
-              ) : error ? (
-                <p className="text-destructive text-sm mt-3 text-center">{error}</p>
-              ) : null}
-              <button
-                type="submit"
-                disabled={lookupLoading}
-                className="w-full mt-6 bg-accent text-accent-foreground py-4 rounded-xl font-semibold hover:scale-[1.02] transition-transform shadow-md disabled:opacity-60 disabled:hover:scale-100"
-              >
-                {lookupLoading ? "..." : t.continue}
-              </button>
-            </form>
+            {sent ? <p role="status">{copy.sent}</p> : <form onSubmit={handleBookingSubmit} className="space-y-3">
+              <label className="block">{copy.ref}<input required maxLength={80} value={bookingNumber} onChange={event=>setBookingNumber(event.target.value)} className="mt-1 w-full rounded-xl border bg-muted px-4 py-3" /></label>
+              <label className="block">{copy.email}<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={event=>setEmail(event.target.value)} className="mt-1 w-full rounded-xl border bg-muted px-4 py-3" /></label>
+              <button type="submit" disabled={submitting} className="w-full rounded-xl bg-accent py-4 font-semibold text-accent-foreground disabled:opacity-60">{copy.send}</button>
+            </form>}
+            {error && <p role="alert" className="mt-3 text-destructive">{error}</p>}
             <p className="text-muted-foreground text-xs text-center mt-5">
               {t.problemSms}{" "}<a href="mailto:info@auroramedia.se" className="text-accent font-semibold hover:underline">{t.smsContact}</a>
             </p>
@@ -483,6 +358,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
                 </label>
               ))}
             </div>
+            {error && <p className="mb-3 text-destructive" role="alert">{error}</p>}
             <div className="flex gap-3">
               <button
                 onClick={() => setStep("booking")}

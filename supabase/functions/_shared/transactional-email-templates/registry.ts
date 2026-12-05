@@ -1,4 +1,5 @@
 /// <reference types="npm:@types/react@18.3.1" />
+import { template as checkinLink } from "./checkin-link.tsx";
 import * as React from 'npm:react@18.3.1'
 
 export interface TemplateEntry {
@@ -33,6 +34,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'addon-request-guest': addonRequestGuest,
   'breakfast-new-order': breakfastNewOrder,
   'breakfast-digest': breakfastDigest,
+  'checkin-link': checkinLink,
   'simple-owner-notice': simpleOwnerNotice,
   'swish-payment-reminder': swishPaymentReminder,
 }
