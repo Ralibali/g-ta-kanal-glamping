@@ -4,7 +4,7 @@ import ChatWidget from "@/components/ChatWidget";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/SiteMetaManager";
-import { mapUrl, bookUrl } from "@/data/lodging";
+import { mapUrl, bookUrl, rate } from "@/data/lodging";
 
 type Topic = "kontakt" | "glamping-linkoping" | "bokningsvillkor" | "integritet";
 type Article = { title: string; sections: [string, string][] };
@@ -17,6 +17,8 @@ const articles: Record<"en" | "de", Record<Topic, Article>> = {
     ] },
     "glamping-linkoping": { title: "Glamping near Linköping", sections: [
       ["Getting to Berg", "Our three tents stand beside Oscars Lock on the Göta Canal, about 15 minutes by car from Linköping. Follow the signs to Bergs slussar, park in the marked visitor parking area and walk the last stretch to the tents. The map below takes you to Oscars Slussar 2."],
+      ["Which tent fits our group?", "Sjöbrisretreatet and Naturkärnan each sleep up to four, with a double bed and a small sofa bed for two. Lugnets yta has a double bed for up to two. Showers and toilets are in the shared service building, about 150 metres from the tents."],
+      ["Price and availability", `Rates start at SEK ${rate("en")} per night for one adult. Enter your dates and the number of guests in the booking calendar to see the available tents and the total for your stay. Bed linen, towels and final cleaning are included. Bring your own breakfast for the 2027 season. Each tent has a mini fridge.`],
       ["By bus or bicycle", "For buses from Linköping resecentrum, look up Bergs slussar in Östgötatrafiken’s journey planner for your travel date. If you cycle, bring a lock and take the towpath for a walk along the canal once you arrive."],
     ] },
     bokningsvillkor: { title: "Booking terms", sections: [
@@ -41,6 +43,8 @@ const articles: Record<"en" | "de", Record<Topic, Article>> = {
     ] },
     "glamping-linkoping": { title: "Glamping bei Linköping", sections: [
       ["Anfahrt nach Berg", "Die drei Zelte stehen an der Oscar-Schleuse am Göta-Kanal, etwa 15 Autominuten von Linköping entfernt. Folgen Sie den Schildern nach Bergs slussar und nutzen Sie den ausgeschilderten Besucherparkplatz. Gehen Sie das letzte Stück zu Fuß. Die Karte zeigt Oscars Slussar 2."],
+      ["Welches Zelt passt zu uns?", "Sjöbrisretreatet und Naturkärnan bieten jeweils Platz für bis zu vier Personen, mit einem Doppelbett und einem kleinen Schlafsofa für zwei. Lugnets yta hat ein Doppelbett für bis zu zwei Personen. Duschen und Toiletten befinden sich im gemeinsamen Sanitärgebäude, etwa 150 Meter von den Zelten entfernt."],
+      ["Preis und Verfügbarkeit", `Eine Übernachtung für einen Erwachsenen kostet ab ${rate("de")} SEK. Wählen Sie im Buchungskalender Ihren Reisezeitraum und die Anzahl der Gäste. Dort sehen Sie die freien Zelte und den Gesamtpreis. Bettwäsche, Handtücher und Endreinigung sind inbegriffen. Bringen Sie in der Saison 2027 Ihr Frühstück selbst mit. Jedes Zelt hat einen Minikühlschrank.`],
       ["Mit Bus oder Fahrrad", "Suchen Sie im Routenplaner von Östgötatrafiken nach Verbindungen von Linköping resecentrum nach Bergs slussar für Ihren Reisetag. Bringen Sie bei einer Radtour ein Schloss mit. Der Treidelpfad lädt zu einem Spaziergang am Kanal ein."],
     ] },
     bokningsvillkor: { title: "Buchungsbedingungen", sections: [

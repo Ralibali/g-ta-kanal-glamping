@@ -38,7 +38,15 @@ for (const path of paths) {
   const schemas = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(script => JSON.parse(script.textContent));
   if (["/", "/en", "/de"].includes(path)) {
     assert.equal(schemas.filter(s => s["@type"] === "LodgingBusiness").length, 1);
-    assert.equal(schemas.find(s => s["@type"] === "LodgingBusiness").checkoutTime, "11:00");
+    const lodging = schemas.find(s => s["@type"] === "LodgingBusiness");
+    assert.equal(lodging.checkoutTime, "11:00");
+    assert.equal(lodging.potentialAction["@type"], "ReserveAction");
+    const bookingRoutes = { sv: "/boka", en: "/en/boka", de: "/de/boka" };
+    assert.deepEqual(Object.fromEntries(lodging.potentialAction.target.map(entry => [
+      entry.inLanguage, entry.urlTemplate,
+    ])), Object.fromEntries(Object.entries(bookingRoutes).map(([lang, route]) => [lang, origin + route])));
+    const localBooking = bookingRoutes[doc.documentElement.lang];
+    assert(doc.querySelector(`a[href="${localBooking}"]`), path + " missing visible booking link");
     assert(schemas.find(s => s["@type"] === "FAQPage").mainEntity.every(q => text.includes(q.name) && text.includes(q.acceptedAnswer.text)));
     assert.equal(doc.querySelectorAll("blockquote").length, 3);
   }

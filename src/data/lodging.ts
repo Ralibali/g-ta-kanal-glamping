@@ -29,6 +29,14 @@ export const lodgingSchema = {
   address: { "@type": "PostalAddress", streetAddress: "Oscars Slussar 2", postalCode: "590 77", addressLocality: "Vreta Kloster", addressRegion: "Östergötland", addressCountry: "SE" },
   geo: { "@type": "GeoCoordinates", ...geo }, hasMap: mapUrl,
   priceRange: "SEK " + nightlyRate + "+", currenciesAccepted: "SEK",
+  potentialAction: {
+    "@type": "ReserveAction",
+    target: (["sv", "en", "de"] as const).map(lang => ({
+      "@type": "EntryPoint",
+      inLanguage: lang,
+      urlTemplate: siteOrigin + bookUrl(lang),
+    })),
+  },
   checkinTime: "15:00", checkoutTime: "11:00", email: "hej@goglampingsweden.se",
   image: siteOrigin + "/og-image.jpg",
   sameAs: ["https://www.facebook.com/goglampingsweden"],
