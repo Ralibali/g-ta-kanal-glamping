@@ -1,19 +1,11 @@
 import { bookUrl } from "@/data/lodging";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import tentImg1 from "@/assets/glamping-interior-cozy.jpg";
-import tentImg2 from "@/assets/glamping-interior-wide.jpg";
-import tentImg3 from "@/assets/glamping-interior-beds.jpg";
+import { tents } from "@/data/tents";
 import { useLang, t } from "@/i18n/LanguageContext";
 
 const TentsSection = () => {
   const lang = useLang();
-
-  const tents = [
-    { name: "Sjöbrisretreatet", image: tentImg1, guests: 4 },
-    { name: "Naturkärnan", image: tentImg2, guests: 4 },
-    { name: "Lugnets yta", image: tentImg3, guests: 2 },
-  ];
 
   return (
     <section id="talten" className="py-24 md:py-32 bg-background">
@@ -43,7 +35,7 @@ const TentsSection = () => {
               <div className="overflow-hidden aspect-[4/3] relative">
                 <img
                   src={tent.image}
-                  alt={`${tent.name}, Bergs Slussar Glamping`}
+                  alt={tent.photoAlt[lang]}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
                   loading="lazy"
                 />
@@ -54,7 +46,7 @@ const TentsSection = () => {
               <div className="p-7 flex flex-col flex-1">
                 <h3 className="text-xl font-bold text-foreground font-serif mb-4">{tent.name}</h3>
                 <div className="space-y-2 mb-6 flex-1">
-                  {[t(lang, "Dubbelsäng", "Double bed", "Doppelbett"), ...(tent.guests === 4 ? [t(lang, "Bäddsoffa", "Sofa bed", "Schlafsofa")] : []), t(lang, "Värme och el", "Heating and electricity", "Heizung und Strom"), t(lang, "Minikyl", "Mini fridge", "Kühlschrank")].map((f) => (
+                  {[t(lang, "Dubbelsäng", "Double bed", "Doppelbett"), ...(tent.sofaBed ? [t(lang, "Bäddsoffa", "Sofa bed", "Schlafsofa")] : []), t(lang, "Värme och el", "Heating and electricity", "Heizung und Strom"), t(lang, "Minikyl", "Mini fridge", "Kühlschrank")].map((f) => (
                     <div key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Check className="text-primary shrink-0" size={16} />
                       <span>{f}</span>

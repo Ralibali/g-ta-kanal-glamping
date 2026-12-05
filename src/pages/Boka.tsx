@@ -9,9 +9,7 @@ import Footer from "@/components/Footer";
 import { LanguageProvider, type Lang } from "@/i18n/LanguageContext";
 import heroMobile from "@/assets/glamping-sunset-720.webp";
 import heroImg from "@/assets/glamping-sunset.jpg";
-import editorialA from "@/assets/glamping-exterior-deck.jpg";
-import editorialB from "@/assets/glamping-interior-beds.jpg";
-import editorialC from "@/assets/glamping-night-lights.jpg";
+import TentComparison from "@/components/TentComparison";
 
 const PALETTE = {
   primary: "#617457",
@@ -49,7 +47,7 @@ const COPY = {
     heroChip3: "Värme och el",
     bookEyebrow: "Bokning",
     bookTitle: "Hitta din vistelse",
-    bookLead: "Välj datum och antal gäster för att se lediga tält och aktuellt pris. Tält 1 och 2 har plats för upp till fyra gäster vardera; tält 3 har plats för högst två.",
+    bookLead: "Välj datum och antal gäster för att se lediga tält och aktuellt pris.",
     bookAssurances: [
       "Direkt bekräftelse",
       "Säker betalning",
@@ -66,10 +64,10 @@ const COPY = {
       { title: "Minikyl i tältet", text: "Ta gärna med egen frukost." },
       { title: "Göta kanal runt hörnet", text: "Slussar, promenadstråk och båtliv ligger bara några steg bort." },
     ],
-    editorialEyebrow: "Tre tält",
-    editorialTitle: "Tre tält. En alldeles särskild plats.",
-    editorialLead: "Här bor ni nära både naturen, kanalen och Bergs slussars restauranger och promenadstråk. Tälten är ombonade för en bekväm vistelse utan att känslan av natur försvinner.",
-    editorialCta: "Kontrollera tillgänglighet",
+    compareTents: "Jämför tälten",
+    tentGuideTitle: "Vilket tält passar er?",
+    tentGuideLead: "Är ni tre eller fyra kan ni välja Sjöbrisretreatet eller Naturkärnan. Bäddsoffan har plats för två. Reser ni två och vill ha en dubbelsäng kan ni välja bland alla tre.",
+    tentGuideCta: "Kontrollera tillgänglighet",
     stepsEyebrow: "Så går det till",
     stepsTitle: "Enkel bokning från början till slut",
     steps: [
@@ -118,7 +116,7 @@ const COPY = {
     heroChip3: "Heating & electricity",
     bookEyebrow: "Booking",
     bookTitle: "Find your stay",
-    bookLead: "Pick dates and number of guests to see available tents and current prices. Tents 1 and 2 accommodate up to four guests each; tent 3 accommodates up to two.",
+    bookLead: "Pick dates and number of guests to see available tents and current prices.",
     bookAssurances: [
       "Instant confirmation",
       "Secure payment",
@@ -135,10 +133,10 @@ const COPY = {
       { title: "Mini fridge in your tent", text: "Bring your own breakfast." },
       { title: "The Göta Canal next door", text: "Locks, walking paths and boat life are just a few steps away." },
     ],
-    editorialEyebrow: "Three tents",
-    editorialTitle: "Three tents. One very special place.",
-    editorialLead: "You stay close to nature, the canal and the restaurants and walking paths of Bergs Locks. The tents are cosy for a comfortable stay without losing the feeling of being outdoors.",
-    editorialCta: "Check availability",
+    compareTents: "Compare tents",
+    tentGuideTitle: "Which tent fits your group?",
+    tentGuideLead: "For three or four guests, choose Sjöbrisretreatet or Naturkärnan. Two guests can share the sofa bed. If you are travelling as a pair and want a double bed, all three tents are an option.",
+    tentGuideCta: "Check availability",
     stepsEyebrow: "How it works",
     stepsTitle: "Simple booking from start to finish",
     steps: [
@@ -187,7 +185,7 @@ const COPY = {
     heroChip3: "Heizung & Strom",
     bookEyebrow: "Buchung",
     bookTitle: "Finden Sie Ihren Aufenthalt",
-    bookLead: "Wählen Sie Daten und Gästezahl, um verfügbare Zelte und aktuelle Preise zu sehen. Zelt 1 und Zelt 2 bieten jeweils Platz für bis zu vier Gäste; Zelt 3 bietet Platz für höchstens zwei.",
+    bookLead: "Wählen Sie Daten und Gästezahl, um verfügbare Zelte und aktuelle Preise zu sehen.",
     bookAssurances: [
       "Sofortige Bestätigung",
       "Sichere Zahlung",
@@ -204,10 +202,10 @@ const COPY = {
       { title: "Minikühlschrank im Zelt", text: "Bringen Sie gerne Ihr eigenes Frühstück mit." },
       { title: "Göta-Kanal um die Ecke", text: "Schleusen, Wanderwege und Bootsleben sind nur wenige Schritte entfernt." },
     ],
-    editorialEyebrow: "Drei Zelte",
-    editorialTitle: "Drei Zelte. Ein ganz besonderer Ort.",
-    editorialLead: "Sie wohnen nah an der Natur, am Kanal und an den Restaurants und Spazierwegen der Schleusen von Berg. Die Zelte sind gemütlich für einen komfortablen Aufenthalt, ohne dass das Naturgefühl verloren geht.",
-    editorialCta: "Verfügbarkeit prüfen",
+    compareTents: "Zelte vergleichen",
+    tentGuideTitle: "Welches Zelt passt zu Ihnen?",
+    tentGuideLead: "Für drei oder vier Gäste kommen Sjöbrisretreatet und Naturkärnan infrage. Auf dem Schlafsofa haben zwei Personen Platz. Wenn Sie zu zweit ein Doppelbett wünschen, können Sie zwischen allen drei Zelten wählen.",
+    tentGuideCta: "Verfügbarkeit prüfen",
     stepsEyebrow: "So funktioniert es",
     stepsTitle: "Einfache Buchung von Anfang bis Ende",
     steps: [
@@ -478,7 +476,7 @@ const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
           <p className="boka-eyebrow mb-3" style={{ color: PALETTE.gold }}>{t.bookEyebrow}</p>
           <h2 className="text-4xl md:text-5xl mb-3">{t.bookTitle}</h2>
           <p className="text-base md:text-lg" style={{ color: "#3a4a3d" }}>
-            {t.bookLead}
+            {t.bookLead}{" "}<a href="#talten" className="underline underline-offset-4">{t.compareTents}</a>
           </p>
         </div>
 
@@ -535,37 +533,16 @@ const Benefits = ({ t }: { t: Copy }) => {
   );
 };
 
-const Editorial = ({ t }: { t: Copy }) => (
-  <section id="talten" className="py-24 md:py-32" style={{ background: PALETTE.white }}>
-    <div className="max-w-6xl mx-auto px-6 md:px-8">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end">
-        <div className="md:col-span-5 md:pb-12">
-          <p className="boka-eyebrow mb-4" style={{ color: PALETTE.gold }}>{t.editorialEyebrow}</p>
-          <h2 className="text-4xl md:text-5xl leading-tight mb-5">{t.editorialTitle}</h2>
-          <p className="text-base md:text-lg leading-relaxed mb-8" style={{ color: "#3a4a3d" }}>
-            {t.editorialLead}
-          </p>
-          <a
-            href="#boka"
-            className="inline-flex items-center rounded-full px-6 py-3 text-sm font-medium border transition-colors"
-            style={{ borderColor: PALETTE.primary, color: PALETTE.primary, minHeight: 48 }}
-          >
-            {t.editorialCta}
-          </a>
-        </div>
-
-        <div className="md:col-span-7 grid grid-cols-6 gap-4 md:gap-5">
-          <div className="col-span-6">
-            <img src={editorialA} alt={t.editorialTitle} loading="lazy" width={1200} height={800} className="w-full h-[280px] md:h-[420px] object-cover rounded-[20px]" />
-          </div>
-          <div className="col-span-3">
-            <img src={editorialB} alt={t.heroChip1} loading="lazy" width={800} height={800} className="w-full h-[180px] md:h-[260px] object-cover rounded-[20px]" />
-          </div>
-          <div className="col-span-3">
-            <img src={editorialC} alt={t.editorialTitle} loading="lazy" width={800} height={800} className="w-full h-[180px] md:h-[260px] object-cover rounded-[20px]" />
-          </div>
-        </div>
-      </div>
+const TentGuide = ({ t, lang }: { t: Copy; lang: Lang }) => (
+  <section id="talten" aria-labelledby="tent-guide-title" className="scroll-mt-20 py-16 md:py-24" style={{ background: PALETTE.white }}>
+    <div className="max-w-4xl mx-auto px-6 md:px-8">
+      <h2 id="tent-guide-title" className="text-4xl md:text-5xl leading-tight mb-4">{t.tentGuideTitle}</h2>
+      <p className="max-w-2xl text-base md:text-lg leading-relaxed">{t.tentGuideLead}</p>
+      <TentComparison lang={lang} />
+      <a href="#boka" className="inline-flex items-center rounded-full px-6 py-3 text-sm font-medium border"
+        style={{ borderColor: PALETTE.primary, color: PALETTE.primary, minHeight: 48 }}>
+        {t.tentGuideCta}
+      </a>
     </div>
   </section>
 );
@@ -649,7 +626,7 @@ const Boka = ({ lang: initialLang }: BokaProps = {}) => {
               de: "Sie haben die Zahlung verlassen. Das Zelt bleibt ab Zahlungsbeginn bis zu 31 Minuten reserviert.",
             }[lang] : undefined} />
             <Benefits t={t} />
-            <Editorial t={t} />
+            <TentGuide t={t} lang={lang} />
             <Steps t={t} />
             <FAQ t={t} />
           </main>
