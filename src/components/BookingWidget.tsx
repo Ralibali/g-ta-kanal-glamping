@@ -1,3 +1,4 @@
+import { tents } from "@/data/tents";
 import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -36,7 +37,13 @@ function StayboostFrame({ slug }: { slug: string }) {
   const lang = useLang();
   // Stripe sends the guest back with `payment=paid` or `payment=cancelled`; a
   // paid booking is shown in the frame.
-  const payment = new URLSearchParams(useLocation().search).get("payment");
+  const location = useLocation();
+  const search = new URLSearchParams(location.search);
+  const payment = search.get("payment");
+  const preferred = tents.find(tent => String(tent.number) === search.get("talt"))?.unitId;
+  // Keep the frame mounted when another tent is picked so its dates and party survive.
+  const initialUnit = useRef(preferred);
+  const calendar = useRef<HTMLDivElement>(null);
   const paid = payment === "paid";
   const frame = useRef<HTMLIFrameElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -110,6 +117,16 @@ function StayboostFrame({ slug }: { slug: string }) {
     };
   }, [slug, lang, paid, attempt]);
 
+  useEffect(() => {
+    if (location.hash === "#bokningskalender") calendar.current?.scrollIntoView({ block: "start" });
+  }, [location.key, location.hash]);
+
+  useEffect(() => {
+    if (status === "ready" && !payment && preferred && location.hash === "#bokningskalender") {
+      frame.current?.contentWindow?.postMessage({ type: "stayboost:prefer-unit", unit: preferred }, STAYBOOST_ORIGIN);
+    }
+  }, [preferred, status, payment, location.key, location.hash]);
+
   // The browser looks for #boka before the page has drawn it, so back from
   // Stripe the page would open at the top, far from the booking.
   useEffect(() => {
@@ -117,7 +134,7 @@ function StayboostFrame({ slug }: { slug: string }) {
     (frame.current?.closest("#boka") ?? frame.current)?.scrollIntoView({ block: "start" });
   }, [payment]);
 
-  return <div className="rounded-2xl border border-[#d9d9cc] bg-[#f3f0e8] text-[#173d2e]">
+  return <div id="bokningskalender" ref={calendar} className="scroll-mt-20 rounded-2xl border border-[#d9d9cc] bg-[#f3f0e8] text-[#173d2e]">
     <div aria-live="polite">
       {status === "loading" && <p role="status" className="p-4 text-center text-muted-foreground">{t(lang, "Laddar bokningen…", "Loading booking…", "Buchung wird geladen…")}</p>}
       {status === "error" && <><BookingHelp /><div className="pb-4 text-center"><button type="button" onClick={() => setAttempt(value => value + 1)} className="underline text-foreground">{t(lang, "Försök igen", "Try again", "Erneut versuchen")}</button></div></>}
@@ -125,7 +142,7 @@ function StayboostFrame({ slug }: { slug: string }) {
     <iframe
       key={`${slug}-${lang}-${paid}-${attempt}`}
       ref={frame}
-      src={stayboostBookingUrl(slug, lang, true, paid ? "paid" : undefined)}
+      src={stayboostBookingUrl(slug, lang, true, paid ? "paid" : undefined, initialUnit.current)}
       title={t(lang, "Boka Bergs Slussar Glamping", "Book Bergs Slussar Glamping", "Bergs Slussar Glamping buchen")}
       className="block w-full rounded-t-2xl border-0"
       style={{ height }}
@@ -135,7 +152,7 @@ function StayboostFrame({ slug }: { slug: string }) {
       allow="clipboard-write"
       onError={() => setStatus("error")}
     />
-    <p className="border-t border-[#d9d9cc] px-4 py-2 text-center text-sm"><a href={stayboostBookingUrl(slug, lang, false)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><ExternalLink size={14} aria-hidden="true" />{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>
+    <p className="border-t border-[#d9d9cc] px-4 py-2 text-center text-sm"><a href={stayboostBookingUrl(slug, lang, false, undefined, preferred)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><ExternalLink size={14} aria-hidden="true" />{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>
     {status === "ready" && bar && frameInView && (
       <div
         role="region"
@@ -151,7 +168,7 @@ function StayboostFrame({ slug }: { slug: string }) {
           <button
             type="button"
             onClick={() => frame.current?.contentWindow?.postMessage({ type: "stayboost:bar-action" }, STAYBOOST_ORIGIN)}
-            className="min-h-12 shrink-0 rounded-full bg-[#173D2E] px-5 text-[15px] font-semibold text-white"
+            className="min-h-12 max-w-[65%] break-words rounded-full bg-[#173D2E] px-5 text-[15px] font-semibold text-white"
           >
             {bar.action}
           </button>
