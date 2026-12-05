@@ -1,4 +1,4 @@
-import { tents } from "@/data/tents";
+import { dogFriendlyTent, tents } from "@/data/tents";
 import { t, type Lang } from "@/i18n/LanguageContext";
 
 export default function TentComparison({ lang }: { lang: Lang }) {
@@ -27,6 +27,9 @@ export default function TentComparison({ lang }: { lang: Lang }) {
                   <span className="block text-xs">{tentLabel} {tent.number}</span>
                   <strong className="block [overflow-wrap:anywhere]">{tent.name}</strong>
                   <span className="block text-sm">{tent.position[lang]}</span>
+                  {tent.number === dogFriendlyTent.number && (
+                    <span className="block text-sm">{t(lang, "Hund tillåten", "Dogs welcome", "Hunde willkommen")}</span>
+                  )}
                 </div>
               </div>
             </th>

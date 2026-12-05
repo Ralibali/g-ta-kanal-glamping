@@ -48,6 +48,14 @@ for (const path of paths) {
     const localBooking = bookingRoutes[doc.documentElement.lang];
     assert(doc.querySelector(`a[href="${localBooking}"]`), path + " missing visible booking link");
     assert(schemas.find(s => s["@type"] === "FAQPage").mainEntity.every(q => text.includes(q.name) && text.includes(q.acceptedAnswer.text)));
+    const dogQuestions = { sv: "Kan vi ta med hund?", en: "Can we bring a dog?", de: "Kann mein Hund mitkommen?" };
+    const dogQuestion = dogQuestions[doc.documentElement.lang];
+    const dogAnswer = schemas.find(s => s["@type"] === "FAQPage").mainEntity.find(q => q.name === dogQuestion)?.acceptedAnswer.text;
+    assert.match(dogAnswer, /3, Lugnets yta/);
+    assert.match(dogAnswer, /2 (gäster|guests|Gäste)/);
+    const dogDetails = [...doc.querySelectorAll("#faq details")].find(details => details.querySelector("summary")?.textContent === dogQuestion);
+    assert(dogDetails.querySelector("p").textContent.includes(dogAnswer));
+    assert.equal(dogDetails.querySelector("a")?.getAttribute("href"), localBooking + "#boka");
     assert.equal(doc.querySelectorAll("blockquote").length, 3);
   }
   if (path === "/" || path === "/en") {
@@ -64,6 +72,8 @@ for (const path of paths) {
     const names = ["Sjöbrisretreatet", "Naturkärnan", "Lugnets yta"];
     const sofaBed = { sv: "bäddsoffa", en: "sofa bed", de: "Schlafsofa" }[doc.documentElement.lang];
     assert.deepEqual(rows.map(row => row.cells[1].textContent.trim()), ["4", "4", "2"]);
+    const dogLabel = { sv: "Hund tillåten", en: "Dogs welcome", de: "Hunde willkommen" }[doc.documentElement.lang];
+    assert.deepEqual(rows.filter(row => row.textContent.includes(dogLabel)).map(row => row.querySelector("strong").textContent), ["Lugnets yta"]);
     rows.forEach((row, index) => {
       const header = row.querySelector('th[scope="row"]');
       assert(header?.textContent.includes(names[index]), path + " missing tent name");
