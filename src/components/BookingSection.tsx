@@ -8,14 +8,11 @@ const BookingSection = () => {
     <section id="boka" className="scroll-mt-20 bg-[#f3f0e8] py-14 text-[#243027] md:py-20">
       <div className="mx-auto w-full max-w-[1180px] px-3 sm:px-6">
         <div className="mb-6 text-left md:mb-8">
-          <p className="text-[#566348] font-sans text-sm tracking-[0.2em] uppercase mb-3 font-semibold">
-            {t(lang, "Bokning", "Booking", "Buchung")}
-          </p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#243027] mb-4">
             {t(lang, "Boka ditt tält", "Book your tent", "Zelt buchen")}
           </h2>
           <p className="text-[#505e51] text-lg max-w-2xl">
-            {t(lang, "Välj datum och antal gäster nedan. Tält 1 och 2 har plats för upp till fyra gäster vardera; tält 3 har plats för högst två.", "Select dates and number of guests below. Tents 1 and 2 accommodate up to four guests each; tent 3 accommodates up to two.", "Reisedaten und Anzahl der Gäste auswählen. Zelt eins und zwei bieten je vier Schlafplätze, Zelt drei bietet zwei.")}
+            {t(lang, "Välj datum och antal gäster för att se vilka tält som är lediga och vad hela vistelsen kostar.", "Choose your dates and party size to see available tents and the total for your stay.", "Wählen Sie Ihre Reisedaten und die Gästezahl. Sie sehen die freien Zelte und den Gesamtpreis für Ihren Aufenthalt.")}
           </p>
         </div>
 

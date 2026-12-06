@@ -7,7 +7,14 @@ const origin = "https://goglampingsweden.se";
 const read = path => readFileSync("dist/" + path, "utf8");
 const { paths, redirects, privatePaths, privatePrefixes } = JSON.parse(readFileSync("dist-ssr/routing.json", "utf8"));
 const xml = new JSDOM(read("sitemap.xml"), { contentType: "application/xml" }).window.document;
-assert.deepEqual(Array.from(xml.querySelectorAll("loc"), tag => tag.textContent).sort(), paths.map(path => origin + path).sort());
+const sitemapNS = "http://www.sitemaps.org/schemas/sitemap/0.9";
+const imageNS = "http://www.google.com/schemas/sitemap-image/1.1";
+const sitemapPhotos = new Map([...xml.getElementsByTagNameNS(sitemapNS, "url")].map(entry => [
+  entry.getElementsByTagNameNS(sitemapNS, "loc")[0].textContent,
+  [...entry.getElementsByTagNameNS(imageNS, "loc")].map(tag => tag.textContent),
+]));
+assert.equal(xml.getElementsByTagNameNS(sitemapNS, "url").length, paths.length);
+assert.deepEqual([...sitemapPhotos.keys()].sort(), paths.map(path => origin + path).sort());
 const titles = new Set(), descriptions = new Set(), headings = new Set();
 for (const path of paths) {
   const dom = new JSDOM(read(path + "/index.html"), { url: origin + path });
@@ -17,7 +24,7 @@ for (const path of paths) {
     assert.equal(tags.length, 1, path + " " + selector);
     return tags[0];
   };
-  assert.equal(one('meta[name="robots"]').content, "index,follow");
+  assert.equal(one('meta[name="robots"]').content, "index,follow,max-image-preview:large");
   assert.equal(one('link[rel="canonical"]').href, origin + path);
   assert.equal(one('meta[property="og:url"]').content, origin + path);
   assert.equal(one("#root").dataset.page, path);
@@ -35,8 +42,21 @@ for (const path of paths) {
     assert(doc.querySelector('main a[href="' + path.slice(0, 3) + '/boka"]'));
   } else assert(text.trim().split(/\s+/u).length >= 400, "Less than 400 words on " + path);
   for (const img of doc.querySelectorAll('img[src^="/"]')) assert(existsSync("dist" + img.getAttribute("src")), path + " missing image");
+  const photos = sitemapPhotos.get(origin + path);
+  const visiblePhotos = new Set([...doc.images].filter(img => img.alt.trim()).map(img => img.src));
+  assert.equal(photos.length, new Set(photos).size, path + " duplicate photo in sitemap");
+  for (const photo of photos) {
+    assert(visiblePhotos.has(photo) && new URL(photo).origin === origin, path + " sitemap photo missing from page");
+    assert(existsSync("dist" + new URL(photo).pathname), path + " missing photo file");
+  }
+  const shareImage = one('meta[property="og:image"]').content;
+  assert.equal(shareImage, one('meta[name="twitter:image"]').content);
+  assert.equal(one('meta[name="twitter:card"]').content, "summary_large_image");
+  assert.equal(new URL(shareImage).origin, origin);
+  assert(existsSync("dist" + new URL(shareImage).pathname), path + " missing social preview");
   const schemas = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(script => JSON.parse(script.textContent));
   if (["/", "/en", "/de"].includes(path)) {
+    assert(photos.length >= 3, path + " missing tent photography in sitemap");
     assert.equal(schemas.filter(s => s["@type"] === "LodgingBusiness").length, 1);
     const lodging = schemas.find(s => s["@type"] === "LodgingBusiness");
     assert.equal(lodging.checkoutTime, "11:00");
@@ -49,6 +69,11 @@ for (const path of paths) {
     assert(doc.querySelector(`a[href="${localBooking}"]`), path + " missing visible booking link");
     assert(schemas.find(s => s["@type"] === "FAQPage").mainEntity.every(q => text.includes(q.name) && text.includes(q.acceptedAnswer.text)));
     assert.equal(doc.querySelectorAll("blockquote").length, 3);
+  }
+  if (path.startsWith("/blogg/")) {
+    const article = schemas.find(schema => schema["@type"] === "BlogPosting");
+    assert.equal(shareImage, article.image, path + " wrong article preview");
+    assert(photos.includes(shareImage), path + " article photo absent from sitemap");
   }
   if (path === "/" || path === "/en") {
     const fridgeHeading = path === "/" ? "Minikyl i tältet" : "Mini fridge in your tent";
@@ -83,6 +108,10 @@ for (const path of paths) {
   } else { assert.equal(alternates.length, 0); }
   for (const a of doc.querySelectorAll('a[href^="/"]')) {
     const target = new URL(a.href);
+    if (target.origin === origin && target.pathname.startsWith("/assets/")) {
+      assert(existsSync("dist" + target.pathname), path + " links to missing asset " + target.pathname);
+      continue;
+    }
     assert(paths.includes(target.pathname) || privatePaths.includes(target.pathname), path + " links to " + target.pathname);
   }
   dom.window.close();

@@ -87,7 +87,7 @@ const BlogPost = () => {
   return (
     <div className="min-h-screen bg-background">
       <div className="h-16"><Navbar solid /></div>
-      <PageHead title={post.title} description={post.metaDescription} article />
+      <PageHead title={post.title} description={post.metaDescription} article image={post.heroImage} imageAlt={post.heroAlt} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title,
         author: { "@type": "Organization", name: brand }, publisher: { "@type": "Organization", name: brand },
         datePublished: post.date, dateModified: post.updated ?? post.date, mainEntityOfPage: canonical,
@@ -120,6 +120,7 @@ const BlogPost = () => {
                   year: "numeric",
                   month: "long",
                   day: "numeric",
+                  timeZone: "UTC",
                 })}
               </time>
               <span className="flex items-center gap-1">

@@ -1,40 +1,43 @@
-import { render, screen, act } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import FloatingBookButton from "./FloatingBookButton";
-
-vi.mock("@/i18n/LanguageContext", () => ({ useLang: () => "sv" }));
-vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
-
-function bookingSectionAt(top: number) {
-  const section = document.createElement("section");
-  section.id = "boka";
-  section.getBoundingClientRect = () => ({ top, bottom: top + 2000 }) as DOMRect;
-  document.body.append(section);
-  return section;
-}
+import { LanguageProvider } from "@/i18n/LanguageContext";
+import MobileBookingBar from "./MobileBookingBar";
 
 afterEach(() => {
-  document.getElementById("boka")?.remove();
+  cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
-describe("floating contact button", () => {
-  it("steps aside on a phone while the booking form is on screen", async () => {
-    vi.stubGlobal("innerWidth", 390);
+describe("mobile booking actions", () => {
+  it("shares one bar between dates and chat after the hero, and steps aside for the embedded booking", () => {
     vi.stubGlobal("innerHeight", 844);
-    const section = bookingSectionAt(2000);
-    render(<FloatingBookButton />);
-    expect(screen.getByRole("button", { name: "Kontakta oss" })).toBeInTheDocument();
-    section.getBoundingClientRect = () => ({ top: 100, bottom: 2100 }) as DOMRect;
-    await act(async () => window.dispatchEvent(new Event("scroll")));
-    expect(screen.queryByRole("button", { name: "Kontakta oss" })).toBeNull();
-  });
+    const { container } = render(<LanguageProvider value="de">
+      <section id="start" /><section id="boka" /><MobileBookingBar />
+    </LanguageProvider>);
+    const hero = vi.spyOn(container.querySelector("#start")!, "getBoundingClientRect");
+    const booking = vi.spyOn(container.querySelector("#boka")!, "getBoundingClientRect");
+    const scroll = () => act(() => window.dispatchEvent(new Event("scroll")));
 
-  it("stays on larger screens, where it does not cover the form", () => {
-    vi.stubGlobal("innerWidth", 1366);
-    vi.stubGlobal("innerHeight", 900);
-    bookingSectionAt(100);
-    render(<FloatingBookButton />);
-    expect(screen.getByRole("button", { name: "Kontakta oss" })).toBeInTheDocument();
+    hero.mockReturnValue({ bottom: 160 } as DOMRect);
+    booking.mockReturnValue({ top: 3000, bottom: 5000 } as DOMRect);
+    scroll();
+    expect(screen.queryByRole("link", { name: "Freie Termine" })).toBeNull();
+
+    hero.mockReturnValue({ bottom: -10 } as DOMRect);
+    scroll();
+    const dates = screen.getByRole("link", { name: "Freie Termine" });
+    expect(dates).toHaveAttribute("href", "#boka");
+    const chat = dates.parentElement!.querySelector("button")!;
+    expect(chat).toHaveAccessibleName("Kontakt aufnehmen");
+    const open = vi.fn();
+    window.addEventListener("open-chat", open, { once: true });
+    fireEvent.click(chat);
+    expect(open).toHaveBeenCalledOnce();
+
+    booking.mockReturnValue({ top: 200, bottom: 2200 } as DOMRect);
+    scroll();
+    expect(dates).not.toBeInTheDocument();
+    expect(chat).not.toBeInTheDocument();
   });
 });

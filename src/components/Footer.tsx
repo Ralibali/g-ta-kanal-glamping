@@ -17,7 +17,7 @@ const Footer = () => {
             <p className="text-white/60 text-sm leading-relaxed">
               {t(lang, "Mysig glamping vid Göta kanal i Östergötland. Natur, komfort och avkoppling – 15 minuter från Linköping.", "Cosy glamping by Göta Canal in Östergötland. Nature, comfort and relaxation – 15 minutes from Linköping.", "Glamping am Göta-Kanal in Östergötland, etwa 15 Minuten von Linköping entfernt.")}
             </p>
-            <p className="text-white/40 text-sm mt-4">© {new Date().getFullYear()} Bergs Slussar Glamping</p>
+            <p className="text-white/70 text-sm mt-4">© {new Date().getFullYear()} Bergs Slussar Glamping</p>
           </div>
 
           <div>

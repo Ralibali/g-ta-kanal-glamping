@@ -2,6 +2,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { JSDOM } from "jsdom";
 import { build } from "vite";
 
 const guestShells = [
@@ -14,6 +15,23 @@ const privatePrefixes = ["/stay", "/en/stay", "/de/stay", "/s", "/admin"];
 async function save(path, contents) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, contents);
+}
+
+function xmlText(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function sitemapEntry(url, lastmod, body) {
+  const photos = new Set();
+  const page = JSDOM.fragment(body);
+  for (const img of page.querySelectorAll("img[src][alt]")) {
+    if (!img.alt.trim() || img.closest("header,footer,nav,[aria-hidden=true]")) continue;
+    const src = new URL(img.getAttribute("src"), url);
+    if (src.origin === url.origin && /\.(?:jpe?g|png|webp|avif)$/i.test(src.pathname)) photos.add(src.href);
+  }
+  const images = [...photos].map(src => "<image:image><image:loc>" + xmlText(src) + "</image:loc></image:image>");
+  return "<url><loc>" + xmlText(url.href) + "</loc>" +
+    (lastmod ? "<lastmod>" + xmlText(lastmod) + "</lastmod>" : "") + images.join("") + "</url>";
 }
 
 export async function generate({ root, build: options, mode }) {
@@ -29,6 +47,7 @@ export async function generate({ root, build: options, mode }) {
   await save(join(output, "guest.html"), shell);
   for (const path of privatePaths) await save(join(output, path, "index.html"), shell);
   const seenTitles = new Set();
+  const sitemapEntries = [];
   for (const path of paths) {
     const { body, head, lang } = render(path);
     const title = head.match(/<title[^>]*>(.*?)<\/title>/)?.[1];
@@ -39,10 +58,9 @@ export async function generate({ root, build: options, mode }) {
     const html = template.replace('<html lang="sv">', "<html " + lang + ">").replace("<!--page-head-->", () => head)
       .replace('<div id="root"></div>', () => '<div id="root" data-page="' + path + '">' + body + '</div>');
     await save(join(output, path, "index.html"), html);
+    sitemapEntries.push(sitemapEntry(new URL(path, siteOrigin), lastModified[path], body));
   }
-  const index = paths.map(path => '<url><loc>' + siteOrigin + path + '</loc>' +
-    (lastModified[path] ? '<lastmod>' + lastModified[path] + '</lastmod>' : '') + '</url>');
-  await save(join(output, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + index.join("\n") + '\n</urlset>\n');
+  await save(join(output, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + sitemapEntries.join("\n") + '\n</urlset>\n');
 
   const apache = ["Options -MultiViews", "DirectorySlash Off", "RewriteEngine On"];
   const rules = [];

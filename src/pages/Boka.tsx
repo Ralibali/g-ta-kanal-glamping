@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import "./Boka.css";
+import { useHydrated } from "@/hooks/useHydrated";
 import PageHead from "@/components/SiteMetaManager";
 import { bookUrl, rate } from "@/data/lodging";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ShieldCheck, CalendarCheck, MailCheck, ChevronDown, ArrowRight, Mail } from "lucide-react";
+import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ListPlus, CalendarCheck, KeyRound, MailCheck, ChevronDown, ArrowRight, Mail } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
 import { LanguageProvider, type Lang } from "@/i18n/LanguageContext";
@@ -12,12 +13,12 @@ import heroImg from "@/assets/glamping-sunset.jpg";
 import TentComparison from "@/components/TentComparison";
 
 const PALETTE = {
-  primary: "#617457",
+  primary: "#413e32",
   text: "#243027",
   cream: "#F6F2E9",
   white: "#FFFDF8",
   sand: "#D7C7AC",
-  gold: "#B59465",
+  gold: "#795b37",
 };
 
 type BokaLang = "sv" | "en" | "de";
@@ -35,7 +36,7 @@ const COPY = {
     menuClose: "Stäng meny",
     stickyCta: "Se lediga datum",
     stickyCall: "Mejla oss",
-    stickyStrap: "Direktbokning · Bästa pris · Bekräftelse direkt",
+    stickyStrap: "Incheckning från 15.00 · Utcheckning senast 11.00",
     heroEyebrow: "Glamping vid Göta kanal",
     heroTitle1: "Sov mjukt.",
     heroTitle2: "Vakna vid vattnet.",
@@ -49,10 +50,10 @@ const COPY = {
     bookTitle: "Hitta din vistelse",
     bookLead: "Välj datum och antal gäster för att se lediga tält och aktuellt pris.",
     bookAssurances: [
-      "Direkt bekräftelse",
-      "Säker betalning",
-      "Bästa tillgängliga direktpris",
-      "Personlig incheckning",
+      "Pris för dina datum",
+      "Tillval i bokningen",
+      "Bekräftelse via e-post",
+      "Digital incheckning",
     ],
     benefitsEyebrow: "Det här ingår",
     benefitsTitle: "Allt för ett lugnare dygn",
@@ -72,10 +73,10 @@ const COPY = {
     stepsTitle: "Enkel bokning från början till slut",
     steps: [
       { n: "01", title: "Välj datum och tält", text: "Använd bokningskalendern högst upp för att se lediga nätter." },
-      { n: "02", title: "Slutför bokningen säkert", text: "Direkt bekräftelse på e-post med all information om din vistelse." },
+      { n: "02", title: "Slutför bokningen säkert", text: "Du får en bekräftelse via e-post med dina bokningsuppgifter." },
       { n: "03", title: "Få information inför ankomsten", text: "Vi mejlar incheckningsdetaljer och praktiska tips ett par dagar innan." },
     ],
-    stepsOutro: "Efter bokningen får gästen en direkt bekräftelse. När ankomstdagen närmar sig får gästen information om incheckning, tält och praktiska detaljer.",
+    stepsOutro: "I bokningsbekräftelsen ser du dina datum och tillval. Spara mejlet så har du uppgifterna till hands inför resan.",
     faqEyebrow: "Vanliga frågor",
     faqTitle: "Bra att veta",
     faqs: [
@@ -104,7 +105,7 @@ const COPY = {
     menuClose: "Close menu",
     stickyCta: "See available dates",
     stickyCall: "Email us",
-    stickyStrap: "Direct booking · Best price · Instant confirmation",
+    stickyStrap: "Check-in from 3 pm · Check-out by 11 am",
     heroEyebrow: "Glamping by the Göta Canal",
     heroTitle1: "Sleep softly.",
     heroTitle2: "Wake up by the water.",
@@ -118,10 +119,10 @@ const COPY = {
     bookTitle: "Find your stay",
     bookLead: "Pick dates and number of guests to see available tents and current prices.",
     bookAssurances: [
-      "Instant confirmation",
-      "Secure payment",
-      "Best available direct price",
-      "Personal check-in",
+      "Price for your dates",
+      "Extras at booking",
+      "Confirmation by email",
+      "Self check-in",
     ],
     benefitsEyebrow: "What's included",
     benefitsTitle: "Everything for a calmer stay",
@@ -141,10 +142,10 @@ const COPY = {
     stepsTitle: "Simple booking from start to finish",
     steps: [
       { n: "01", title: "Pick dates and tent", text: "Use the booking calendar at the top to see available nights." },
-      { n: "02", title: "Complete your booking securely", text: "Instant email confirmation with all the details about your stay." },
+      { n: "02", title: "Complete your booking securely", text: "You’ll receive a confirmation email with your booking details." },
       { n: "03", title: "Get info before arrival", text: "We email check-in details and practical tips a few days ahead." },
     ],
-    stepsOutro: "After booking, you get an instant confirmation. As arrival approaches, we send information about check-in, your tent and practical details.",
+    stepsOutro: "Your confirmation lists your dates and booked extras. Keep the email handy for your trip.",
     faqEyebrow: "FAQ",
     faqTitle: "Good to know",
     faqs: [
@@ -171,15 +172,15 @@ const COPY = {
     navBookShort: "Buchen",
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
-    stickyCta: "Verfügbare Daten ansehen",
+    stickyCta: "Freie Termine ansehen",
     stickyCall: "Schreiben Sie uns",
-    stickyStrap: "Direktbuchung · Bester Preis · Sofortige Bestätigung",
+    stickyStrap: "Check-in ab 15 Uhr · Check-out bis 11 Uhr",
     heroEyebrow: "Glamping am Göta-Kanal",
     heroTitle1: "Weich schlafen.",
     heroTitle2: "Am Wasser aufwachen.",
     heroLead: "Gemütliche Glamping-Zelte mit bezogenen Betten, Heizung und Strom – direkt an den Schleusen von Berg, 15 Minuten von Linköping entfernt.",
     heroPrice: `Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen`,
-    heroCta: "Verfügbare Daten ansehen",
+    heroCta: "Freie Termine ansehen",
     heroChip1: "Bezogene Betten",
     heroChip2: "Private Terrasse",
     heroChip3: "Heizung & Strom",
@@ -187,10 +188,10 @@ const COPY = {
     bookTitle: "Finden Sie Ihren Aufenthalt",
     bookLead: "Wählen Sie Daten und Gästezahl, um verfügbare Zelte und aktuelle Preise zu sehen.",
     bookAssurances: [
-      "Sofortige Bestätigung",
-      "Sichere Zahlung",
-      "Bester verfügbarer Direktpreis",
-      "Persönlicher Check-in",
+      "Preis für Ihren Zeitraum",
+      "Extras bei der Buchung",
+      "Bestätigung per E-Mail",
+      "Digitaler Check-in",
     ],
     benefitsEyebrow: "Das ist inklusive",
     benefitsTitle: "Alles für einen ruhigeren Aufenthalt",
@@ -210,10 +211,10 @@ const COPY = {
     stepsTitle: "Einfache Buchung von Anfang bis Ende",
     steps: [
       { n: "01", title: "Daten und Zelt wählen", text: "Nutzen Sie den Buchungskalender oben, um verfügbare Nächte zu sehen." },
-      { n: "02", title: "Buchung sicher abschließen", text: "Sofortige Bestätigung per E-Mail mit allen Details zu Ihrem Aufenthalt." },
+      { n: "02", title: "Buchung sicher abschließen", text: "Sie erhalten eine Bestätigung mit Ihren Buchungsdaten per E-Mail." },
       { n: "03", title: "Infos vor der Ankunft erhalten", text: "Wir senden einige Tage vorher Check-in-Details und praktische Tipps per E-Mail." },
     ],
-    stepsOutro: "Nach der Buchung erhalten Sie eine sofortige Bestätigung. Wenn der Ankunftstag näher rückt, senden wir Informationen zum Check-in, Ihrem Zelt und praktische Details.",
+    stepsOutro: "In der Bestätigung stehen Ihre Reisedaten und gebuchten Extras. Bewahren Sie die E-Mail für Ihre Reise auf.",
     faqEyebrow: "Häufige Fragen",
     faqTitle: "Gut zu wissen",
     faqs: [
@@ -246,6 +247,8 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
   }, []);
 
   const textColor = scrolled ? PALETTE.text : PALETTE.white;
+  const languages: BokaLang[] = ["sv", "en", "de"];
+  const languageNames = { sv: "Svenska", en: "English", de: "Deutsch" };
 
   return (
     <header
@@ -264,14 +267,14 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-9">
           {t.nav.map((l) => (
             <a key={l.href} href={l.href} className="text-sm hover:opacity-70 transition-opacity" style={{ color: textColor }}>
               {l.label}
             </a>
           ))}
           <div className="flex items-center gap-1 text-xs" style={{ color: textColor }}>
-            {(["sv", "en", "de"] as BokaLang[]).map((l) => (
+            {languages.map((l) => (
               <button
                 key={l}
                 onClick={() => onLang(l)}
@@ -290,9 +293,9 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
           </a>
         </nav>
 
-        <div className="md:hidden flex items-center gap-2">
-          <div className="flex items-center gap-1 text-[11px]" style={{ color: textColor }}>
-            {(["sv", "en", "de"] as BokaLang[]).map((l) => (
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <div className="hidden items-center gap-1 text-[11px] sm:flex" style={{ color: textColor }}>
+            {languages.map((l) => (
               <button key={l} onClick={() => onLang(l)} className={`px-1.5 py-0.5 rounded-full border ${lang === l ? "font-semibold" : "opacity-70"}`} style={{ borderColor: `${textColor}55` }} aria-pressed={lang === l}>{l.toUpperCase()}</button>
             ))}
           </div>
@@ -300,7 +303,10 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
             {t.navBookShort}
           </a>
           <button
+            type="button"
             onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="boka-mobile-nav"
             aria-label={open ? t.menuClose : t.menuOpen}
             className="p-2 rounded-md"
             style={{ color: textColor }}
@@ -311,7 +317,7 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
       </div>
 
       {open && (
-        <div className="md:hidden" style={{ background: PALETTE.white, borderTop: `1px solid ${PALETTE.sand}55` }}>
+        <div id="boka-mobile-nav" className="lg:hidden" style={{ background: PALETTE.white, borderTop: `1px solid ${PALETTE.sand}55` }}>
           <div className="px-6 py-5 flex flex-col gap-4">
             {t.nav.map((l) => (
               <a
@@ -324,6 +330,12 @@ const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: Boka
                 {l.label}
               </a>
             ))}
+            <div role="group" aria-label={lang === "sv" ? "Språk" : lang === "en" ? "Language" : "Sprache"}
+              className="flex flex-wrap items-center gap-1 border-t pt-2 sm:hidden">
+              {languages.map(l => <button key={l} type="button" lang={l} aria-pressed={lang === l}
+                className="min-h-11 rounded-md px-3 text-sm aria-pressed:font-bold"
+                onClick={() => { setOpen(false); onLang(l); }}>{languageNames[l]}</button>)}
+            </div>
           </div>
         </div>
       )}
@@ -341,12 +353,16 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
       const target = document.getElementById("boka");
       if (target) {
         const rect = target.getBoundingClientRect();
-        setOverBooking(rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.2);
+        setOverBooking(rect.top < window.innerHeight && rect.bottom > 0);
       }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   if (!visible || overBooking) return null;
@@ -379,7 +395,7 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
           <Mail size={18} strokeWidth={1.7} />
         </a>
       </div>
-      <p className="text-center text-[11px] mt-1.5" style={{ color: "#3a4a3d99" }}>
+      <p className="text-center text-[11px] mt-1.5" style={{ color: "#4f574f" }}>
         {t.stickyStrap}
       </p>
     </div>
@@ -486,9 +502,9 @@ const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
         <div className="mt-8 md:mt-10 px-3 sm:px-0 pt-6 md:pt-8 border-t grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-sm" style={{ borderColor: `${PALETTE.sand}66`, color: "#3a4a3d" }}>
           {[
             { icon: <CalendarCheck size={16} strokeWidth={1.5} />, text: t.bookAssurances[0] },
-            { icon: <ShieldCheck size={16} strokeWidth={1.5} />, text: t.bookAssurances[1] },
-            { icon: <Sparkles size={16} strokeWidth={1.5} />, text: t.bookAssurances[2] },
-            { icon: <MailCheck size={16} strokeWidth={1.5} />, text: t.bookAssurances[3] },
+            { icon: <ListPlus size={16} strokeWidth={1.5} />, text: t.bookAssurances[1] },
+            { icon: <MailCheck size={16} strokeWidth={1.5} />, text: t.bookAssurances[2] },
+            { icon: <KeyRound size={16} strokeWidth={1.5} />, text: t.bookAssurances[3] },
           ].map((row, i) => (
             <div key={i} className="flex items-center gap-2.5" style={{ color: PALETTE.primary }}>
               {row.icon}
@@ -609,7 +625,9 @@ interface BokaProps {
 const Boka = ({ lang: initialLang }: BokaProps = {}) => {
   const lang = initialLang ?? "sv";
   const navigate = useNavigate();
-  const cancelled = new URLSearchParams(useLocation().search).get("payment") === "cancelled";
+  const location = useLocation();
+  const hydrated = useHydrated();
+  const cancelled = hydrated && new URLSearchParams(location.search).get("payment") === "cancelled";
   const t = COPY[lang];
 
   return (
@@ -617,7 +635,7 @@ const Boka = ({ lang: initialLang }: BokaProps = {}) => {
         <PageHead title={t.metaTitle} description={t.metaDesc} />
 
         <div className="boka-page">
-          <Header t={t} lang={lang} onLang={next => navigate(bookUrl(next))} />
+          <Header t={t} lang={lang} onLang={next => navigate({ pathname: bookUrl(next), search: location.search, hash: location.hash })} />
           <main>
             <Hero t={t} />
             <BookingCard t={t} notice={cancelled ? {

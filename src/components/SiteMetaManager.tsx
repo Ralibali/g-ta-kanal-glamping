@@ -13,24 +13,29 @@ export function PrivateHead() {
     <meta name="referrer" content="no-referrer" /></Helmet>;
 }
 
-export default function PageHead({ title, description, article = false }: {
-  title: string; description: string; article?: boolean;
+export default function PageHead({ title, description, article = false, image = "/og-image.jpg", imageAlt }: {
+  title: string; description: string; article?: boolean; image?: string; imageAlt?: string;
 }) {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, "") || "/";
   const lang = /^\/de(?:\/|$)/.test(path) ? "de" : /^\/en(?:\/|$)/.test(path) ? "en" : "sv";
   const translated = path === languageUrl(path, lang);
   const fullTitle = title.includes(brand) ? title : title + " | " + brand;
+  const imageUrl = new URL(image, siteOrigin).href;
   return <Helmet>
     <html lang={lang} /><title>{fullTitle}</title>
-    <meta name="description" content={description} /><meta name="robots" content="index,follow" />
+    <meta name="description" content={description} /><meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href={siteOrigin + path} />
     {translated && (["sv", "en", "de", "x-default"] as const).map(code =>
       <link key={code} rel="alternate" hrefLang={code} href={siteOrigin + languageUrl(path, code === "x-default" ? "sv" : code)} />)}
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content={brand} /><meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} /><meta property="og:url" content={siteOrigin + path} />
+    <meta property="og:image" content={imageUrl} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta property="og:locale" content={{ sv: "sv_SE", en: "en_GB", de: "de_DE" }[lang]} />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={imageUrl} />
+    {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
     <meta name="twitter:title" content={fullTitle} /><meta name="twitter:description" content={description} />
   </Helmet>;
 }

@@ -1,7 +1,15 @@
 import { hasTelemetryConsent, telemetryPath, telemetryReferrer, telemetryMetadata } from '@/lib/privacyTelemetry';
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
+
+type TelemetryClient = typeof import('@/integrations/supabase/client')['supabase'];
+
+function writeWithConsent(write: (client: TelemetryClient) => PromiseLike<unknown>) {
+  void import('@/integrations/supabase/client').then(({ supabase }) => {
+    // Consent or the current route can change while the optional SDK is loading.
+    if (hasTelemetryConsent() && telemetryPath()) return write(supabase);
+  }).catch(() => { /* Unavailable analytics must not interrupt a visit. */ });
+}
 
 function getSessionId(): string {
   let sid = sessionStorage.getItem('_track_sid');
@@ -30,15 +38,13 @@ export function usePageTracking() {
     if (path === lastPath.current) return;
     lastPath.current = path;
 
-    const sessionId = getSessionId();
-
-    supabase.from('page_views').insert({
+    const pageView = {
       path,
       referrer: telemetryReferrer(),
-
-      session_id: sessionId,
+      session_id: getSessionId(),
       device_type: getDeviceType(),
-    } as any).then(() => {});
+    };
+    writeWithConsent(client => client.from('page_views').insert(pageView));
   }, [location.pathname]);
 }
 
@@ -50,15 +56,14 @@ export function trackClick(eventName: string, opts?: {
   if (!hasTelemetryConsent()) return;
   const path = telemetryPath();
   if (!path) return;
-  const sessionId = getSessionId();
-  supabase.from('click_events').insert({
+  const click = {
     event_name: eventName,
     element_id: opts?.elementId,
-    element_text: undefined,
     path,
-    session_id: sessionId,
+    session_id: getSessionId(),
     metadata: telemetryMetadata(opts?.metadata),
-  } as any).then(() => {});
+  };
+  writeWithConsent(client => client.from('click_events').insert(click));
 }
 
 const CTA_KEYWORDS = [
