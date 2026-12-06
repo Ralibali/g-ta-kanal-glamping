@@ -1,5 +1,7 @@
 import { act, cleanup, fireEvent, render as renderPage, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
+import { renderToString } from "react-dom/server";
+import { StaticRouter } from "react-router-dom/server";
 import { Link, MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/i18n/LanguageContext";
@@ -21,6 +23,13 @@ function render(ui: ReactElement, address = "/boka") {
   return renderPage(<MemoryRouter initialEntries={[address]}>{ui}</MemoryRouter>);
 }
 
+function hydratePage(ui: ReactElement, address: string) {
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(<StaticRouter location={address.split("?")[0]}>{ui}</StaticRouter>);
+  document.body.append(container);
+  return renderPage(<MemoryRouter initialEntries={[address]}>{ui}</MemoryRouter>, { container, hydrate: true });
+}
+
 function getFrame() {
   return document.querySelector("iframe")!;
 }
@@ -38,6 +47,32 @@ describe("StayBoost website integration", () => {
     expect(screen.queryByRole("button", { name: "Visa tillgänglighet" })).not.toBeInTheDocument();
     expect(screen.getByText(/Öppna gästlänken/)).toBeInTheDocument();
     expect(container.querySelectorAll("iframe")).toHaveLength(1);
+  });
+
+  it("starts a lazy homepage calendar's readiness deadline only near the viewport", () => {
+    let reportNear: () => void;
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) {
+        reportNear = () => callback([{ isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+      }
+      observe() {}
+      disconnect() {}
+    });
+    render(<BookingWidget />, "/en");
+    expect(getFrame()).toHaveAttribute("loading", "lazy");
+    act(() => vi.advanceTimersByTime(25000));
+    expect(getFrame()).toBeVisible();
+    act(() => reportNear());
+    act(() => vi.advanceTimersByTime(20001));
+    expect(getFrame()).not.toBeVisible();
+  });
+
+  it("loads the calendar eagerly on the booking page and for direct tent links", () => {
+    for (const address of ["/de/boka", "/?talt=2", "/#boka"]) {
+      render(<BookingWidget />, address);
+      expect(getFrame()).toHaveAttribute("loading", "eager");
+      cleanup();
+    }
   });
 
   it("requires readiness from the exact StayBoost origin and the active frame", () => {
@@ -85,6 +120,13 @@ describe("StayBoost website integration", () => {
     expect(screen.getByRole("link", { name: "Buchung in einem eigenen Fenster öffnen" })).toHaveAttribute("href", "https://stayboost.se/boka/example?lang=de");
   });
 
+  it("applies the guest's tent to hydrated static HTML and its separate-window link", () => {
+    hydratePage(<BookingWidget />, "/?talt=2");
+    expect(new URL(getFrame().src).searchParams.get("unit")).toBe(tents[1].unitId);
+    const separate = screen.getByRole("link", { name: "Öppna bokningen i ett eget fönster" }) as HTMLAnchorElement;
+    expect(new URL(separate.href).searchParams.get("unit")).toBe(tents[1].unitId);
+  });
+
   it("passes the tent to deep links and changes the choice inside the same frame", () => {
     const scroll = vi.fn();
     Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scroll });
@@ -110,7 +152,8 @@ describe("StayBoost website integration", () => {
     const original = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
     Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scrollIntoView });
     try {
-      render(<BookingSection />, "/boka?payment=paid");
+      hydratePage(<BookingSection />, "/boka?payment=paid");
+      expect(getFrame()).toHaveAttribute("loading", "eager");
       const src = new URL(getFrame().getAttribute("src")!);
       expect(src.searchParams.get("payment")).toBe("paid");
       expect(src.searchParams.get("returnTo")).toBe("goglamping");

@@ -1,143 +1,47 @@
-import { bookUrl, rate, rating } from "@/data/lodging";
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import heroImg from "@/assets/glamping-sunset.jpg";
-import heroImg2 from "@/assets/glamping-night-lights.jpg";
-import heroImg3 from "@/assets/glamping-exterior-deck.jpg";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import entrance from "@/assets/img_9376.webp";
+import portrait from "@/assets/bergs-entrance-portrait.webp";
+import entranceMedium from "@/assets/bergs-entrance-800.webp";
+import { trackEvent } from "@/lib/analytics";
+import { rate, rating } from "@/data/lodging";
 import { useLang, t } from "@/i18n/LanguageContext";
 
-import sunsetMobile from "@/assets/glamping-sunset-720.webp";
-import lightsMobile from "@/assets/glamping-night-lights-720.webp";
-import deckMobile from "@/assets/glamping-exterior-deck-720.webp";
-const mobileSlides = [sunsetMobile, lightsMobile, deckMobile];
-const slides = [heroImg, heroImg2, heroImg3];
-
-const HeroSection = () => {
+export default function HeroSection() {
   const lang = useLang();
-  const [paused, setPaused] = useState(false);
-  const [current, setCurrent] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => setCurrent((c) => (c + 1) % slides.length), 6000);
-    return () => clearInterval(timer);
-  }, [paused]);
-
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <section className="relative h-dvh min-h-[600px] flex items-center justify-center overflow-hidden">
-      {slides.map((img, i) => (
-        <img
-          key={i}
-          src={img}
-          srcSet={`${mobileSlides[i]} 720w, ${img} 1080w`}
-          sizes="100vw"
-          alt={i === 0 ? "Glamping tält vid Göta kanal, Bergs Slussar i Östergötland" : ""}
-          width={1920}
-          height={1280}
-          fetchPriority={i === 0 ? "high" : "low"}
-          loading={i === 0 ? "eager" : "lazy"}
-          decoding={i === 0 ? "sync" : "async"}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms]"
-          style={{
-            opacity: i === current ? 1 : 0,
-            transform: `translateY(${scrollY * 0.3}px) scale(1.1)`,
-          }}
-        />
-      ))}
-      <div className="absolute inset-0 bg-black/50" />
-
-      <div className="relative z-10 text-center px-6 md:px-4 max-w-4xl mx-auto">
-        <motion.h1
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0 }}
-          className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.95] mb-5 md:mb-6"
-        >
-          Bergs Slussar Glamping <span className="block italic font-normal text-white/90 mt-2">
-            {t(lang, "– glampingtält vid Göta kanal", "– tents by the Göta Canal", "– Glamping am Göta-Kanal")}
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="text-white text-base md:text-xl font-sans mb-6 md:mb-8 max-w-2xl mx-auto leading-relaxed"
-        >
-          {t(lang, `Bo vid Oscars sluss, några minuters promenad från slusstrappan och cirka 15 minuter från Linköping. Från ${rate()} kr per natt för en vuxen.`,
-            `Stay at Oscars Lock, a short walk from the lock staircase and about 15 minutes from Linköping. From SEK ${rate("en")} per night for one adult.`,
-            `Wenige Gehminuten von der Schleusentreppe und etwa 15 Autominuten von Linköping. Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen.`)}
-        </motion.p>
-
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex items-center justify-center gap-1 mb-6"
-        >
-          <a href="#omdomen" className="text-white text-sm underline underline-offset-4">
-            {rating.value.toLocaleString(lang)}/5 · {rating.count} {t(lang, "gästomdömen", "guest reviews", "Gästebewertungen")}
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
-          className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center"
-        >
-          <motion.a
-            href={bookUrl(lang)}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-accent text-accent-foreground px-8 md:px-10 py-3.5 md:py-4 rounded-full text-base md:text-lg font-semibold shadow-lg"
-          >
-            {t(lang, "Boka nu", "Book now", "Jetzt buchen")}
-          </motion.a>
-          <motion.a
-            href="#talten"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="border-2 border-white/30 text-white px-8 md:px-10 py-3.5 md:py-4 rounded-full text-base md:text-lg font-semibold backdrop-blur-sm hover:bg-white/10 transition-colors"
-          >
-            {t(lang, "Se tälten", "See the tents", "Zelte ansehen")}
-          </motion.a>
-        </motion.div>
+  return <>
+    <section id="start" className="canal-hero">
+      <picture className="canal-hero-photo">
+        <source media="(max-width: 650px) and (orientation: portrait)" srcSet={portrait} width="675" height="900" />
+        <img src={entrance} srcSet={`${entranceMedium} 800w, ${entrance} 1200w`}
+          sizes="100vw" width="1200" height="900" fetchPriority="high"
+          alt={t(lang, "En upplyst träportal leder genom ängen till de tre glampingtälten i Berg.", "A lit wooden arch opens onto the meadow and the three tents in Berg.", "Ein beleuchtetes Holztor führt über die Wiese zu den drei Zelten in Berg.")} />
+      </picture>
+      <div className="canal-hero-content canal-wrap">
+        <h1>
+          <span className="sr-only">Bergs Slussar Glamping · </span>
+          {t(lang, "Somna vid", "Sleep by the", "Schlafen am")}{" "}<br />
+          {t(lang, "Göta kanal.", "Göta Canal.", "Göta-Kanal.")}
+        </h1>
+        <div className="canal-hero-intro">
+          <p>{t(lang, "Följ stigen genom ängen vid Oscars sluss. Här väntar tre tält med bäddade sängar, varsin uteplats och kanalen en kort promenad bort.",
+            "Follow the meadow path at Oscars Lock. Three tents await, each with a made-up bed, its own deck and the canal a short walk away.",
+            "Folgen Sie dem Wiesenweg an der Oscar-Schleuse. Hier stehen drei Zelte mit bezogenen Betten und eigener Terrasse. Zum Kanal sind es nur wenige Schritte.")}</p>
+          <div className="canal-hero-actions">
+            <a className="canal-book" href="#boka" onClick={() => trackEvent("Booking Started", { language: lang, product_category: "booking", source: "home_hero" })}>{t(lang, "Se lediga datum", "Check dates", "Freie Termine")} <ArrowRight size={19} aria-hidden="true" /></a>
+            <a className="canal-secondary" href="#talten">{t(lang, "Jämför tälten", "Compare tents", "Zelte vergleichen")} <ArrowDown size={16} aria-hidden="true" /></a>
+          </div>
+        </div>
       </div>
-
-      <button type="button" className="absolute bottom-4 right-4 z-10 min-h-11 rounded-full bg-black/60 px-4 text-sm text-white" onClick={() => setPaused(!paused)}>{paused ? t(lang, "Spela bildspel", "Play slideshow", "Diashow starten") : t(lang, "Pausa bildspel", "Pause slideshow", "Diashow pausieren")}</button>
-      {/* Slide indicators */}
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2.5" role="tablist" aria-label={lang === "en" ? "Hero image slides" : "Bildspel"}>
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            role="tab"
-            aria-selected={i === current}
-            aria-label={lang === "en" ? `Go to slide ${i + 1}` : `Gå till bild ${i + 1}`}
-            className={`h-1 rounded-full transition-all duration-500 ${i === current ? "w-8 bg-white/80" : "w-3 bg-white/30"}`}
-          />
-        ))}
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ChevronDown className="text-white/50" size={28} />
-      </motion.div>
     </section>
-  );
-};
-
-export default HeroSection;
+    <div className="canal-wrap">
+      <dl className="canal-facts">
+        <div><dt>{t(lang, "En vuxen per natt", "One adult per night", "Eine Person pro Nacht")}</dt>
+          <dd><a href="#boka">{t(lang, "Från", "From", "Ab")} {rate(lang)} {lang === "sv" ? "kr" : "SEK"}</a></dd></div>
+        <div><dt>{rating.count} {t(lang, "gästomdömen", "guest reviews", "Gästebewertungen")}</dt>
+          <dd><a href="#omdomen">{rating.value.toLocaleString(lang)} / 5</a></dd></div>
+        <div><dt>{t(lang, "Med bil från Linköping", "Drive from Linköping", "Mit dem Auto ab Linköping")}</dt>
+          <dd><a href="#kontakt">{t(lang, "Ca 15 min", "About 15 min", "Ca. 15 Min.")}</a></dd></div>
+      </dl>
+    </div>
+  </>;
+}

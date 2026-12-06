@@ -1,189 +1,79 @@
-import { languageUrl } from "@/data/lodging";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Menu, X, Leaf } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useLang, type Lang } from "@/i18n/LanguageContext";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { bookUrl, homeUrl, languageUrl } from "@/data/lodging";
+import { useLang, t, type Lang } from "@/i18n/LanguageContext";
 
-const Navbar = ({ solid = false }: { solid?: boolean }) => {
+export default function Navbar({ solid = false }: { solid?: boolean }) {
   const lang = useLang();
   const { pathname } = useLocation();
-  const [pastTop, setScrolled] = useState(false);
-  const scrolled = solid || pastTop;
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const homePath = lang === "en" ? "/en" : lang === "de" ? "/de" : "/";
-  const bookingPath = lang === "en" ? "/en/boka" : lang === "de" ? "/de/boka" : "/boka";
-  const sectionHref = (section: string) => `${homePath}#${section}`;
-
-  const navLinks = lang === "de"
-    ? [
-        { label: "Über uns", href: sectionHref("om-oss") },
-        { label: "Zelte", href: sectionHref("talten") },
-        { label: "Aktivitäten", href: sectionHref("aktiviteter") },
-        { label: "Anfahrt", href: sectionHref("kontakt") },
-      ]
-    : lang === "en"
-    ? [
-        { label: "About", href: sectionHref("om-oss") },
-        { label: "Tents", href: sectionHref("talten") },
-        { label: "Activities", href: sectionHref("aktiviteter") },
-        { label: "Find us", href: sectionHref("kontakt") },
-      ]
-    : [
-        { label: "Om oss", href: sectionHref("om-oss") },
-        { label: "Tälten", href: sectionHref("talten") },
-        { label: "Aktiviteter", href: sectionHref("aktiviteter") },
-        { label: "Hitta hit", href: sectionHref("kontakt") },
-      ];
-
-
+  const [pastTop, setPastTop] = useState(false);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const home = homeUrl(lang);
+  const booking = pathname === home ? "#boka" : bookUrl(lang);
+  const links = [
+    [t(lang, "Tälten", "The tents", "Die Zelte"), home + "#talten"],
+    [t(lang, "Om platsen", "The setting", "Der Ort"), home + "#om-oss"],
+    [t(lang, "Att göra", "Things to do", "Aktivitäten"), home + "#aktiviteter"],
+    [t(lang, "Hitta hit", "Find us", "Anfahrt"), home + "#kontakt"],
+  ];
+  const contact = (lang === "sv" ? "" : "/" + lang) + "/kontakt";
+  const book = t(lang, "Boka", "Book", "Buchen");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (solid) return;
+    const update = () => setPastTop(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [solid]);
 
-  const pickLang = (target: Lang) => {
-    try { localStorage.setItem("lang-choice", target); } catch { /* URL works without storage. */ }
-    setMenuOpen(false);
-  };
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
 
-  const LANGS: Lang[] = ["sv", "en", "de"];
-  const contactLabel = lang === "en" ? "Contact us" : lang === "de" ? "Kontakt" : "Kontakta oss";
-  const bookLabel = lang === "en" ? "Book now" : lang === "de" ? "Jetzt buchen" : "Boka nu";
+  const languages = <div className="canal-languages" role="group" aria-label={t(lang, "Språk", "Language", "Sprache")}>
+    {(["sv", "en", "de"] as Lang[]).map(target =>
+      <a key={target} href={languageUrl(pathname, target)} hrefLang={target} lang={target}
+        aria-label={{ sv: "SV – Svenska", en: "EN – English", de: "DE – Deutsch" }[target]}
+        aria-current={lang === target ? "page" : undefined}
+        onClick={() => {
+          try { localStorage.setItem("lang-choice", target); } catch { /* The URL still selects the language. */ }
+          setOpen(false);
+        }}>{target.toUpperCase()}</a>
+    )}
+  </div>;
 
-  return (
-    <nav
-      aria-label={lang === "en" ? "Main navigation" : "Huvudmeny"}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-md border-b border-border/50 shadow-sm py-3"
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="container flex items-center justify-between">
-        <Link to={homePath} aria-label={lang === "en" ? "Go to the homepage" : "Gå till startsidan"} className="flex items-center gap-2">
-          <Leaf className={`${scrolled ? "text-primary" : "text-white"} transition-colors`} size={20} aria-hidden="true" />
-          <span className={`font-serif text-xl font-bold tracking-tight ${scrolled ? "text-foreground" : "text-white"} transition-colors`}>
-            Bergs Slussar Glamping
-          </span>
-        </Link>
-
-        <div className="hidden lg:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`text-sm font-medium transition-all hover:opacity-80 ${
-                scrolled ? "text-foreground" : "text-white/90"
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
-          <div
-            role="group"
-            aria-label="Language"
-            className={`inline-flex items-center gap-0.5 rounded-full border px-1 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
-              scrolled ? "border-border text-foreground" : "border-white/30 text-white/90"
-            }`}
-          >
-            {LANGS.map((l) => (
-              <a key={l} href={languageUrl(pathname, l)} hrefLang={l}
-                onClick={() => pickLang(l)} aria-current={lang === l ? "page" : undefined}
-                className={`px-2 py-0.5 rounded-full transition-colors ${
-                  lang === l
-                    ? scrolled ? "bg-primary text-primary-foreground" : "bg-white text-primary"
-                    : "opacity-70 hover:opacity-100"
-                }`}
-              >{l}</a>
-            ))}
-          </div>
-          <a href={(lang === "sv" ? "" : "/" + lang) + "/kontakt"}
-            className={`text-sm font-medium transition-all hover:opacity-80 ${
-              scrolled ? "text-foreground" : "text-white/90"
-            }`}
-          >
-            {contactLabel}
-          </a>
-          <motion.a
-            href={bookingPath}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-accent text-accent-foreground px-6 py-2.5 rounded-full text-sm font-semibold shadow-sm"
-          >
-            {bookLabel}
-          </motion.a>
-        </div>
-
-        <div className="flex lg:hidden items-center gap-3">
-          <div
-            role="group"
-            aria-label="Language"
-            className={`inline-flex items-center gap-0.5 rounded-full border px-1 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-              scrolled ? "border-border text-foreground" : "border-white/30 text-white"
-            }`}
-          >
-            {LANGS.map((l) => (
-              <a key={l} href={languageUrl(pathname, l)} hrefLang={l}
-                onClick={() => pickLang(l)} aria-current={lang === l ? "page" : undefined}
-                className={`px-1.5 py-0.5 rounded-full transition-colors ${
-                  lang === l
-                    ? scrolled ? "bg-primary text-primary-foreground" : "bg-white text-primary"
-                    : "opacity-70"
-                }`}
-              >{l}</a>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            className={`p-2 ${scrolled ? "text-foreground" : "text-white"}`}
-            aria-label={menuOpen ? (lang === "en" ? "Close menu" : lang === "de" ? "Menü schließen" : "Stäng meny") : (lang === "en" ? "Open menu" : lang === "de" ? "Menü öffnen" : "Öppna meny")}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-          >
-            {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-          </button>
-        </div>
+  return <nav className={`canal-nav ${solid || pastTop || open ? "canal-nav-solid" : ""}`} aria-label={t(lang, "Huvudmeny", "Main navigation", "Hauptnavigation")}>
+    <div className="canal-wrap canal-nav-inner">
+      <a className="canal-brand" href={home} aria-label="Bergs Slussar Glamping" onClick={() => setOpen(false)}>
+        Bergs Slussar <span>Glamping</span>
+      </a>
+      <div className="canal-nav-desktop">
+        {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+        {languages}
       </div>
-
-      {menuOpen && (
-        <motion.div
-          id="mobile-navigation"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
-          className="lg:hidden bg-white/98 backdrop-blur-md border-t border-border"
-        >
-          <div className="container py-6 flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-foreground text-lg font-medium py-2 border-b border-border/50"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a href={(lang === "sv" ? "" : "/" + lang) + "/kontakt"} className="text-foreground text-lg font-medium py-2 border-b border-border/50 text-left">{contactLabel}</a>
-            <a
-              href={bookingPath}
-              onClick={() => setMenuOpen(false)}
-              className="bg-accent text-accent-foreground px-5 py-3.5 rounded-full text-center font-semibold mt-2"
-            >
-              {bookLabel}
-            </a>
-          </div>
-        </motion.div>
-      )}
-    </nav>
-  );
-};
-
-export default Navbar;
+      <div className="canal-nav-actions">
+        <a className="canal-nav-book" href={booking} onClick={() => setOpen(false)}>{book} <ArrowRight size={15} aria-hidden="true" /></a>
+        <button ref={button} className="canal-menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation"
+          aria-label={open ? t(lang, "Stäng meny", "Close menu", "Menü schließen") : t(lang, "Öppna meny", "Open menu", "Menü öffnen")} onClick={() => setOpen(!open)}>
+          {open ? <X size={23} /> : <Menu size={23} />}
+        </button>
+      </div>
+    </div>
+    {open && <div id="mobile-navigation" className="canal-mobile-links canal-wrap">
+      {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+      <a href={contact}>{t(lang, "Kontakta oss", "Contact us", "Kontakt")}</a>
+      {languages}
+    </div>}
+  </nav>;
+}

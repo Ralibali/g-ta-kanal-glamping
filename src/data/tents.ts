@@ -1,6 +1,6 @@
-import sjobrisPhoto from "@/assets/glamping-interior-cozy.jpg";
-import naturkarnanPhoto from "@/assets/glamping-interior-wide.jpg";
-import lugnetsPhoto from "@/assets/glamping-interior-beds.jpg";
+import sjobrisPhoto from "@/assets/glamping-interior-cozy-640.webp";
+import naturkarnanPhoto from "@/assets/glamping-interior-wide-640.webp";
+import lugnetsPhoto from "@/assets/glamping-interior-beds-640.webp";
 
 export const tents = [
   {

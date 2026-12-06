@@ -1,0 +1,90 @@
+.canal-tents {
+  padding-block: clamp(3.25rem, 7vw, 7rem);
+  scroll-margin-top: 5rem;
+  color: var(--canal-ink, #413e32);
+}
+
+.canal-tents-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.canal-tents-heading h2 {
+  margin: 0 0 0.65rem;
+  font: inherit;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+
+.canal-tents-heading p { max-width: 35rem; }
+
+.canal-tents-filter {
+  display: inline-flex;
+  border: 1px solid var(--canal-rule, #aaa79b);
+}
+
+.canal-tents-filter button {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+.canal-tents-filter button[aria-pressed="true"] {
+  background: var(--canal-ink, #413e32);
+  color: var(--canal-paper, #f6f1e9);
+}
+
+.canal-tents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.875rem, 2vw, 1.5625rem);
+}
+
+.canal-tent-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--canal-rule, #aaa79b);
+}
+.canal-tent-photo { overflow: hidden; aspect-ratio: 4/3; }
+.canal-tent-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease-out; }
+.canal-tent-card:is(:hover, :focus-within) img { transform: scale(1.03); }
+
+.canal-tent-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  font-size: 0.9375rem;
+}
+
+.canal-tent-capacity { font-size: 0.8125rem; }
+.canal-tent-body h3 {
+  margin: 0.5rem 0 0.375rem;
+  font: inherit;
+  font-size: clamp(1.45rem, 2.6vw, 2.6rem);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+.canal-tent-dates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-weight: 600;
+}
+.canal-tent-dates::after { content: ""; position: absolute; inset: 0; }
+.canal-tent-card:is(:hover, :focus-within) .canal-tent-dates { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 719px) {
+  .canal-tents-grid { grid-template-columns: 1fr; }
+  .canal-tent-body h3 { font-size: 2rem; }
+}

@@ -2,6 +2,7 @@ import { tents } from "@/data/tents";
 import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { useHydrated } from "@/hooks/useHydrated";
 import { useLang, t } from "@/i18n/LanguageContext";
 import { trackBookingStep } from "@/lib/analytics";
 import {
@@ -38,13 +39,17 @@ function StayboostFrame({ slug }: { slug: string }) {
   // Stripe sends the guest back with `payment=paid` or `payment=cancelled`; a
   // paid booking is shown in the frame.
   const location = useLocation();
+  const clientParameters = useHydrated();
   const search = new URLSearchParams(location.search);
   const payment = search.get("payment");
   const preferred = tents.find(tent => String(tent.number) === search.get("talt"))?.unitId;
   // Keep the frame mounted when another tent is picked so its dates and party survive.
   const initialUnit = useRef(preferred);
   const calendar = useRef<HTMLDivElement>(null);
-  const paid = payment === "paid";
+  const paid = clientParameters && payment === "paid";
+  const bookingLink = location.pathname.endsWith("/boka") || (clientParameters && (
+    payment !== null || preferred !== undefined || location.hash === "#boka" || location.hash === "#bokningskalender"
+  ));
   const frame = useRef<HTMLIFrameElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
@@ -57,7 +62,24 @@ function StayboostFrame({ slug }: { slug: string }) {
     setStatus("loading");
     setHeight(INITIAL_FRAME_HEIGHT);
     setBar(null);
-    const timeout = window.setTimeout(() => setStatus("error"), 20000);
+    let waiting = true;
+    let timeout: number | undefined;
+    let observer: IntersectionObserver | undefined;
+    const startTimeout = () => {
+      if (!waiting || timeout !== undefined) return;
+      observer?.disconnect();
+      timeout = window.setTimeout(() => setStatus("error"), 20000);
+    };
+    // A lazy iframe far down the homepage may not load until the guest scrolls.
+    // Start its readiness deadline when they approach it or open a direct link.
+    if (frame.current?.getAttribute("loading") === "lazy" && window.IntersectionObserver) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) startTimeout();
+      }, { rootMargin: "600px 0px" });
+      observer.observe(frame.current);
+    } else {
+      startTimeout();
+    }
     let viewportRequest = 0;
     const sendViewport = () => {
       viewportRequest = 0;
@@ -76,6 +98,8 @@ function StayboostFrame({ slug }: { slug: string }) {
       const data = event.data;
       if (!data || typeof data !== "object") return;
       if (data.type === "stayboost:ready" || data.type === "stayboost:error") {
+        waiting = false;
+        observer?.disconnect();
         window.clearTimeout(timeout);
         setStatus(data.type === "stayboost:ready" ? "ready" : "error");
         scheduleViewport();
@@ -109,6 +133,8 @@ function StayboostFrame({ slug }: { slug: string }) {
     window.addEventListener("scroll", scheduleViewport, { passive: true });
     window.addEventListener("resize", scheduleViewport);
     return () => {
+      waiting = false;
+      observer?.disconnect();
       window.clearTimeout(timeout);
       if (viewportRequest) window.cancelAnimationFrame(viewportRequest);
       window.removeEventListener("message", receive);
@@ -137,14 +163,15 @@ function StayboostFrame({ slug }: { slug: string }) {
   return <div id="bokningskalender" ref={calendar} className="scroll-mt-20 rounded-2xl border border-[#d9d9cc] bg-[#f3f0e8] text-[#173d2e]">
     <div aria-live="polite">
       {status === "loading" && <p role="status" className="p-4 text-center text-muted-foreground">{t(lang, "Laddar bokningen…", "Loading booking…", "Buchung wird geladen…")}</p>}
-      {status === "error" && <><BookingHelp /><div className="pb-4 text-center"><button type="button" onClick={() => setAttempt(value => value + 1)} className="underline text-foreground">{t(lang, "Försök igen", "Try again", "Erneut versuchen")}</button></div></>}
+      {status === "error" && <><BookingHelp /><div className="pb-4 text-center"><button type="button" onClick={() => { initialUnit.current = preferred; setAttempt(value => value + 1); }} className="underline text-foreground">{t(lang, "Försök igen", "Try again", "Erneut versuchen")}</button></div></>}
     </div>
     <iframe
       key={`${slug}-${lang}-${paid}-${attempt}`}
       ref={frame}
-      src={stayboostBookingUrl(slug, lang, true, paid ? "paid" : undefined, initialUnit.current)}
+      src={stayboostBookingUrl(slug, lang, true, paid ? "paid" : undefined, clientParameters ? initialUnit.current : undefined)}
       title={t(lang, "Boka Bergs Slussar Glamping", "Book Bergs Slussar Glamping", "Bergs Slussar Glamping buchen")}
-      className="block w-full rounded-t-2xl border-0"
+      className={`${status === "error" ? "hidden" : "block"} w-full rounded-t-2xl border-0`}
+      loading={bookingLink ? "eager" : "lazy"}
       style={{ height }}
       hidden={status === "error"}
       referrerPolicy="strict-origin-when-cross-origin"
@@ -152,7 +179,7 @@ function StayboostFrame({ slug }: { slug: string }) {
       allow="clipboard-write"
       onError={() => setStatus("error")}
     />
-    <p className="border-t border-[#d9d9cc] px-4 py-2 text-center text-sm"><a href={stayboostBookingUrl(slug, lang, false, undefined, preferred)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><ExternalLink size={14} aria-hidden="true" />{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>
+    <p className="border-t border-[#d9d9cc] px-4 py-2 text-center text-sm"><a href={stayboostBookingUrl(slug, lang, false, undefined, clientParameters ? preferred : undefined)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><ExternalLink size={14} aria-hidden="true" />{t(lang, "Öppna bokningen i ett eget fönster", "Open booking in a separate window", "Buchung in einem eigenen Fenster öffnen")}</a></p>
     {status === "ready" && bar && frameInView && (
       <div
         role="region"

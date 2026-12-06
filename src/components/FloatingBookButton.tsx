@@ -1,53 +1,26 @@
-import { useLang } from "@/i18n/LanguageContext";
 import { MessageCircle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { t, useLang } from "@/i18n/LanguageContext";
 import { trackEvent } from "@/lib/analytics";
 
-const openChat = (lang: string) => {
-  trackEvent("Contact Click", {
-    product_category: "contact",
-    source: "floating_button",
-    language: lang,
-  });
-  window.dispatchEvent(new CustomEvent("open-chat"));
-};
-
-/** On a phone the button would cover booking fields, so it steps aside while the form is on screen. */
-function coversBookingForm(): boolean {
-  if (window.innerWidth >= 768) return false;
-  const booking = document.getElementById("boka");
-  if (!booking) return false;
-  const rect = booking.getBoundingClientRect();
-  return rect.top < window.innerHeight && rect.bottom > 0;
-}
-
-const FloatingBookButton = () => {
+export default function FloatingBookButton({ compact = false }: { compact?: boolean }) {
   const lang = useLang();
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    const update = () => setHidden(coversBookingForm());
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  if (hidden) return null;
+  const label = t(lang, "Kontakta oss", "Contact us", "Kontakt aufnehmen");
+  const openChat = () => {
+    trackEvent("Contact Click", { product_category: "contact", source: "floating_button", language: lang });
+    window.dispatchEvent(new CustomEvent("open-chat"));
+  };
 
   return (
     <button
-      onClick={() => openChat(lang)}
-      aria-label={lang === "en" ? "Contact us" : "Kontakta oss"}
-      className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-[60] inline-flex items-center gap-2 bg-card/95 backdrop-blur border border-border text-foreground text-sm font-medium px-4 py-2.5 rounded-full shadow-lg hover:bg-card transition-colors"
+      type="button"
+      onClick={openChat}
+      aria-label={label}
+      className={compact
+        ? "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-current/30"
+        : "fixed bottom-6 right-6 z-40 hidden min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground shadow-md md:inline-flex"}
     >
-      <MessageCircle size={16} className="text-primary" />
-      {lang === "en" ? "Contact us" : "Kontakta oss"}
+      <MessageCircle size={18} aria-hidden="true" />
+      {!compact && label}
     </button>
   );
-};
-
-export default FloatingBookButton;
+}
