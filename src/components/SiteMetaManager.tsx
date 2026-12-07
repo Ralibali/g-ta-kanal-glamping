@@ -8,6 +8,10 @@ export function JsonLd({ data }: { data: object }) {
   }} />;
 }
 
+export function GuestLanguageHead({ lang, title }: { lang: string; title: string }) {
+  return <Helmet><html lang={lang} /><title>{title} | {brand}</title></Helmet>;
+}
+
 export function PrivateHead() {
   return <Helmet><title>Gästsida | {brand}</title><meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" /></Helmet>;

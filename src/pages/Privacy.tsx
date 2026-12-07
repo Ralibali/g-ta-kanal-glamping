@@ -4,10 +4,10 @@ import { Link } from 'react-router-dom';
 import Footer from '@/components/Footer';
 
 export default function Privacy() {
-  return <main className="min-h-screen bg-background text-foreground">
+  return <div className="canal-reading min-h-screen">
     <div className="h-16"><Navbar solid /></div>
       <PageHead title="Integritet och cookies" description="Så behandlar Bergs Slussar Glamping uppgifter om bokningar, kontakt och besöksstatistik. Här hittar du kontaktuppgifter och dina val för cookies." />
-    <article className="container max-w-3xl space-y-5 py-16">
+    <main id="main-content" tabIndex={-1} className="container max-w-3xl space-y-5 py-16">
       <Link to="/" className="underline">Till startsidan</Link>
       <h1 className="text-3xl font-serif">Integritet och cookies</h1>
       <p>Information för Bergs Slussar Glamping / Go Glamping Sweden. Uppdaterad 1 oktober 2026.</p>
@@ -27,7 +27,7 @@ export default function Privacy() {
       <p>Du kan begära tillgång, rättelse, radering, begränsning och dataportabilitet när reglerna gäller samt invända mot behandling och återkalla samtycke. Radering kan begränsas av lagkrav. Kontakta adressen ovan; vi kontrollerar identiteten innan privata uppgifter lämnas ut. Du kan klaga hos <a className="underline" href="https://www.imy.se/privatperson/dataskydd/dina-rattigheter/" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>.</p>
       <h2 className="text-xl font-semibold">Om din personliga gästlänk</h2>
       <p>Länken i meddelandet inför ankomst leder till uppgifter om din egen vistelse. Behåll meddelandet inom resesällskapet. Om du behöver hjälp med länken kan du använda kontaktuppgifterna ovan och uppge vistelsedatum. Du kan också skriva direkt till värden för att få hjälp att hitta den information du söker.</p>
-    </article>
+    </main>
     <Footer />
-  </main>;
+  </div>;
 }

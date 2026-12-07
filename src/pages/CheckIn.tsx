@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { GuestLanguageHead } from "@/components/SiteMetaManager";
+import { homeUrl } from "@/data/lodging";
+import { languageNames } from "@/i18n/LanguageContext";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle, KeyRound, ShieldCheck, ArrowLeft, MapPin, AlertCircle, MessageSquare, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -173,6 +176,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
   const [submitting, setSubmitting] = useState(false);
   const [tentIds, setTentIds] = useState<TentId[]>([]);
   const [lang, setLang] = useState<Lang>(initialLang);
+  const preferredLang = useRef<Lang | null>(initialLang === "sv" ? null : initialLang);
   const [termsAccepted, setTermsAccepted] = useState<boolean[]>([]);
 
   const t = T[lang];
@@ -207,8 +211,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
       const row = Array.isArray(data) ? data[0] : null;
       if (row && VALID_TENT_IDS.includes(row.tent_id as TentId)) {
         const dbLang: Lang = row.lang === "de" ? "de" : row.lang === "en" ? "en" : "sv";
-        // Respektera användarens valda språk om det skiljer sig
-        matchedBooking = { tentId: row.tent_id as TentId, lang: lang !== "sv" ? lang : dbLang };
+        matchedBooking = { tentId: row.tent_id as TentId, lang: dbLang };
       }
     }
 
@@ -222,7 +225,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
       const row = Array.isArray(data) ? data[0] : null;
       if (row && VALID_TENT_IDS.includes(row.tent_id as TentId)) {
         const dbLang: Lang = row.lang === "de" ? "de" : row.lang === "en" ? "en" : "sv";
-        matchedBooking = { tentId: row.tent_id as TentId, lang: lang !== "sv" ? lang : dbLang };
+        matchedBooking = { tentId: row.tent_id as TentId, lang: dbLang };
         resolvedBookingNumber = row.booking_number ?? trimmedUpper;
       }
     }
@@ -256,8 +259,9 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
       console.error("Failed to fetch all tents for booking", err);
     }
     setTentIds(allTents);
-    setLang(matchedBooking.lang);
-    setTermsAccepted(TERMS[matchedBooking.lang].map(() => false));
+    const nextLang = preferredLang.current ?? matchedBooking.lang;
+    setLang(nextLang);
+    setTermsAccepted(TERMS[nextLang].map(() => false));
     setError("");
     setStep("terms");
   };
@@ -300,7 +304,8 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
   };
 
   return (
-    <div className="min-h-screen bg-primary flex items-center justify-center px-4 py-12">
+    <div lang={lang} className="min-h-screen bg-primary flex items-center justify-center px-4 py-12">
+      <GuestLanguageHead lang={lang} title={t.digitalCheckin} />
       <div className="w-full max-w-md">
         {/* Language switcher */}
         <div className="flex justify-end mb-4">
@@ -309,8 +314,9 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
               <button
                 key={l}
                 type="button"
-                onClick={() => setLang(l)}
-                className={`px-3 py-1.5 rounded-full uppercase tracking-wider transition-colors ${
+                onClick={() => { preferredLang.current = l; setLang(l); }}
+                lang={l} aria-label={languageNames[l]}
+                className={`min-h-11 min-w-11 px-3 rounded-full uppercase tracking-wider transition-colors ${
                   lang === l
                     ? "bg-accent text-accent-foreground"
                     : "text-primary-foreground/60 hover:text-primary-foreground"
@@ -325,7 +331,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
 
         {/* Header */}
         <div className="text-center mb-10">
-          <a href="/" className="inline-flex items-center gap-2 text-primary-foreground/50 hover:text-primary-foreground/80 text-sm mb-6 transition-colors">
+          <a href={homeUrl(lang)} className="inline-flex items-center gap-2 text-primary-foreground/50 hover:text-primary-foreground/80 text-sm mb-6 transition-colors">
             <ArrowLeft size={14} />
             {t.backToHome}
           </a>
@@ -452,34 +458,16 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
                   key={i}
                   className="flex items-start gap-3 cursor-pointer group"
                 >
-                  <div className="pt-0.5">
-                    <div
-                      className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
-                        termsAccepted[i]
-                          ? "bg-accent border-accent"
-                          : "border-border group-hover:border-accent/50"
-                      }`}
-                      onClick={() => {
-                        const updated = [...termsAccepted];
-                        updated[i] = !updated[i];
-                        setTermsAccepted(updated);
-                      }}
-                    >
-                      {termsAccepted[i] && (
-                        <CheckCircle size={14} className="text-accent-foreground" />
-                      )}
-                    </div>
-                  </div>
-                  <span
-                    className="text-sm text-foreground leading-relaxed"
-                    onClick={() => {
-                      const updated = [...termsAccepted];
-                      updated[i] = !updated[i];
-                      setTermsAccepted(updated);
+                  <input
+                    type="checkbox"
+                    checked={termsAccepted[i] ?? false}
+                    onChange={(event) => {
+                      const checked = event.currentTarget.checked;
+                      setTermsAccepted(previous => previous.map((item, index) => index === i ? checked : item));
                     }}
-                  >
-                    {term}
-                  </span>
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+                  />
+                  <span className="text-sm text-foreground leading-relaxed">{term}</span>
                 </label>
               ))}
             </div>

@@ -4,6 +4,8 @@ export type Lang = "sv" | "en" | "de";
 
 const LanguageContext = createContext<Lang>("sv");
 
+export const languageNames = { sv: "Svenska", en: "English", de: "Deutsch" } as const;
+
 export const LanguageProvider = LanguageContext.Provider;
 
 export const useLang = () => useContext(LanguageContext);

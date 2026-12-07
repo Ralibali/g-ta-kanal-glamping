@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import { GuestLanguageHead } from "@/components/SiteMetaManager";
+import { LanguageProvider, languageNames, t as translate, type Lang } from "@/i18n/LanguageContext";
+import { useSearchParams } from "react-router-dom";
+import { useState } from "react";
 
 import { Waves, ShieldCheck, Clock, Lock, CheckCircle2, Zap, AlertTriangle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,21 +10,19 @@ import heroImg from "@/assets/sup-canal.jpg";
 
 const SWISH = "1230628289";
 
-type Lang = "sv" | "en";
+
 
 export default function Sup() {
-  const [lang, setLang] = useState<Lang>("sv");
+  const [search, setSearch] = useSearchParams();
+  const requested = search.get("lang");
+  const lang: Lang = requested === "en" || requested === "de" ? requested : "sv";
+  const setLang = (value: Lang) => setSearch(previous => {
+    const next = new URLSearchParams(previous);
+    next.set("lang", value);
+    return next;
+  }, { replace: true });
   const [qty, setQty] = useState<1 | 2>(1);
 
-
-  useEffect(() => {
-    const meta = document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex, nofollow";
-    document.head.appendChild(meta);
-    document.title = lang === "sv" ? "SUPa på kanalen · Go Glamping Sweden" : "Paddle the canal · Go Glamping Sweden";
-    return () => { document.head.removeChild(meta); };
-  }, [lang]);
 
   const amount = qty * 100;
 
@@ -51,7 +52,7 @@ export default function Sup() {
     r4: "Skölj av SUP:en innan ni låser tillbaka den.",
     r5: "Skador eller borttappad utrustning ersätts av hyrestagaren.",
     safety: "Paddla aldrig ensam i sluss eller nära slussportar.",
-  } : {
+  } : lang === "en" ? {
     sub: "SUP · Bergs Slussar",
     h1: "Paddle the canal",
     intro: "Glide out onto Göta Kanal. A full 24 hours on the water — life vest included.",
@@ -77,6 +78,32 @@ export default function Sup() {
     r4: "Rinse the SUP before locking it back.",
     r5: "Damage or lost gear is covered by the renter.",
     safety: "Never paddle alone inside or near the lock gates.",
+  } : {
+    sub: "SUP · Bergs Slussar",
+    h1: "Mit dem SUP auf den Kanal",
+    intro: "Entdecken Sie den Göta-Kanal auf dem Wasser. Die Miete gilt für 24 Stunden, die Schwimmweste ist inbegriffen.",
+    badge1: "Zwei Boards verfügbar",
+    badge2: "Zugang vom Gastgeber",
+    badge3: "Mit Swish bezahlen",
+    choose: "Anzahl auswählen",
+    one: "1 Board",
+    two: "2 Boards",
+    perOne: "100 SEK / 24 Std.",
+    perTwo: "200 SEK / 24 Std.",
+    popular: "Häufig gewählt",
+    incl1: "Schwimmweste",
+    incl2: "Paddel inklusive",
+    incl3: "24 Stunden",
+    payCta: "Mit Swish bezahlen",
+    paySub: "Der Gastgeber bestätigt die Zahlung",
+    codeLabel: "Code für das Vorhängeschloss",
+    rulesTitle: "Gut zu wissen vor dem Paddeln",
+    r1: "Die Mietzeit beträgt 24 Stunden ab dem Aufschließen.",
+    r2: "Tragen Sie auf dem Wasser stets eine Schwimmweste.",
+    r3: "Eine erwachsene Person trägt die Verantwortung. Kinder paddeln unter der Verantwortung ihrer Eltern.",
+    r4: "Spülen Sie das Board ab, bevor Sie es wieder anschließen.",
+    r5: "Für Schäden oder verlorene Ausrüstung haftet die mietende Person.",
+    safety: "Paddeln Sie niemals allein in einer Schleuse oder in der Nähe der Schleusentore.",
   };
 
   const handlePay = async () => {
@@ -99,7 +126,8 @@ export default function Sup() {
   };
 
   return (
-    <div className="min-h-screen bg-[hsl(var(--background))] pb-28">
+    <div lang={lang} className="min-h-screen bg-[hsl(var(--background))] pb-28">
+      <GuestLanguageHead lang={lang} title={t.h1} />
       {/* Hero */}
       <header className="relative h-[58vh] min-h-[420px] max-h-[560px] overflow-hidden">
         <img src={heroImg} alt="" width={1536} height={1024} className="absolute inset-0 w-full h-full object-cover" />
@@ -110,11 +138,12 @@ export default function Sup() {
             <Waves className="h-3 w-3" /> {t.sub}
           </span>
           <div className="flex gap-1">
-            {(["sv", "en"] as const).map((l) => (
+            {(["sv", "en", "de"] as const).map((l) => (
               <button
                 key={l}
+                type="button" lang={l} aria-label={languageNames[l]} aria-pressed={lang === l}
                 onClick={() => setLang(l)}
-                className={`text-[11px] px-2.5 py-1 rounded-full border backdrop-blur-md transition-colors ${lang === l ? "bg-white/25 border-white/50 text-white" : "border-white/25 text-white/80 hover:bg-white/10"}`}
+                className={`min-h-11 min-w-11 text-[11px] px-2 rounded-full border backdrop-blur-md transition-colors ${lang === l ? "bg-white/25 border-white/50 text-white" : "border-white/25 text-white/80 hover:bg-white/10"}`}
               >{l.toUpperCase()}</button>
             ))}
           </div>
@@ -178,7 +207,7 @@ export default function Sup() {
 
         <section id="lock-code-block" className="rounded-3xl border bg-card p-5">
           <h2 className="flex items-center gap-2 font-serif text-lg"><Lock size={18} />{t.codeLabel}</h2>
-          <p className="mt-2">{lang === "sv" ? "Kontakta värden för att kontrollera att en bräda är ledig innan du betalar. Du får låskoden av värden när Swish-betalningen har bekräftats." : "Contact the host to check that a board is available before paying. The host gives you the lock code once your Swish payment is confirmed."}</p>
+          <p className="mt-2">{translate(lang, "Kontakta värden för att kontrollera att en bräda är ledig innan du betalar. Du får låskoden av värden när Swish-betalningen har bekräftats.", "Contact the host to check that a board is available before paying. The host gives you the lock code once your Swish payment is confirmed.", "Fragen Sie vor der Zahlung beim Gastgeber nach, ob ein Board frei ist. Sobald die Swish-Zahlung bestätigt wurde, erhalten Sie den Schlosscode vom Gastgeber.")}</p>
           <a className="underline" href="mailto:info@auroramedia.se">info@auroramedia.se</a>
         </section>
 
@@ -219,7 +248,7 @@ export default function Sup() {
         </div>
       </div>
 
-      <ChatWidget />
+      <LanguageProvider value={lang}><ChatWidget /></LanguageProvider>
     </div>
   );
 }

@@ -13,7 +13,7 @@ const GlampingGotaKanal = () => {
   return (
     <LanguageProvider value="sv">
       <PageHead title="Glamping vid Göta kanal" description="Bo vid kanalen i Berg. Sov i ett uppvärmt tält med bäddad säng och upptäck dragvägen, gästhamnen och slusstrappan till fots." /><Navbar solid />
-      <main className="pt-24">
+      <main id="main-content" tabIndex={-1} className="canal-reading pt-24">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
