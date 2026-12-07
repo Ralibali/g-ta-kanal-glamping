@@ -61,11 +61,14 @@ const GlampingGotaKanal = () => {
             <LandingPhotos />
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Göta kanals historia och Bergs Slussar</h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Göta kanal, ofta kallad "Sveriges blå band", invigdes 1832 efter över 20 års byggtid. Kanalen sträcker sig 190 km genom Sverige och förbinder Göteborg med Östersjön. Bergs Slussar är en av kanalens mest spektakulära platser – här finns en slusstrappa med hela sju slussar som lyfter båtarna 18,8 meter. Det är den längsta sammanhängande slusstappan i hela kanalsystemet, och varje sommar lockar den tusentals besökare som vill se båtarna passera genom de handmanövrerade slussarna.
+              Göta kanal går från Sjötorp vid Vänern till Mem vid Östersjön. Berg ligger på den östra delen av kanalen, där båtarna passerar mellan sjön Roxen och gästhamnen. De sju slussarna i Carl Johans slusstrappa tar tillsammans upp en höjdskillnad på 18,8 meter. Gå från hamnen ner mot sjön så följer du hela trappan till fots.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Att bo här innebär att du lever mitt i kanalens puls. Under dagen kan du sitta på din tältveranda och se segelbåtar, turistbåtar och kanoter passera. På kvällen njuter du av solnedgången över det stilla kanalvattnet. Läs mer om Göta kanal och dess aktiviteter på{" "}
-              <a href="https://www.gotakanal.se" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">gotakanal.se</a>.
+              Våra tält står vid Oscars slussar, en dubbelsluss väster om gästhamnen. Här kan du se en båt passera nära tältet eller följa den längs dragvägen bort till slusstrappan. Hos Göta kanalbolaget kan du läsa mer om{" "}
+              <a href="https://www.gotakanal.se/sv/se-gora/sevardheter/slussar-broar/carl-johans-slusstrappa" className="text-primary hover:underline font-medium">Carl Johans slusstrappa och hur den fungerar</a>.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-6">
+              För en kort kvällspromenad räcker sträckan från tältet till gästhamnen. Där ser du vattnet från den övre sidan av slusstrappan. Vill du också se den från sjön fortsätter du ner till Roxen och tar samma väg tillbaka. Lägg den längre turen på morgonen om du vill slippa gå uppför backen med trötta barn på kvällen.
             </p>
 
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Aktiviteter vid kanalen</h2>
