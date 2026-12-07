@@ -6,7 +6,8 @@ import {
   Wifi, Flame, Dog, Info, Footprints, CheckCircle2, AlertCircle,
   Coffee, ShoppingBag, Car, Heart, Copy, Star, Instagram, Beer, ArrowRight, Volume2, Droplets
 } from "lucide-react";
-import { LanguageProvider } from "@/i18n/LanguageContext";
+import { GuestLanguageHead } from "@/components/SiteMetaManager";
+import { languageNames, LanguageProvider, t as translate } from "@/i18n/LanguageContext";
 import ChatWidget from "@/components/ChatWidget";
 import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/glamping-sunset.jpg";
@@ -16,13 +17,14 @@ import { useSearchParams } from "react-router-dom";
 const SWISH = "1230628289";
 const LATE_CHECKOUT_URL = `https://app.swish.nu/1/p/sw/?sw=${SWISH}&amt=399&cur=SEK&msg=${encodeURIComponent("Sen utcheckning")}&src=qr`;
 
-const TENT_NAMES: Record<string, string> = {
-  sjobris: "Sjöbrisretreatet (Tält 1)",
-  naturkarnan: "Naturkärnan (Tält 2)",
-  lugnetsyta: "Lugnets Yta (Tält 3)",
+const TENT_NAMES: Record<string, [string, number]> = {
+  sjobris: ["Sjöbrisretreatet", 1],
+  naturkarnan: ["Naturkärnan", 2],
+  lugnetsyta: ["Lugnets Yta", 3],
 };
 
 interface PersonalData {
+  language: UvLang;
   firstName?: string | null;
   tentIds: string[];
   checkoutDate?: string | null;
@@ -39,23 +41,11 @@ interface UnderVistelsenProps {
 export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenProps = {}) {
   const [query] = useSearchParams();
   const guestToken = query.get("t") || query.get("token");
-  const [lang, setLang] = useState<UvLang>(initialLang);
-  // Existing copy is Swedish/English only; DE currently falls back to English wording.
-  const isSv = lang === "sv";
+  const [selectedLang, setLang] = useState<UvLang | null>(null);
   const [personal, setPersonal] = useState<PersonalData | null>(null);
 
-  useEffect(() => {
-    const meta = document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex, nofollow";
-    document.head.appendChild(meta);
-    document.title = lang === "sv"
-      ? "Under er vistelse · Go Glamping Sweden"
-      : lang === "de"
-      ? "Während Ihres Aufenthalts · Go Glamping Sweden"
-      : "During your stay · Go Glamping Sweden";
-    return () => { document.head.removeChild(meta); };
-  }, [lang]);
+  const lang = selectedLang ?? (initialLang === "sv" ? personal?.language : initialLang) ?? initialLang;
+  const isSv = lang === "sv";
 
   // Personalize via ?t=<public_token>
   useEffect(() => {
@@ -71,25 +61,21 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
         const tentIds: string[] = Array.isArray(booking.tent_ids) && booking.tent_ids.length > 0
           ? booking.tent_ids
           : (booking.tent_id ? [booking.tent_id] : []);
+        const bookingLang = String(booking.language || "sv").toLowerCase();
         setPersonal({
+          language: bookingLang.startsWith("de") ? "de" : bookingLang.startsWith("sv") ? "sv" : "en",
           firstName: booking.guest_first_name,
           tentIds,
           checkoutDate: booking.checkout_date,
           checkinDate: booking.checkin_date,
           bookingNumber: booking.booking_number,
         });
-        // Only auto-set language from booking if user hasn't already picked one.
-        const bookingLang = String(booking.language || "sv").toLowerCase();
-        if (initialLang === "sv" && !bookingLang.startsWith("sv")) {
-          if (bookingLang.startsWith("de")) setLang("de");
-          else setLang("en");
-        }
       } catch (e) {
         console.error("personalize failed", e);
       }
     })();
     return () => { active = false; };
-  }, [guestToken, initialLang]);
+  }, [guestToken]);
 
 
   // På desktop: QR-kod som gästen scannar med mobilen — öppnar Swish förifylld
@@ -116,7 +102,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
         body: { kind: "late_checkout", quantity: 1, public_token: token },
       }).catch(() => {});
     } catch {}
-    toast.info(isSv ? "Värden bekräftar sen utcheckning efter betalning." : "The host confirms late check-out after payment.");
+    toast.info(translate(lang, "Värden bekräftar sen utcheckning efter betalning.", "The host confirms late check-out after payment.", "Der Gastgeber bestätigt den späten Check-out nach der Zahlung."));
     window.open(LATE_CHECKOUT_URL, "_blank", "noopener,noreferrer");
   };
 
@@ -200,7 +186,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
     maps: "Öppna området i Google Maps →",
     contactTitle: "Hör av er om något behövs",
     footer: "Tack för att ni valde Go Glamping Sweden",
-  } : {
+  } : lang === "en" ? {
     sub: "During your stay",
     h1: "Hope you're enjoying it!",
     stayTitle: "Your stay",
@@ -279,10 +265,89 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
     maps: "Open the area in Google Maps →",
     contactTitle: "Reach out if you need anything",
     footer: "Thank you for choosing Go Glamping Sweden",
+  } : {
+    sub: "Während Ihres Aufenthalts",
+    h1: "Wir wünschen Ihnen eine schöne Zeit!",
+    stayTitle: "Ihr Aufenthalt",
+    checkout: "Check-out bis",
+    lockCode: "Code für das Vorhängeschloss",
+    lateTitle: "Später Check-out",
+    lateLead: "Möchten Sie etwas länger bleiben?",
+    lateBody: "Wenn das Zelt verfügbar ist, können Sie bis 12 Uhr bleiben und den Vormittag am Kanal genießen.",
+    lateItem: "Später Check-out bis 12 Uhr – 399 SEK",
+    lateHow: "Mit einem Tipp auf Swish öffnet sich die App mit dem Betrag von 399 SEK. Wir erhalten eine Nachricht und bestätigen Ihren späten Check-out.",
+    payCta: "399 SEK mit Swish bezahlen",
+    paidToast: "Vielen Dank! Ihr später Check-out ist gebucht.",
+    email: "E-Mail an info@auroramedia.se",
+    truckBadge: "Unser Tipp",
+    truckTitle: "Der Bartruck an den Schleusen",
+    truckLead: "Eine Empfehlung aus der Nachbarschaft",
+    truckIntro: "Der Bartruck der Vreta Klosters Bryggeri liegt knapp fünf Gehminuten von Ihrem Zelt entfernt. Hier können Sie direkt am Kanal etwas essen und trinken.",
+    truckWaits: "Das erwartet Sie",
+    truckP1: "Belgische Waffeln mit Krabbensalat, Ziegenkäsecreme oder Eis",
+    truckP2: "Regionales Craftbier, darunter das Bergs Kanalpilsner aus dem Ort",
+    truckP3: "Weine, ausgewählt von Sommelier Pierre aus der Weinbar Glou Glou",
+    truckOutro: "Genießen Sie die Spezialitäten aus der Region und den Blick auf den Kanal.",
+    truckMap: "Auf der Karte anzeigen",
+    truckIg: "Auf Instagram folgen",
+    discountTitle: "10 % Rabatt auf Speisen",
+    discountSub: "Für unsere Glampinggäste",
+    discountHow: "Zeigen Sie diese Karte am Bartruck vor. Während Ihres gesamten Aufenthalts erhalten Sie 10 % Rabatt auf Speisen.",
+    discountGuest: "Gast",
+    discountBooking: "Buchung",
+    discountValid: "Gültig",
+    knowTitle: "Wissenswertes rund ums Zelt",
+    serviceCard: "Ihre Zugangskarte",
+    serviceCardBody: "Im Zelt liegt die Karte für das Sanitärgebäude mit Toiletten, Duschen und Wickelraum. Nehmen Sie die Karte für den etwa 150 Meter langen Weg mit.",
+    parking: "Parken",
+    parkingBody: "Am nächsten liegt der öffentliche, gebührenpflichtige Parkplatz in Berg. Kostenlos parken können Sie auf dem Pendlerparkplatz am Ortseingang, wenige Gehminuten entfernt.",
+    breakfastInfo: "Frühstück und Abholung",
+    breakfastInfoBody: "Falls Sie Frühstück bestellt haben, steht es gegen 8.30 Uhr frisch aus der Bäckerei Boställets Vedugnsbageri am Eingangsportal bereit. Wir schicken Ihnen eine SMS, sobald Sie es abholen können.",
+    mower: "Rasenmähen am Tag",
+    mowerBody: "Wir mähen zwischen 10 und 15 Uhr. Falls Sie sich in diesem Moment gestört fühlen, sagen Sie uns Bescheid. Wir machen dann eine Pause.",
+    slippers: "Schuhe fürs Sanitärgebäude",
+    slippersBody: "Der Weg führt über Gras und Kies, die Duschen werden von den Gästen am Kanal gemeinsam genutzt. Badeschuhe oder leicht anzuziehende Schuhe sind dafür praktisch.",
+    food: "Essen und Kochen",
+    foodBody: "Aus Brandschutzgründen ist Kochen im oder direkt am Zelt nicht gestattet. Im Zelt finden Sie einen Kühlschrank, Kaffee und Tee. An der Brücke beim Stjärnorpsvägen gibt es Imbisswagen. Grillen ist möglich, kostenlose Holzkohle steht im grauen Schrank bereit.",
+    dishes: "Geschirr spülen",
+    dishesBody: "Spülen können Sie im Sanitärgebäude bei den Waschmaschinen. Von vorn gesehen nehmen Sie die rechte Tür. Im grauen Schrank links finden Sie Spülmittel, eine Bürste und eine Tasche für Tassen und Gläser.",
+    consideration: "Rücksicht auf andere Gäste",
+    considerationBody: "Bitte halten Sie es nach 22 Uhr ruhig und hinterlassen Sie das Zelt so, wie Sie es vorgefunden haben.",
+    wifi: "WLAN und Mobilfunk",
+    wifiBody: "Es gibt kein WLAN. Der Mobilfunkempfang mit 4G und 5G ist gut.",
+    fire: "Feuer, Kerzen und Rauchen",
+    fireBody: "Offenes Feuer, Fackeln und Einweggrills sind nicht erlaubt. Bitte rauchen Sie nur im Freien und mit Abstand zur Zeltwand.",
+    pets: "Haustiere",
+    petsBody: "Haustiere sind gegen die bei der Buchung angegebene Gebühr erlaubt.",
+    beforeLeave: "Vor Ihrer Abreise",
+    beforeIntro: "Bitte denken Sie vor dem Auschecken an Folgendes.",
+    washUp: "Spülen Sie benutzte Tassen, Gläser und Besteck und stellen Sie alles zurück ins Zelt.",
+    trash: "Entsorgen Sie Abfälle in den Behältern vor Ort. Bitte lassen Sie keine Lebensmittel zurück.",
+    dontForget: "Schauen Sie unter dem Bett, im Kühlschrank und in der Außentasche nach Ihren Sachen.",
+    leaveCard: "Lassen Sie die Zugangskarte im Zelt.",
+    zip: "Schließen Sie beim Verlassen den Reißverschluss des Zelts vollständig.",
+    lostItems: "Vergessene Sachen können Sie nach Absprache abholen. Wir bewahren sie für Sie auf. Ein Versand ist leider nicht möglich.",
+    nearbyTitle: "Ausflüge in der Nähe",
+    locks: "Boote an den Schleusen des Göta-Kanals",
+    locksBody: "Im Sommer können Sie hier tagsüber beobachten, wie die Boote die Schleusen passieren.",
+    sup: "Ein Stand-up-Paddleboard mieten",
+    supBody: "Entdecken Sie den Kanal vom Wasser aus. Die Miete für ein aufblasbares Board kostet 100 SEK, zahlbar mit Swish.",
+    rent: "Fahrräder und Kanus ausleihen",
+    rentBody: "Bergs Slussar Café & Uthyrning liegt etwa 200 Meter entfernt. Fahren Sie mit dem Rad am Kanal entlang oder paddeln Sie zum See Roxen.",
+    roxen: "Spaziergang zum See Roxen",
+    roxenBody: "Folgen Sie dem Kanal rund 1,5 Kilometer nach Norden bis zum See. Besonders schön ist der Blick bei Sonnenuntergang.",
+    vreta: "Klosterkirche Vreta",
+    vretaBody: "Schwedens ältestes Kloster liegt rund 1,5 Kilometer von den Zelten entfernt. Vor Ort gibt es auch ein gemütliches Café.",
+    linkoping: "Linköping (20 Minuten mit dem Auto)",
+    linkopingBody: "Besuchen Sie den Dom oder das Freilichtmuseum Gamla Linköping. Restaurants und Einkaufsmöglichkeiten machen die Stadt auch bei Regen zu einem guten Ausflugsziel.",
+    maps: "Umgebung in Google Maps öffnen →",
+    contactTitle: "Brauchen Sie Hilfe?",
+    footer: "Vielen Dank für Ihren Aufenthalt bei Go Glamping Sweden",
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div lang={lang} className="min-h-screen bg-background">
+      <GuestLanguageHead lang={lang} title={t.sub} />
       {/* Hero */}
       <header className="relative h-[240px] sm:h-[300px] w-full overflow-hidden">
         <img src={heroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
@@ -294,16 +359,17 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
               {(["sv", "en", "de"] as const).map((l) => (
                 <button
                   key={l}
+                  type="button" lang={l} aria-label={languageNames[l]}
                   onClick={() => setLang(l)}
                   aria-pressed={lang === l}
-                  className={`text-xs px-2 py-0.5 rounded-full border ${lang === l ? "bg-white/20 text-white border-white/40" : "text-white/70 border-white/20 hover:bg-white/10"}`}
+                  className={`min-h-11 min-w-11 text-xs px-2 rounded-full border ${lang === l ? "bg-white/20 text-white border-white/40" : "text-white/70 border-white/20 hover:bg-white/10"}`}
                 >{l.toUpperCase()}</button>
               ))}
             </div>
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl text-white drop-shadow-md leading-tight">
             {personal?.firstName
-              ? (isSv ? `Hej ${personal.firstName}!` : `Hi ${personal.firstName}!`)
+              ? (translate(lang, `Hej ${personal.firstName}!`, `Hi ${personal.firstName}!`, `Hallo ${personal.firstName}!`))
               : t.h1}
           </h1>
         </div>
@@ -322,11 +388,11 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
             {personal?.tentIds && personal.tentIds.length > 0 && (
               <div className="rounded-xl bg-muted/40 p-3">
                 <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                  {isSv ? (personal.tentIds.length > 1 ? "Era tält" : "Ert tält") : (personal.tentIds.length > 1 ? "Your tents" : "Your tent")}
+                  {personal.tentIds.length > 1 ? translate(lang, "Era tält", "Your tents", "Ihre Zelte") : translate(lang, "Ert tält", "Your tent", "Ihr Zelt")}
                 </div>
                 <ul className="mt-1 space-y-0.5">
                   {personal.tentIds.map((id) => (
-                    <li key={id} className="font-medium text-foreground">{TENT_NAMES[id] || id}</li>
+                    <li key={id} className="font-medium text-foreground">{TENT_NAMES[id] ? `${TENT_NAMES[id][0]} (${translate(lang, "Tält", "Tent", "Zelt")} ${TENT_NAMES[id][1]})` : id}</li>
                   ))}
                 </ul>
               </div>
@@ -369,9 +435,9 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
                 </button>
                 {!isMobile && lateQr && (
                   <div className="flex flex-col items-center gap-1.5 pt-1">
-                    <img src={lateQr} alt="Swish QR-kod" className="h-32 w-32 rounded" />
+                    <img src={lateQr} alt={translate(lang, "QR-kod för Swish", "Swish QR code", "QR-Code für Swish")} className="h-32 w-32 rounded" />
                     <p className="text-[11px] text-muted-foreground text-center">
-                      {isSv ? "Scanna med mobilen — Swish öppnas förifylld" : "Scan with your phone — Swish opens prefilled"}
+                      {translate(lang, "Scanna med mobilen — Swish öppnas förifylld", "Scan with your phone — Swish opens prefilled", "Mit dem Smartphone scannen, um Swish mit dem vorausgefüllten Betrag zu öffnen.")}
                     </p>
                   </div>
                 )}
@@ -411,7 +477,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
                 -10%
               </div>
               <div className="text-[10px] uppercase tracking-[0.18em] text-[#8a6a14] font-semibold">
-                {isSv ? "Glampingrabatt" : "Glamping discount"}
+                {translate(lang, "Glampingrabatt", "Glamping discount", "Rabatt für Glampinggäste")}
               </div>
               <div className="font-serif text-xl text-foreground mt-0.5 leading-tight">
                 {t.discountTitle}
@@ -521,7 +587,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <NearbyItem icon={<MapPin className="h-4 w-4" />} title={t.locks} body={t.locksBody} />
-            <NearbyItem icon={<Waves className="h-4 w-4" />} title={t.sup} body={t.supBody} href="/sup" cta={isSv ? "Hyr SUP →" : "Rent SUP →"} />
+            <NearbyItem icon={<Waves className="h-4 w-4" />} title={t.sup} body={t.supBody} href={isSv ? "/sup" : `/sup?lang=${lang}`} cta={translate(lang, "Hyr SUP →", "Rent SUP →", "SUP mieten →")} />
             <NearbyItem icon={<Car className="h-4 w-4" />} title={t.rent} body={t.rentBody} />
             <NearbyItem icon={<Trees className="h-4 w-4" />} title={t.roxen} body={t.roxenBody} />
             <NearbyItem icon={<Coffee className="h-4 w-4" />} title={t.vreta} body={t.vretaBody} />
@@ -558,7 +624,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
           {t.footer}
         </p>
       </main>
-      <LanguageProvider value={isSv ? "sv" : "en"}>
+      <LanguageProvider value={lang}>
         <ChatWidget />
       </LanguageProvider>
     </div>

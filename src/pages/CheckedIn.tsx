@@ -1,3 +1,5 @@
+import { GuestLanguageHead } from "@/components/SiteMetaManager";
+import { homeUrl } from "@/data/lodging";
 import { GuestAccess } from "@/components/GuestAccess";
 import { useEffect, useState } from "react";
 import { useSearchParams, Link, useLocation } from "react-router-dom";
@@ -77,7 +79,7 @@ const T: Record<Lang, Record<string, string>> = {
     sameCode: "Samma kod öppnar båda tälten.",
     ownCode: "Varje tält har sin egen kod.",
     signHint: "Kolla träskylten vid ingången – den visar tältets nummer och namn.",
-    help: "Osäker på vilket tält? Ring Christoffer",
+    help: "Osäker på vilket tält? Mejla Christoffer på",
     stay: "Allt under vistelsen",
     home: "Gå till startsidan →",
   },
@@ -91,7 +93,7 @@ const T: Record<Lang, Record<string, string>> = {
     sameCode: "The same code opens both tents.",
     ownCode: "Each tent has its own code.",
     signHint: "Check the wooden sign by the entrance – it shows the tent number and name.",
-    help: "Not sure which tent? Call Christoffer",
+    help: "Not sure which tent? Email Christoffer at",
     stay: "Everything during your stay",
     home: "Go to the homepage →",
   },
@@ -105,7 +107,7 @@ const T: Record<Lang, Record<string, string>> = {
     sameCode: "Derselbe Code öffnet beide Zelte.",
     ownCode: "Jedes Zelt hat einen eigenen Code.",
     signHint: "Prüfen Sie das Holzschild am Eingang – es zeigt Nummer und Name des Zeltes.",
-    help: "Unsicher, welches Zelt? Rufen Sie Christoffer an",
+    help: "Unsicher, welches Zelt? Schreiben Sie Christoffer an",
     stay: "Alles während Ihres Aufenthalts",
     home: "Zur Startseite →",
   },
@@ -153,10 +155,11 @@ const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
 
   if (tents.length === 0) {
     return (
-      <div className="min-h-screen bg-primary flex items-center justify-center px-4 py-12">
+      <div lang={lang} className="min-h-screen bg-primary flex items-center justify-center px-4 py-12">
+        <GuestLanguageHead lang={lang} title={t.done} />
         <div className="w-full max-w-md bg-card rounded-3xl p-8 shadow-2xl text-center">
           <h1 className="font-serif text-2xl font-bold text-foreground mb-4">{t.done}</h1>
-          <Link to="/checkin" className="text-accent font-semibold hover:underline">
+          <Link to={lang === "sv" ? "/checkin" : `/${lang}/checkin`} className="text-accent font-semibold hover:underline">
             {lang === "en" ? "Open check-in" : lang === "de" ? "Check-in öffnen" : "Öppna incheckningen"}
           </Link>
         </div>
@@ -165,7 +168,8 @@ const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
   }
 
   return (
-    <div className="min-h-screen bg-primary px-4 py-10">
+    <div lang={lang} className="min-h-screen bg-primary px-4 py-10">
+      <GuestLanguageHead lang={lang} title={t.done} />
       <div className="w-full max-w-md mx-auto">
         <div className="text-center mb-8">
           <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-4">
@@ -229,7 +233,7 @@ const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
             {t.help} info@auroramedia.se
           </a>
           <div className="text-center">
-            <Link to="/" className="text-primary-foreground/60 hover:text-primary-foreground text-sm">
+            <Link to={homeUrl(lang)} className="text-primary-foreground/60 hover:text-primary-foreground text-sm">
               {t.home}
             </Link>
           </div>
