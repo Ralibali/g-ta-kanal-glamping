@@ -545,44 +545,80 @@ Säsongen är begränsad och platserna fylls snabbt. Om du drömmer om en natt u
   },
   {
     slug: "bergs-slussar-guide",
-    title: "Bergs slussar – guide till slussning, parkering och mat",
-    excerpt: "Följ en båt från Roxen till gästhamnen, hitta besöksparkeringen och välj en promenad som passar tiden du har.",
+    title: "Bergs slussar: promenad från Oscars sluss till Roxen",
+    excerpt: "Från Oscars slussar till Roxen via Carl Johans slusstrappa. Välj kort eller lång promenad och få en reservplan om vädret skiftar.",
     date: "2025-05-20",
-    updated: "2026-11-30",
-    readTime: "4 min",
+    updated: "2026-12-07",
+    readTime: "8 min",
     heroImage: entrancePhoto,
     heroAlt: "Gångvägen till tälten vid Oscars sluss i Berg",
-    metaDescription: "Besök Bergs slussar. Se varför området har elva slussar, hur lång tid en båt tar genom trappan och var du kan parkera, äta och promenera.",
+    metaDescription: "Gå från Oscars slussar via gästhamnen och Carl Johans slusstrappa till Roxen. Välj kort eller lång tur och få tips om slussning, parkering och regn.",
     images: [pathPhoto, eveningPhoto],
     imageAlts: ["Stigen genom ängen till glampingen", "Kvällsljus över kanalen sett från tältområdet"],
     content: `
-## Hur många slussar finns i Berg?
+Börja vid Oscars slussar, gå mot den övre gästhamnen och fortsätt till toppen av Carl Johans slusstrappa. Vill ni gå längre, följ gångvägen ner till Roxen och ta samma väg tillbaka. Har ni bara ett kort stopp räcker hamnen och en slusskammare. Och om vattnet ligger alldeles stilla behöver ni inte vänta på en båt: följ nivåskillnaden till fots, gå en bit på dragvägen eller byt till ett besök i Vreta klosters kyrka när den är öppen.
 
-Berg har elva slussar. De sju som sitter ihop nere vid sjön Roxen heter Carl Johans slusstrappa. Längre västerut ligger Oscars och Bergs dubbelslussar med två kammare vardera. Det är därför du kan läsa både sju och elva på skyltar och kartor. De sju stegen i trappan tar båtarna 18,8 meter upp eller ner. Genom hela området skiljer det närmare 29 meter i vattennivå.
+## Välj tur innan ni går
 
-## Hur lång tid tar slussningen för en båt?
+**Kort stopp, ungefär 20–30 minuter:** Börja vid den övre gästhamnen, se slusstrappan uppifrån och välj en kammare att studera. Passar om ni reser vidare snart eller vill undvika nedförsbacken till sjön.
 
-Avsätt drygt en timme om du vill följa en båt genom hela Carl Johans trappa. Det är ett riktmärke. Trafik, båtarnas storlek och väntan på mötande båtar påverkar tiden. Har du bara en kort stund, välj en kammare där en båt är på väg in och stanna tills nästa port öppnas. Då hinner du se hela förändringen i vattennivå.
+**Hela promenaden, ungefär 60–90 minuter:** Gå Oscars slussar, övre gästhamnen, Carl Johans slusstrappa och Roxen. Ta samma väg tillbaka. Tiden är ett planeringsförslag med pauser, inte uppmätt gångtid. Lägg till marginal om ni vill följa en båt genom hela trappan eller stanna för fika.
 
-En lugn morgon eller kväll passar bra för en promenad. Vill du se båtar är den bästa tiden i stället när det faktiskt är trafik. Under för- och eftersäsong skiljer sig tiderna från sommaren. Kontrollera [Göta kanalbolagets information om slussning](https://www.gotakanal.se/sv/se-gora/titta-pa-slussning) inför besöket.
+**Lugnare tur utan trappans backe:** Gör den övre gästhamnen till mötespunkt. Gå uppströms mot Oscars slussar och välj en vändpunkt på dragvägen i stället för att gå ner till Roxen. Det är också ett enkelt sätt att hålla ihop en grupp där några vill gå långt och andra bara vill se kanalen en stund.
 
-## Parkering, buss och sista biten
+## Stopp 1: Oscars slussar, där det är lätt att se skillnaden på två nivåer
 
-Använd de skyltade besöksparkeringarna vid Bergs gästhamn och slussområde. Läs avgiften och sluttiden på plats, särskilt om du tänker lämna bilen över natten. Från parkeringen går du till gästhamnsbassängen där du kan välja väg mot sjön eller upp längs kanalen. Att vistas vid slussarna kräver ingen båtbiljett. Med kollektivtrafik söker du en resa till Bergs slussar hos Östgötatrafiken. Här finns [vägbeskrivningen från Linköping](/glamping-linkoping).
+Oscars slussar är en dubbelsluss med två kammare. Börja gärna med en blick längs kanalen och en åt andra hållet över kammarna. Leta efter vattenytan på vardera sidan och följ med blicken var passagen byter nivå. Det är lättare att förstå vad portarna gör här, innan flera steg ligger framför er på en gång. [Göta kanalbolagets vandringsguide för Berg och Borensberg](https://www.gotakanal.se/sv/vandringsguide-berg-borensberg#page=3) visar hur dubbelslussarna och hamnen ligger i förhållande till varandra.
 
-## Var kan man äta eller fika?
+Går ni med barn kan ni börja med en enkel fråga: Om båten ska neråt, vad måste då hända med vattnet där båten ligger? Samma fråga fungerar även om ingen båt är i slussen. Håll er på avsedda gångytor, låt personalen sköta utrustningen och stå en bit från kanten så att det finns utrymme för andra att passera. När ni har tittat klart fortsätter ni i riktning mot gästhamnsbassängen och Roxen, inte längs dragvägen västerut.
 
-Vid gästhamnen finns Bergs Slussars vandrarhems café och bistro. Vid Loggvägen ligger Food Truck Corner med sittplatser under tak. Kontrollera öppettider för rätt dag hos [vandrarhemmet](https://www.bergsslussar.com/) eller se [Visit Linköpings information om Food Truck Corner](https://visitlinkoping.se/ata-dricka/food-truck-corner/). Utbudet varierar över säsongen. Med egen matsäck kan du fortsätta ner mot Roxen och stanna när det passar.
+## Stopp 2: Övre gästhamnen, en bra plats att bestämma resten av turen
 
-## Två promenader med olika tempo
+Den övre gästhamnen ligger direkt ovanför Carl Johans slusstrappa. Det finns också en nedre hamn vid Roxen. Säger ni bara ”gästhamnen” i gruppchatten kan ni alltså hamna på olika nivåer. Skriv hellre ”övre gästhamnen vid bassängen” eller skicka den exakta platsen från [Göta kanalbolagets sida om den övre gästhamnen](https://www.gotakanal.se/sv/service/gasthamnar/gasthamn-i-valkanda-bergs-slussar).
 
-För en kort tur, börja vid bassängen och följ trappan ner till Roxen. På vägen tillbaka får du utsikt över de olika vattennivåerna. Med barn kan en enda slussport vara ett bättre mål än sjön. Stanna gärna en stund och låt barnen gissa åt vilket håll vattnet ska röra sig när nästa båt kommer.
+Stanna här och känn efter vad det faktiskt är för dag. Är någon redan blöt om fötterna? Behöver barnen äta före nästa stopp? Är det mycket folk vid översta porten? Hamnen är en naturlig punkt att korta av, dela upp sällskapet eller flytta pausen. Om några vill fortsätta nerför backen medan andra stannar, bestäm när ni ses igen. Den som går ner får annars lätt för sig att varje ny port är ”den sista vi ska titta på” och kommer tillbaka senare än tänkt.
 
-För mer cykling eller en längre promenad följer du dragvägen västerut mot Ljungsbro. Håll till sidan när du stannar för att fotografera så att cyklar och gående kommer förbi. [Göta kanalledens etapp mellan Berg och Borensberg](https://www.gotakanal.se/sv/tour/goeta-kanalleden-etapp-5-borensberg-berg_801997277) hjälper dig välja en vändpunkt innan ni ger er av.
+Vill ni äta ute finns en [rast- och grillplats vid Bergsbassängen](https://www.gotakanal.se/sv/service/rastplats/grillplats-vid-bergsbassangen-i-bergs-slussar). Matsäck fungerar här utan att dagens plan behöver hänga på ett öppet kök. Den som tänker grilla bör först kontrollera vad som gäller på plats och om det råder eldningsförbud. För fika eller lunch, se [Visit Linköpings sida om Bistron](https://visitlinkoping.se/ata-dricka/gelato-och-bistron-iberg/) och dubbelkolla öppettiden innan ni går dit. Ett alternativ vid Loggvägen är [Food Truck Corner](https://visitlinkoping.se/ata-dricka/food-truck-corner/), där Visit Linköping beskriver sittplatser under tak. Det är ett möjligt stopp, inte ett löfte om att maten serveras när ni kommer.
 
-## Stanna när dagsbesökarna åker hem
+## Stopp 3: Carl Johans slusstrappa, från hamnen ner till sjön
 
-Våra glampingtält står vid Oscars sluss en kort promenad från gästhamnen. På sidan om [boende vid Bergs slussar](/boende-bergs-slussar) ser du hur många som ryms, var duschen finns och vad som ingår. I [direktbokningen](/boka) hittar du datum och pris för just din natt.
+Carl Johans slusstrappa är de sju sammankopplade slussarna mellan den övre gästhamnen och Roxen. Nivåskillnaden är 18,8 meter. Räknar man också Oscars och Bergs dubbelslussar finns sammanlagt elva slussar i området, med närmare 29 meters nivåskillnad. Därför kan både sju och elva vara rätt svar på frågan om antalet slussar, beroende på om man menar själva trappan eller hela området. [Göta kanalbolagets fakta om slusstrappan](https://www.gotakanal.se/sv/se-gora/sevardheter/slussar-broar/carl-johans-slusstrappa) och [kartan över kanalsträckan till Berg](https://www.gotakanal.se/sv/tour/goeta-kanalleden-etapp-5-borensberg-berg_801997277) visar skillnaden.
+
+Börja med att se trappan uppifrån. Välj sedan en kammare där ni kan stå utan att blockera passagen. När en båt åker ner i trappan går den in i en kammare, porten bakom stängs och vattennivån sjunker tills den stämmer med nästa nivå. När båten går uppåt sker det omvända. Stanna gärna länge nog för att få syn på vattenlinjen mot väggen; det är ofta tydligare än hur båten flyttar sig. Vid slussning kan det vara både trångt och blött. Gå åt sidan om någon behöver komma förbi och vänta på personalens besked vid en avspärrning.
+
+Fortsätter ni hela vägen ner kommer ni till [den nedre gästhamnen vid Roxen](https://www.gotakanal.se/sv/service/gasthamnar/bergs-nedre-gasthamn-i-roxen). Vänd er om och se tillbaka upp längs trappan. På vägen ner tittar man ofta mot sjön. Härifrån ser ni nivåerna i följd åt andra hållet. Ta samma väg upp om ni inte har kollat en annan gångväg. Tänk på att det som gick lätt nerför tar längre tid tillbaka, särskilt med barnvagn, mycket packning eller någon som behöver pauser.
+
+## En enkel karta att rita i huvudet
+
+Tänk på promenaden som tre punkter på rad: dubbelslussen, bassängen och sjön. Vid dubbelslussen ser ni trappstegen i liten skala. Vid bassängen kan ni samla gruppen och välja tempo. Vid sjön ser ni hela backen ni just gått nerför. Den ordningen hjälper också om ni börjar mitt på turen: från bassängen är Oscars slussar åt kanalsidan och Roxen åt trappsidan. Därifrån behöver ni inte leta efter varje slussnamn på kartan. Följ skyltarna för gångvägen, inte båtarnas väg genom portarna.
+
+## När kan man se en båt slussa?
+
+Det säkraste är att kontrollera [Göta kanalbolagets aktuella öppettider för fritidsbåtar](https://www.gotakanal.se/sv/batsemester/oppettider-tidsatgang) för rätt datum och därefter läsa deras [guide till att titta på slussning](https://www.gotakanal.se/sv/se-gora/titta-pa-slussning). Fritidsbåtar går enligt färdplan i konvoj under för- och eftersäsong. Under högsäsong går trafiken löpande inom kanalens öppettider, men öppettid är inte en tidtabell för en viss båt. Kanalbolaget påpekar också att sista slussning vid en enskild sluss kan ske tidigare än den allmänna stängningstiden.
+
+En enskild slussning tar enligt kanalbolagets besöksguide normalt omkring sju till tio minuter, medan hela trappan tar omkring en timme. Det är ett mått på själva slussningen, inte på din väntan från det att du kommer fram. Båtar kan vänta på sin tur och vid åska kan slussningen avbrytas eller skjutas upp. [Göta kanalbolaget förklarar hur väntetider uppstår](https://www.gotakanal.se/sv/batsemester/vantetider). Är båtar huvudskälet till utflykten kan det vara värt att ge den mer tid. Är ni på genomresa, nöj er med en kammare i stället för att försöka hinna hela trappan.
+
+## Plan B när det regnar eller är glest med båtar
+
+**Lätt regn:** Ta den korta turen från övre gästhamnen till trappans topp. Bestäm före start om ni vill fortsätta till nästa port. Skor ni redan äger med bra grepp räcker ofta för ett kort stopp. Ta torra strumpor i väskan om ni ska vidare och undvik att försöka gena över en blöt slänt. Har ni regnkläder är händerna fria till barn, väska eller barnvagn.
+
+**Ihållande regn:** Gör kanalen till ett kort stopp mellan skurarna. Vreta klosters medeltida kyrka är ett alternativ under tak om den är öppen för besök. Kolla [församlingens aktuella öppettider och program](https://www.svenskakyrkan.se/vretakloster/vreta-klosters-kyrka), eftersom kyrkan också används för gudstjänster och andra förrättningar. Klosterruinen ligger intill, men är utomhus. Är det oväder, spara kanalstoppet till en annan dag i stället för att planera runt en osäker slussning.
+
+**Lugnt väder utan båttrafik:** Byt från ”se en båt” till ”se nivåerna”. Gå från toppen av trappan ner till Roxen och leta efter vattenytan mellan portarna. Vill ni hellre hålla er uppe i området kan ni välja den grusade dragvägen västerut mot Ljungsbro och vända när halva den tid ni vill gå har gått. Dragvägen används också av cyklister; ställ er vid sidan när ni stannar för fika eller foto. [Göta kanalledens karta för sträckan Berg–Borensberg](https://www.gotakanal.se/sv/tour/goeta-kanalleden-etapp-5-borensberg-berg_801997277) gör det lätt att välja en vändpunkt utan att ge sig på hela etappen.
+
+## Hitta hit, parkera och välj väg sista biten
+
+Kommer ni med bil, följ skyltarna till Bergs slussar och använd de skyltade besöksparkeringarna. Läs villkoren på just den parkeringsyta ni väljer; avgift och tidsgräns kan variera. Ska bilen stå kvar över natten behöver ni kontrollera det på skylten i stället för att utgå från att samma villkor gäller som vid ett kort stopp. [Så hittar du till området från Linköping](/glamping-linkoping).
+
+För buss är **Bergs slussar** en hållplats hos [Östgötatrafiken](https://avgangar.ostgotatrafiken.se/bergs-slussar). Använd reseplaneraren för både dit- och hemresan. Kolla särskilt hemvägen innan ni lägger till ett långt stopp, eftersom avgångarna som visas för en annan veckodag inte behöver gälla för er. Ni behöver ingen båtbiljett för att se slussningen från gångvägen.
+
+Om någon i sällskapet använder rullstol, rollator eller barnvagn, skilj på att nå en utsiktspunkt och att kunna gå hela sträckan till Roxen. Trappans nivåskillnad försvinner inte för att man väljer en gångväg bredvid den. Fråga om väg och underlag för just den del ni vill besöka. Vid en övernattning kan ni också [fråga värden om sista bitens underlag och avstånd](/kontakt), i stället för att utgå från att vägen till tältet ser ut som vid gästhamnen.
+
+## Spara det här inför utflykten
+
+Skriv de här fyra valen i gruppchatten: **mötespunkt**, **vändpunkt**, **matstopp** och **regnplan**. Ett exempel: ”Vi ses vid övre gästhamnen. Vi går ner till Roxen om underlaget känns bra, annars vänder vi vid första slussen. Vi tar matsäck. Vid ihållande regn kollar vi om Vreta klosters kyrka går att besöka.” Då fungerar dagen även om nästa båt dröjer, eller om några helst vill gå en kortare sträcka.
+
+Vill ni stanna efter dagsbesöket? På [boendesidan för Bergs Slussar Glamping](/boende-bergs-slussar) kan ni jämföra tält, sovplatser och vad som ingår. Har ni redan bokat kan ni gå direkt till [guiden inför vistelsen](/blogg/infor-din-vistelse) för att planera ankomsten.
     `,
   },
   {
