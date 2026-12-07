@@ -4,20 +4,18 @@ import SeoLanding from "@/components/SeoLanding";
 const BoendeGotaKanal = () => {
   return (
     <SeoLanding
-      title="Boende vid Göta kanal – glamping i Vreta Kloster"
-      description="Boende vid Göta kanal i Östergötland. Glampingtält vid Bergs Slussar med bäddade sängar, värme och el. Bo nära kanalen, Roxen och Linköping."
+      title="Boende vid Göta kanal – Bergs Slussar Glamping"
+      description="Sök boende vid Göta kanal? Bo i glampingtält vid Bergs Slussar nära Linköping, med bäddade sängar, värme och el. Se lediga datum och boka."
       canonical="https://goglampingsweden.se/boende-gota-kanal"
       breadcrumbLabel="Boende vid Göta kanal"
       h1="Boende vid Göta kanal – glamping vid Bergs Slussar"
       intro={
         <>
           <p>
-            Boende vid Göta kanal innebär för många en romantisk dröm – en
-            kanal som slingrar sig genom landskapet, slussar i trä och sten
-            och en tystnad som är svår att hitta i städer. Hos oss vid Bergs
-            Slussar bor du i ombonade glampingtält bara några meter från
-            själva kanalen, mitt i ett av Östergötlands mest älskade
-            kanalpartier.
+            Hos Bergs Slussar Glamping kan du boka boende vid Göta kanal i
+            Vreta Kloster, nära Linköping. Här bor du i glampingtält med
+            riktiga sängar, värme och el, med slusstrappan och Roxen inom
+            gångavstånd. <Link to="/boka" className="text-primary hover:underline font-medium">Se lediga datum och boka ditt boende</Link>.
           </p>
           <p>
 Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats
