@@ -33,7 +33,7 @@ const Index = ({ lang = "sv" }: IndexProps) => {
       <JsonLd data={lodgingSchema} />
       <div className="canal-home">
         <Navbar />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <HeroSection />
           <TentsSection />
           <BookingSection />

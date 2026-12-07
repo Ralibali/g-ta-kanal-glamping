@@ -1,18 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { useHydrated } from "@/hooks/useHydrated";
 import { bookUrl, homeUrl, languageUrl } from "@/data/lodging";
 import { useLang, t, type Lang } from "@/i18n/LanguageContext";
 
-export default function Navbar({ solid = false }: { solid?: boolean }) {
+interface NavbarProps {
+  solid?: boolean;
+  sectionLinks?: { label: string; href: string }[];
+}
+
+export default function Navbar({ solid = false, sectionLinks }: NavbarProps) {
   const lang = useLang();
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const hydrated = useHydrated();
   const [pastTop, setPastTop] = useState(false);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const home = homeUrl(lang);
-  const booking = pathname === home ? "#boka" : bookUrl(lang);
-  const links = [
+  const onBookingPage = pathname.replace(/\/$/, "") === bookUrl(lang);
+  const booking = pathname === home || onBookingPage ? "#boka" : bookUrl(lang);
+  const links = sectionLinks?.map(({ label, href }) => [label, href]) ?? [
     [t(lang, "Tälten", "The tents", "Die Zelte"), home + "#talten"],
     [t(lang, "Om platsen", "The setting", "Der Ort"), home + "#om-oss"],
     [t(lang, "Att göra", "Things to do", "Aktivitäten"), home + "#aktiviteter"],
@@ -43,20 +51,22 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
 
   const languages = <div className="canal-languages" role="group" aria-label={t(lang, "Språk", "Language", "Sprache")}>
     {(["sv", "en", "de"] as Lang[]).map(target =>
-      <a key={target} href={languageUrl(pathname, target)} hrefLang={target} lang={target}
+      <Link key={target} to={{ pathname: languageUrl(pathname, target), search: onBookingPage && hydrated ? search : "", hash: onBookingPage && hydrated ? hash : "" }} hrefLang={target} lang={target}
         aria-label={{ sv: "SV – Svenska", en: "EN – English", de: "DE – Deutsch" }[target]}
         aria-current={lang === target ? "page" : undefined}
         onClick={() => {
           try { localStorage.setItem("lang-choice", target); } catch { /* The URL still selects the language. */ }
           setOpen(false);
-        }}>{target.toUpperCase()}</a>
+        }}>{target.toUpperCase()}</Link>
     )}
   </div>;
 
   return <nav className={`canal-nav ${solid || pastTop || open ? "canal-nav-solid" : ""}`} aria-label={t(lang, "Huvudmeny", "Main navigation", "Hauptnavigation")}>
+    <a className="canal-skip" href="#main-content">{t(lang, "Till innehållet", "Skip to content", "Zum Inhalt")}</a>
     <div className="canal-wrap canal-nav-inner">
       <a className="canal-brand" href={home} aria-label="Bergs Slussar Glamping" onClick={() => setOpen(false)}>
-        Bergs Slussar <span>Glamping</span>
+        <img src="/favicon.svg" width="36" height="36" alt="" />
+        <span className="canal-wordmark">Bergs Slussar <small>Glamping</small></span>
       </a>
       <div className="canal-nav-desktop">
         {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}

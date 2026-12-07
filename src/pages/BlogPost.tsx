@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import editorialArticles from '@/content/editorial/articles.json';
 import { EditorialBody } from '@/components/EditorialBody';
@@ -85,7 +86,7 @@ const BlogPost = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="canal-reading min-h-screen">
       <div className="h-16"><Navbar solid /></div>
       <PageHead title={post.title} description={post.metaDescription} article image={post.heroImage} imageAlt={post.heroAlt} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title,
@@ -94,19 +95,19 @@ const BlogPost = () => {
         image: new URL(post.heroImage, SITE).href, inLanguage: "sv" }} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement:
         [["Hem", SITE + "/"], ["Blogg", SITE + "/blogg"], [post.title, canonical]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }} />
+      <main id="main-content" tabIndex={-1}>
       {/* Hero */}
-      <div className="relative h-[50vh] md:h-[60vh]">
+      <div className="canal-guide-hero">
         <img
           src={post.heroImage}
           alt={post.heroAlt ?? post.title}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+        <div className="w-full px-5 pb-8 pt-20 md:px-12 md:pb-12">
           <div className="container max-w-3xl">
             <Link
               to="/blogg"
-              className="inline-flex items-center gap-2 text-primary-foreground/60 hover:text-primary-foreground/90 text-sm mb-4 transition-colors"
+              className="inline-flex items-center gap-2 text-primary-foreground/95 hover:text-primary-foreground/90 text-sm mb-4 transition-colors"
             >
               <ArrowLeft size={14} />
               Alla inlägg
@@ -114,7 +115,7 @@ const BlogPost = () => {
             <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground leading-tight mb-4">
               {post.title}
             </h1>
-            <div className="flex items-center gap-3 text-sm text-primary-foreground/60">
+            <div className="flex items-center gap-3 text-sm text-primary-foreground/95">
               <time dateTime={post.date}>
                 {new Date(post.date).toLocaleDateString("sv-SE", {
                   year: "numeric",
@@ -145,17 +146,19 @@ const BlogPost = () => {
           <h2 className="font-serif text-2xl md:text-3xl font-bold text-primary-foreground mb-4">
             Sugen på att uppleva det själv?
           </h2>
-          <p className="text-primary-foreground/60 mb-8">
+          <p className="text-primary-foreground/95 mb-8">
             Boka din glampingvistelse vid Bergs Slussar och Göta kanal.
           </p>
           <Link
             to="/boka"
             className="inline-block bg-accent text-accent-foreground px-10 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-md"
           >
-            Boka nu →
+            Se lediga tält och datum →
           </Link>
         </div>
       </div>
+      </main>
+      <Footer />
     </div>
   );
 };

@@ -67,7 +67,7 @@ const articles: Record<"en" | "de", Record<Topic, Article>> = {
 export default function GuestInformation({ lang, topic }: { lang: "en" | "de"; topic: Topic }) {
   const { title, sections } = articles[lang][topic];
   return <LanguageProvider value={lang}><PageHead title={title} description={sections[0][1].split(". ")[0] + "."} /><Navbar solid />
-    <main className="container max-w-3xl space-y-8 pb-16 pt-28">
+    <main id="main-content" tabIndex={-1} className="canal-reading container max-w-3xl space-y-8 pb-16 pt-28">
       <h1 className="font-serif text-4xl font-bold">{title}</h1>
       {sections.map(([heading, body]) => <section key={heading}><h2 className="mb-2 text-xl font-semibold">{heading}</h2><p>{body}</p></section>)}
       {topic === "kontakt" && <><ChatWidget /><button className="min-h-11 underline" onClick={() => window.dispatchEvent(new Event("open-chat"))}>{lang === "en" ? "Message the host" : "Nachricht an den Gastgeber"}</button></>}

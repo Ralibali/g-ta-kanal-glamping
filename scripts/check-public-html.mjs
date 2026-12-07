@@ -24,6 +24,13 @@ for (const path of paths) {
     assert.equal(tags.length, 1, path + " " + selector);
     return tags[0];
   };
+  const main = one("main");
+  assert.equal(one(".canal-skip").getAttribute("href"), "#" + main.id, path + " skip link");
+  assert(doc.querySelector("footer"), path + " missing footer");
+  for (const selector of ['link[rel="icon"][type="image/svg+xml"]', 'link[rel="apple-touch-icon"]']) {
+    const icon = one(selector);
+    assert(existsSync("dist" + new URL(icon.href).pathname), path + " missing icon file");
+  }
   assert.equal(one('meta[name="robots"]').content, "index,follow,max-image-preview:large");
   assert.equal(one('link[rel="canonical"]').href, origin + path);
   assert.equal(one('meta[property="og:url"]').content, origin + path);

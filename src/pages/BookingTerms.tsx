@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import PageHead from "@/components/SiteMetaManager";
 import { ArrowLeft } from "lucide-react";
@@ -6,9 +7,10 @@ import { Link } from "react-router-dom";
 const BookingTerms = () => {
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="canal-reading min-h-screen">
       <div className="h-16"><Navbar solid /></div>
       <PageHead title="Bokningsvillkor" description="Villkor för din vistelse vid Bergs slussar. Läs om betalning, avbokning, incheckning, utcheckning och vad som ingår i boendet." />
+      <main id="main-content" tabIndex={-1}>
       {/* Header */}
       <div className="bg-primary text-primary-foreground py-16">
         <div className="container max-w-3xl">
@@ -141,6 +143,8 @@ const BookingTerms = () => {
           }}
         />
       </div>
+      </main>
+      <Footer />
     </div>
   );
 };

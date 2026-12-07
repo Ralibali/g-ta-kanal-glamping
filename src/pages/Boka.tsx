@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import "./Boka.css";
 import { useHydrated } from "@/hooks/useHydrated";
 import PageHead from "@/components/SiteMetaManager";
-import { bookUrl, rate } from "@/data/lodging";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Leaf, BedDouble, Flame, Sparkles, TreePine, Coffee, Waves, ListPlus, CalendarCheck, KeyRound, MailCheck, ChevronDown, ArrowRight, Mail } from "lucide-react";
+import { rate } from "@/data/lodging";
+import { useLocation } from "react-router-dom";
+import { BedDouble, Flame, Bath, TreePine, Coffee, Waves, ListPlus, CalendarCheck, KeyRound, MailCheck, ArrowRight, Mail } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LanguageProvider, type Lang } from "@/i18n/LanguageContext";
 import heroMobile from "@/assets/glamping-sunset-720.webp";
@@ -21,8 +22,6 @@ const PALETTE = {
   gold: "#795b37",
 };
 
-type BokaLang = "sv" | "en" | "de";
-
 const COPY = {
   sv: {
     nav: [
@@ -30,10 +29,6 @@ const COPY = {
       { label: "Våra tält", href: "#talten" },
       { label: "Vanliga frågor", href: "#faq" },
     ],
-    navBook: "Boka din vistelse",
-    navBookShort: "Boka",
-    menuOpen: "Öppna meny",
-    menuClose: "Stäng meny",
     stickyCta: "Se lediga datum",
     stickyCall: "Mejla oss",
     stickyStrap: "Incheckning från 15.00 · Utcheckning senast 11.00",
@@ -99,10 +94,6 @@ const COPY = {
       { label: "Our tents", href: "#talten" },
       { label: "FAQ", href: "#faq" },
     ],
-    navBook: "Book your stay",
-    navBookShort: "Book",
-    menuOpen: "Open menu",
-    menuClose: "Close menu",
     stickyCta: "See available dates",
     stickyCall: "Email us",
     stickyStrap: "Check-in from 3 pm · Check-out by 11 am",
@@ -168,10 +159,6 @@ const COPY = {
       { label: "Unsere Zelte", href: "#talten" },
       { label: "Häufige Fragen", href: "#faq" },
     ],
-    navBook: "Aufenthalt buchen",
-    navBookShort: "Buchen",
-    menuOpen: "Menü öffnen",
-    menuClose: "Menü schließen",
     stickyCta: "Freie Termine ansehen",
     stickyCall: "Schreiben Sie uns",
     stickyStrap: "Check-in ab 15 Uhr · Check-out bis 11 Uhr",
@@ -235,114 +222,6 @@ const COPY = {
 
 type Copy = typeof COPY.sv;
 
-const Header = ({ t, lang, onLang }: { t: Copy; lang: BokaLang; onLang: (l: BokaLang) => void }) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const textColor = scrolled ? PALETTE.text : PALETTE.white;
-  const languages: BokaLang[] = ["sv", "en", "de"];
-  const languageNames = { sv: "Svenska", en: "English", de: "Deutsch" };
-
-  return (
-    <header
-      className="fixed top-0 inset-x-0 z-50 transition-all duration-500"
-      style={{
-        background: scrolled ? PALETTE.white : "transparent",
-        borderBottom: scrolled ? `1px solid ${PALETTE.sand}66` : "1px solid transparent",
-        boxShadow: scrolled ? "0 6px 30px rgba(36,48,39,0.06)" : "none",
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between" style={{ paddingTop: scrolled ? 14 : 22, paddingBottom: scrolled ? 14 : 22, transition: "padding 300ms" }}>
-        <Link to={lang === "en" ? "/en" : lang === "de" ? "/de" : "/"} className="flex items-center gap-2.5" style={{ color: textColor }}>
-          <Leaf size={20} strokeWidth={1.6} />
-          <span className="font-serif text-lg md:text-xl tracking-tight" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500 }}>
-            Bergs Slussar Glamping
-          </span>
-        </Link>
-
-        <nav className="hidden lg:flex items-center gap-9">
-          {t.nav.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm hover:opacity-70 transition-opacity" style={{ color: textColor }}>
-              {l.label}
-            </a>
-          ))}
-          <div className="flex items-center gap-1 text-xs" style={{ color: textColor }}>
-            {languages.map((l) => (
-              <button
-                key={l}
-                onClick={() => onLang(l)}
-                className={`px-2 py-0.5 rounded-full border ${lang === l ? "font-semibold" : "opacity-70"}`}
-                style={{ borderColor: `${textColor}55` }}
-                aria-pressed={lang === l}
-              >{l.toUpperCase()}</button>
-            ))}
-          </div>
-          <a
-            href="#boka"
-            className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition-all hover:brightness-110"
-            style={{ background: PALETTE.primary, color: PALETTE.white }}
-          >
-            {t.navBook}
-          </a>
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
-          <div className="hidden items-center gap-1 text-[11px] sm:flex" style={{ color: textColor }}>
-            {languages.map((l) => (
-              <button key={l} onClick={() => onLang(l)} className={`px-1.5 py-0.5 rounded-full border ${lang === l ? "font-semibold" : "opacity-70"}`} style={{ borderColor: `${textColor}55` }} aria-pressed={lang === l}>{l.toUpperCase()}</button>
-            ))}
-          </div>
-          <a href="#boka" className="rounded-full px-4 py-2 text-sm font-medium" style={{ background: PALETTE.primary, color: PALETTE.white }}>
-            {t.navBookShort}
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="boka-mobile-nav"
-            aria-label={open ? t.menuClose : t.menuOpen}
-            className="p-2 rounded-md"
-            style={{ color: textColor }}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <div id="boka-mobile-nav" className="lg:hidden" style={{ background: PALETTE.white, borderTop: `1px solid ${PALETTE.sand}55` }}>
-          <div className="px-6 py-5 flex flex-col gap-4">
-            {t.nav.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="text-base py-2"
-                style={{ color: PALETTE.text, minHeight: 48 }}
-              >
-                {l.label}
-              </a>
-            ))}
-            <div role="group" aria-label={lang === "sv" ? "Språk" : lang === "en" ? "Language" : "Sprache"}
-              className="flex flex-wrap items-center gap-1 border-t pt-2 sm:hidden">
-              {languages.map(l => <button key={l} type="button" lang={l} aria-pressed={lang === l}
-                className="min-h-11 rounded-md px-3 text-sm aria-pressed:font-bold"
-                onClick={() => { setOpen(false); onLang(l); }}>{languageNames[l]}</button>)}
-            </div>
-          </div>
-        </div>
-      )}
-    </header>
-  );
-};
-
 const StickyMobileCTA = ({ t }: { t: Copy }) => {
   const [visible, setVisible] = useState(false);
   const [overBooking, setOverBooking] = useState(false);
@@ -403,7 +282,7 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
 };
 
 const Hero = ({ t }: { t: Copy }) => (
-  <section className="relative w-full min-h-[88vh] md:min-h-[92vh]">
+  <section className="relative w-full">
     <img
       src={heroImg}
       srcSet={`${heroMobile} 720w, ${heroImg} 1080w`}
@@ -422,14 +301,14 @@ const Hero = ({ t }: { t: Copy }) => (
       }}
     />
 
-    <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8 pt-32 md:pt-44 pb-28 md:pb-56" style={{ color: PALETTE.white }}>
+    <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8 pt-28 md:pt-36 pb-20 md:pb-32" style={{ color: PALETTE.white }}>
       <p className="boka-eyebrow mb-5" style={{ color: PALETTE.sand }}>
         {t.heroEyebrow}
       </p>
       <h1 className="text-[2.75rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.02] max-w-3xl mb-6" style={{ color: PALETTE.white }}>
         {t.heroTitle1}
         <br />
-        <em className="not-italic" style={{ fontStyle: "italic", color: PALETTE.white }}>{t.heroTitle2}</em>
+        {t.heroTitle2}
       </h1>
       <p className="text-base md:text-lg max-w-xl leading-relaxed mb-7" style={{ color: "#FFFDF8e0" }}>
         {t.heroLead}
@@ -440,7 +319,6 @@ const Hero = ({ t }: { t: Copy }) => (
           className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
           style={{ background: `${PALETTE.white}`, color: PALETTE.text }}
         >
-          <Sparkles size={15} strokeWidth={1.6} style={{ color: PALETTE.gold }} />
           {t.heroPrice}
         </span>
       </div>
@@ -471,9 +349,6 @@ const Hero = ({ t }: { t: Copy }) => (
       </div>
     </div>
 
-    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:block" style={{ color: `${PALETTE.white}99` }}>
-      <ChevronDown size={26} />
-    </div>
   </section>
 );
 
@@ -521,7 +396,7 @@ const Benefits = ({ t }: { t: Copy }) => {
   const icons = [
     <BedDouble size={22} strokeWidth={1.3} />,
     <Flame size={22} strokeWidth={1.3} />,
-    <Sparkles size={22} strokeWidth={1.3} />,
+    <Bath aria-hidden="true" size={22} strokeWidth={1.3} />,
     <TreePine size={22} strokeWidth={1.3} />,
     <Coffee size={22} strokeWidth={1.3} />,
     <Waves size={22} strokeWidth={1.3} />,
@@ -576,7 +451,7 @@ const Steps = ({ t }: { t: Copy }) => (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-14 mb-14">
         {t.steps.map((s) => (
           <div key={s.n}>
-            <div className="font-serif text-5xl mb-4" style={{ fontFamily: "'Cormorant Garamond', serif", color: PALETTE.sand }}>{s.n}</div>
+            <div className="text-5xl mb-4" style={{ color: PALETTE.sand }}>{s.n}</div>
             <h3 className="text-2xl mb-3" style={{ color: PALETTE.white }}>{s.title}</h3>
             <p className="text-[15px] leading-relaxed" style={{ color: "#FFFDF8cc" }}>{s.text}</p>
           </div>
@@ -624,7 +499,6 @@ interface BokaProps {
 
 const Boka = ({ lang: initialLang }: BokaProps = {}) => {
   const lang = initialLang ?? "sv";
-  const navigate = useNavigate();
   const location = useLocation();
   const hydrated = useHydrated();
   const cancelled = hydrated && new URLSearchParams(location.search).get("payment") === "cancelled";
@@ -635,8 +509,8 @@ const Boka = ({ lang: initialLang }: BokaProps = {}) => {
         <PageHead title={t.metaTitle} description={t.metaDesc} />
 
         <div className="boka-page">
-          <Header t={t} lang={lang} onLang={next => navigate({ pathname: bookUrl(next), search: location.search, hash: location.hash })} />
-          <main>
+          <Navbar sectionLinks={t.nav} />
+          <main id="main-content" tabIndex={-1}>
             <Hero t={t} />
             <BookingCard t={t} notice={cancelled ? {
               sv: "Du lämnade betalningen. Ett tält som reserverats i kassan hålls i högst 31 minuter från det att betalningen startade.",

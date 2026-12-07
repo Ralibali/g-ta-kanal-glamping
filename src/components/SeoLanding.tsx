@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import PageHead from "./SiteMetaManager";
 import Navbar from "@/components/Navbar";
@@ -40,7 +39,7 @@ const SeoLanding = ({
     <LanguageProvider value="sv">
       <PageHead title={title} description={description} />
       <Navbar solid />
-      <main className="pt-24">
+      <main id="main-content" tabIndex={-1} className="canal-reading pt-24">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -95,19 +94,15 @@ const SeoLanding = ({
         />
 
         <article className="container max-w-3xl py-12 md:py-20">
-          <nav className="text-sm text-muted-foreground mb-8 flex items-center flex-wrap gap-1">
+          <nav aria-label="Brödsmulor" className="text-sm text-muted-foreground mb-8 flex items-center flex-wrap gap-1">
             <Link to="/" className="hover:text-primary transition-colors">
               Hem
             </Link>
-            <ChevronRight size={14} className="text-muted-foreground" />
-            <span className="text-foreground">{breadcrumbLabel}</span>
+            <ChevronRight aria-hidden="true" size={14} className="text-muted-foreground" />
+            <span aria-current="page" className="text-foreground">{breadcrumbLabel}</span>
           </nav>
 
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div>
             <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
               {h1}
             </h1>
@@ -145,21 +140,12 @@ const SeoLanding = ({
               <p className="text-muted-foreground leading-relaxed mb-6 max-w-xl mx-auto">
                 {cta.text}
               </p>
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-block"
-              >
-                <Link
-                  to={ctaHref}
-                  className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg"
-                >
-                  {cta.button}
-                  <ArrowRight size={20} />
-                </Link>
-              </motion.div>
+              <a href={ctaHref} className="inline-flex min-h-11 items-center gap-3 bg-primary px-6 py-3 font-semibold text-primary-foreground hover:underline">
+                {cta.button}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
             </section>
-          </motion.div>
+          </div>
         </article>
       </main>
       <Footer />

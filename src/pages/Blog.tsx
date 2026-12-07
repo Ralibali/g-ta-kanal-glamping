@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import PageHead, { JsonLd } from "@/components/SiteMetaManager";
 import { Link } from "react-router-dom";
@@ -9,19 +10,20 @@ const SITE = "https://goglampingsweden.se";
 const Blog = () => {
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="canal-reading min-h-screen">
       <div className="h-16"><Navbar solid /></div>
       <PageHead title="Guider till Bergs slussar och Göta kanal" description="Planera en utflykt till Bergs slussar. Hitta lokala promenader, matställen och praktiska råd inför en natt vid Göta kanal." />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Hem", item: SITE + "/" },
         { "@type": "ListItem", position: 2, name: "Guider", item: SITE + "/blogg" },
       ] }} />
+      <main id="main-content" tabIndex={-1}>
       {/* Header */}
       <div className="bg-primary text-primary-foreground py-20 md:py-28">
         <div className="container max-w-4xl">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-primary-foreground/50 hover:text-primary-foreground/80 text-sm mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-primary-foreground/95 hover:text-primary-foreground/80 text-sm mb-8 transition-colors"
           >
             <ArrowLeft size={14} />
             Tillbaka till startsidan
@@ -29,7 +31,7 @@ const Blog = () => {
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             Guider till Bergs slussar och Göta kanal
           </h1>
-          <p className="text-primary-foreground/60 text-lg max-w-xl">
+          <p className="text-primary-foreground/95 text-lg max-w-xl">
             Inspiration, tips och berättelser från vår glamping vid Göta kanal.
           </p>
         </div>
@@ -90,16 +92,18 @@ const Blog = () => {
             Redo att uppleva det själv?
           </h2>
           <p className="text-muted-foreground mb-8">
-            Boka din glampingvistelse vid Göta kanal och skapa egna minnen.
+            Välj datum och se vilka av de tre tälten som är lediga.
           </p>
           <Link
             to="/boka"
             className="inline-block bg-accent text-accent-foreground px-10 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-md"
           >
-            Boka nu →
+            Se lediga tält och datum →
           </Link>
         </div>
       </div>
+      </main>
+      <Footer />
     </div>
   );
 };
