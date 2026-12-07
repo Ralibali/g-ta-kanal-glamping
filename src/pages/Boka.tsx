@@ -33,16 +33,9 @@ const COPY = {
     stickyCall: "Mejla oss",
     stickyStrap: "Incheckning från 15.00 · Utcheckning senast 11.00",
     heroEyebrow: "Glamping vid Göta kanal",
-    heroTitle1: "Sov mjukt.",
-    heroTitle2: "Vakna vid vattnet.",
-    heroLead: "Ombonade glampingtält med bäddade sängar, värme och el – mitt vid Bergs slussar, 15 minuter från Linköping.",
     heroPrice: `Från ${rate("sv")} kr per natt för en vuxen`,
-    heroCta: "Se lediga datum",
-    heroChip1: "Bäddade sängar",
-    heroChip2: "Privat uteplats",
-    heroChip3: "Värme och el",
     bookEyebrow: "Bokning",
-    bookTitle: "Hitta din vistelse",
+    bookTitle: "Boka din vistelse",
     bookLead: "Välj datum och antal gäster för att se lediga tält och aktuellt pris.",
     bookAssurances: [
       "Pris för dina datum",
@@ -98,16 +91,9 @@ const COPY = {
     stickyCall: "Email us",
     stickyStrap: "Check-in from 3 pm · Check-out by 11 am",
     heroEyebrow: "Glamping by the Göta Canal",
-    heroTitle1: "Sleep softly.",
-    heroTitle2: "Wake up by the water.",
-    heroLead: "Cosy glamping tents with made-up beds, heating and electricity – right by Bergs Locks, 15 minutes from Linköping.",
     heroPrice: `From SEK ${rate("en")} per night for one adult`,
-    heroCta: "See available dates",
-    heroChip1: "Made-up beds",
-    heroChip2: "Private terrace",
-    heroChip3: "Heating & electricity",
     bookEyebrow: "Booking",
-    bookTitle: "Find your stay",
+    bookTitle: "Book your stay",
     bookLead: "Pick dates and number of guests to see available tents and current prices.",
     bookAssurances: [
       "Price for your dates",
@@ -163,16 +149,9 @@ const COPY = {
     stickyCall: "Schreiben Sie uns",
     stickyStrap: "Check-in ab 15 Uhr · Check-out bis 11 Uhr",
     heroEyebrow: "Glamping am Göta-Kanal",
-    heroTitle1: "Weich schlafen.",
-    heroTitle2: "Am Wasser aufwachen.",
-    heroLead: "Gemütliche Glamping-Zelte mit bezogenen Betten, Heizung und Strom – direkt an den Schleusen von Berg, 15 Minuten von Linköping entfernt.",
     heroPrice: `Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen`,
-    heroCta: "Freie Termine ansehen",
-    heroChip1: "Bezogene Betten",
-    heroChip2: "Private Terrasse",
-    heroChip3: "Heizung & Strom",
     bookEyebrow: "Buchung",
-    bookTitle: "Finden Sie Ihren Aufenthalt",
+    bookTitle: "Aufenthalt buchen",
     bookLead: "Wählen Sie Daten und Gästezahl, um verfügbare Zelte und aktuelle Preise zu sehen.",
     bookAssurances: [
       "Preis für Ihren Zeitraum",
@@ -282,93 +261,33 @@ const StickyMobileCTA = ({ t }: { t: Copy }) => {
 };
 
 const Hero = ({ t }: { t: Copy }) => (
-  <section className="relative w-full">
-    <img
-      src={heroImg}
-      srcSet={`${heroMobile} 720w, ${heroImg} 1080w`}
-      sizes="100vw"
-      alt={t.heroEyebrow}
-      width={1920}
-      height={1280}
-      fetchPriority="high"
-      decoding="async"
-      className="absolute inset-0 w-full h-full object-cover"
-    />
-    <div
-      className="absolute inset-0"
-      style={{
-        background: `linear-gradient(180deg, rgba(36,48,39,0.55) 0%, rgba(36,48,39,0.35) 45%, rgba(36,48,39,0.7) 100%)`,
-      }}
-    />
-
-    <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8 pt-28 md:pt-36 pb-20 md:pb-32" style={{ color: PALETTE.white }}>
-      <p className="boka-eyebrow mb-5" style={{ color: PALETTE.sand }}>
-        {t.heroEyebrow}
-      </p>
-      <h1 className="text-[2.75rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.02] max-w-3xl mb-6" style={{ color: PALETTE.white }}>
-        {t.heroTitle1}
-        <br />
-        {t.heroTitle2}
-      </h1>
-      <p className="text-base md:text-lg max-w-xl leading-relaxed mb-7" style={{ color: "#FFFDF8e0" }}>
-        {t.heroLead}
-      </p>
-
-      <div className="flex flex-wrap items-center gap-2.5 mb-7">
-        <span
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
-          style={{ background: `${PALETTE.white}`, color: PALETTE.text }}
-        >
-          {t.heroPrice}
-        </span>
+  <header className="boka-intro">
+    <div className="boka-layout boka-intro-grid">
+      <div className="boka-intro-title">
+        <p className="boka-eyebrow">{t.heroEyebrow}</p>
+        <h1>{t.bookTitle}</h1>
       </div>
-
-      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-        <a
-          href="#boka"
-          className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium transition-transform hover:scale-[1.02]"
-          style={{ background: PALETTE.primary, color: PALETTE.white, minHeight: 56, boxShadow: "0 14px 30px -10px rgba(36,48,39,0.55)" }}
-        >
-          {t.heroCta}
-          <ArrowRight size={18} strokeWidth={1.8} />
-        </a>
-        <a
-          href="mailto:hej@goglampingsweden.se"
-          className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium border transition-colors"
-          style={{ borderColor: `${PALETTE.white}66`, color: PALETTE.white, minHeight: 56, background: "rgba(255,253,248,0.08)", backdropFilter: "blur(6px)" }}
-        >
-          <Mail size={17} strokeWidth={1.6} />
-          hej@goglampingsweden.se
-        </a>
-      </div>
-
-      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm" style={{ color: "#FFFDF8cc" }}>
-        <span className="inline-flex items-center gap-2"><BedDouble size={16} strokeWidth={1.5} /> {t.heroChip1}</span>
-        <span className="inline-flex items-center gap-2"><TreePine size={16} strokeWidth={1.5} /> {t.heroChip2}</span>
-        <span className="inline-flex items-center gap-2"><Flame size={16} strokeWidth={1.5} /> {t.heroChip3}</span>
-      </div>
+      <p className="boka-intro-price">{t.heroPrice}</p>
+      <img
+        src={heroMobile}
+        srcSet={`${heroMobile} 720w, ${heroImg} 1080w`}
+        sizes="(max-width: 600px) 26vw, (max-width: 1200px) 35vw, 390px"
+        alt=""
+        width={1080}
+        height={720}
+        className="boka-intro-photo"
+      />
     </div>
-
-  </section>
+  </header>
 );
 
 const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
-  <section id="boka" className="relative z-20 -mt-10 mb-16 scroll-mt-20 md:-mt-24 md:mb-24">
-    <div className="max-w-[1180px] mx-auto px-2 sm:px-6">
-      <div
-        className="rounded-[24px] px-2 py-5 sm:p-6 md:p-8"
-        style={{
-          background: PALETTE.white,
-          border: `1px solid ${PALETTE.sand}80`,
-          boxShadow: "0 30px 80px -30px rgba(36,48,39,0.18), 0 4px 14px -6px rgba(36,48,39,0.06)",
-        }}
-      >
-        <div className="max-w-3xl px-3 text-left mb-5 sm:px-0 md:mb-7">
-          <p className="boka-eyebrow mb-3" style={{ color: PALETTE.gold }}>{t.bookEyebrow}</p>
-          <h2 className="text-4xl md:text-5xl mb-3">{t.bookTitle}</h2>
-          <p className="text-base md:text-lg" style={{ color: "#3a4a3d" }}>
-            {t.bookLead}{" "}<a href="#talten" className="underline underline-offset-4">{t.compareTents}</a>
-          </p>
+  <section id="boka" className="boka-reservation" aria-label={t.bookEyebrow}>
+    <div className="boka-layout">
+      <div className="boka-reservation-inner">
+        <div className="boka-calendar-intro">
+          <p>{t.bookLead}</p>
+          <a href="#talten">{t.compareTents} <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
 
         {notice && <p role="status" className="mb-4 rounded-xl bg-muted p-4">{notice}</p>}
@@ -509,7 +428,7 @@ const Boka = ({ lang: initialLang }: BokaProps = {}) => {
         <PageHead title={t.metaTitle} description={t.metaDesc} />
 
         <div className="boka-page">
-          <Navbar sectionLinks={t.nav} />
+          <Navbar solid sectionLinks={t.nav} />
           <main id="main-content" tabIndex={-1}>
             <Hero t={t} />
             <BookingCard t={t} notice={cancelled ? {
