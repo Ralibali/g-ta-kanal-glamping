@@ -15,6 +15,7 @@ const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = blogPosts.find((p) => p.slug === slug);
   const editorialArticle = editorialArticles.find(p => p.slug === slug);
+  const contactGuide = editorialArticle?.ctaHref === "/kontakt";
 
   const canonical = post ? `${SITE}/blogg/${post.slug}` : `${SITE}/blogg`;
 
@@ -144,16 +145,16 @@ const BlogPost = () => {
       <div className="bg-primary py-16">
         <div className="container max-w-2xl text-center">
           <h2 className="font-serif text-2xl md:text-3xl font-bold text-primary-foreground mb-4">
-            Sugen på att uppleva det själv?
+            {contactGuide ? "Fråga oss före bokningen" : "Sugen på att uppleva det själv?"}
           </h2>
           <p className="text-primary-foreground/95 mb-8">
-            Boka din glampingvistelse vid Bergs Slussar och Göta kanal.
+            {contactGuide ? "Skriv vilka datum och vilket tält du funderar på." : "Boka din glampingvistelse vid Bergs Slussar och Göta kanal."}
           </p>
           <Link
-            to="/boka"
+            to={editorialArticle?.ctaHref ?? "/boka"}
             className="inline-block bg-accent text-accent-foreground px-10 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-md"
           >
-            Se lediga tält och datum →
+            {editorialArticle?.ctaLabel ?? "Se lediga tält och datum"} →
           </Link>
         </div>
       </div>

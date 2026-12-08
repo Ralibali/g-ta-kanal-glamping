@@ -31,7 +31,7 @@ const GlampingGotaKanal = () => {
           "@context": "https://schema.org",
           "@type": "TouristAttraction",
           "name": "Bergs Slussar",
-          "description": "Bergs slussar är en slusstrappa med sju slussar längs Göta kanal i Östergötland. En av kanalens mest besökta platser.",
+          "description": "Vid Bergs slussar ligger Carl Johans slusstrappa med sju sammankopplade slussar mellan gästhamnen och Roxen.",
           "url": "https://goglampingsweden.se/glamping-gota-kanal",
           "address": {
             "@type": "PostalAddress",
@@ -61,10 +61,14 @@ const GlampingGotaKanal = () => {
             <LandingPhotos />
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Göta kanals historia och Bergs Slussar</h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Göta kanal, ofta kallad "Sveriges blå band", invigdes 1832 efter över 20 års byggtid. Kanalen sträcker sig 190 km genom Sverige och förbinder Göteborg med Östersjön. Bergs Slussar är en av kanalens mest spektakulära platser – här finns en slusstrappa med hela sju slussar som lyfter båtarna 18,8 meter. Det är den längsta sammanhängande slusstappan i hela kanalsystemet, och varje sommar lockar den tusentals besökare som vill se båtarna passera genom de handmanövrerade slussarna.
+              Göta kanal går mellan Sjötorp vid Vänern och Mem vid Östersjön. Från tälten vid Oscars sluss kan du följa kanalen österut till gästhamnen i Berg. Där börjar <a className="underline" href="https://www.gotakanal.se/sv/se-gora/sevardheter/slussar-broar/carl-johans-slusstrappa">Carl Johans slusstrappa</a>. De sju sammankopplade slussarna tar båtarna 18,8 meter mellan gästhamnen och sjön Roxen.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Att bo här innebär att du lever mitt i kanalens puls. Under dagen kan du sitta på din tältveranda och se segelbåtar, turistbåtar och kanoter passera. På kvällen njuter du av solnedgången över det stilla kanalvattnet. Läs mer om Göta kanal och dess aktiviteter på{" "}
+              Vill du följa en slussning är gångvägen längs trappan en bra utgångspunkt. Börjar du vid gästhamnen går du
+              nedför mot sjön. På tillbakavägen blir det uppför, så du kan vända redan efter en eller två slussar om du vill
+              ta en kortare promenad. Vill du fortsätta hela vägen ner till Roxen, räkna med samma backe på vägen hem till tältet.
+              När båtarna passerar beror på säsong och trafik. Inför din promenad kan du läsa om
+              båtsäsongen hos{" "}
               <a href="https://www.gotakanal.se" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">gotakanal.se</a>.
             </p>
 
