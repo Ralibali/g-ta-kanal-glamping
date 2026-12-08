@@ -7,9 +7,19 @@ export default function BoendeBergsSlussar() {
   return <SeoLanding title="Boende vid Bergs Slussar – tält, pris och utrustning"
     description="Sov vid Oscars sluss i ett av tre glampingtält. Jämför bäddar, se pris per natt och hitta dusch och parkering vid Bergs slussar."
     canonical={siteOrigin + "/boende-bergs-slussar"} breadcrumbLabel="Boende vid Bergs Slussar" h1="Boende vid Bergs Slussar"
-    intro={<p>Vid Oscars sluss kan du stanna över natten i ett färdigbäddat tält, några minuters promenad från den stora slusstrappan. Här hittar du vad som ingår, vad som kostar extra och hur det ser ut sista biten fram till tältet.</p>}
+    intro={<p>Vid Bergs slussar kan du sova i glampingtält, boka rum på vandrarhemmet eller komma med egen husbil. Våra tre glampingtält står vid Oscars sluss och rymmer två till fyra gäster beroende på tält.</p>}
     sections={[
-      {h2:"Finns det hotell vid Bergs Slussar?",body:<><p>Vid slussarna kan du boka rum på Bergs Slussars vandrarhem eller bo i våra glampingtält med riktiga sängar, värme och el. Vill du ha ett traditionellt hotellrum med eget badrum finns hotell i Linköping, cirka 15 minuter bort med bil. Hos oss går du ungefär 150 meter till dusch och toalett i det gemensamma servicehuset.</p><p>Tälten står vid Oscars sluss på västra sidan av gästhamnen. Du kan alltså följa båtarna längs kanalen till fots efter incheckning. Vandrarhemmet och glampingen har olika värdar och egna bokningar.</p></>},
+      {
+        h2: "Finns det hotell vid Bergs Slussar?",
+        body: <>
+          <p>Vill du ha ett traditionellt hotellrum med eget badrum finns hotell i Linköping, cirka 15 minuter bort med bil. Vill du bo här vid kanalen beror valet främst på hur du vill sova.</p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><strong>En bäddad säng i tält.</strong> Hos oss ingår sänglinne, handdukar och värme. Dusch och toalett finns i ett gemensamt servicehus ungefär 150 meter från tälten. <Link to="/boka">Se lediga glampingtält</Link>.</li>
+            <li><strong>Rum eller stuga.</strong> Bergs Slussars vandrarhem och stugor ligger också vid kanalen. De har egen bokning. <a href="https://visitlinkoping.se/boende/bergs-slussar-vandrarhem-stugor/">Se vandrarhemmet och stugorna hos Visit Linköping</a>.</li>
+            <li><strong>Egen husbil eller husvagn.</strong> Vid hamnbassängen finns en ställplats på gräs. Där sover du i ditt eget fordon. <a href="https://www.bergsslussar.com/stallplats/">Se ställplatsens öppettider och villkor hos värden</a>.</li>
+          </ul>
+        </>,
+      },
       {h2:"Vilket tält passar ert sällskap?",body:<><TentComparison lang="sv" /><p>Är ni tre eller fyra kan ni välja Sjöbrisretreatet eller Naturkärnan. För två som vill dela en dubbelsäng passar alla tre tälten. Sängarna är bäddade när du kommer. Handdukar, el, värme, fläkt, minikylskåp, kaffe, te och slutstädning ingår. På uteplatsen finns plats att sitta ner med morgonkaffet innan du går till slussarna.</p></>},
       {h2:"Pris per natt",body:<p>En natt kostar från {rate()} kr för en vuxen. Datum, tält och antal gäster påverkar slutpriset. Välj hela sällskapet i <Link to="/boka">bokningen för att se totalpris och tillgänglighet</Link>. För en natt tidigt eller sent på säsongen finns särskilda råd om <Link to="/glamping-i-maj">glamping i maj</Link> och <Link to="/hostglamping">höstglamping i september</Link>.</p>},
       {h2:"Frukost vid kanalen",body:<p>Vi erbjuder inte frukost under 2027. Du kan ta med egen frukost och använda minikylen. Om ni tänker äta middag ute, kolla öppettiden för just den kvällen när ni väljer matställe.</p>},
