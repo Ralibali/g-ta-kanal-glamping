@@ -39,5 +39,8 @@ export const lodgingSchema = {
   },
   checkinTime: "15:00", checkoutTime: "11:00", email: "hej@goglampingsweden.se",
   image: siteOrigin + "/og-image.jpg",
-  sameAs: ["https://www.facebook.com/goglampingsweden"],
+  sameAs: [
+    "https://www.facebook.com/goglampingsweden",
+    "https://visitlinkoping.se/boende/bergs-slussar-glamping/",
+  ],
 };
