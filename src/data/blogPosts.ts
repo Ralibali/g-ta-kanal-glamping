@@ -29,7 +29,7 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   ...editorialArticles.map((article, index) => ({
-    slug: article.slug, title: article.title, excerpt: article.intro, date: article.publishedDate,
+    slug: article.slug, title: article.title, excerpt: article.intro, date: article.publishedDate, updated: article.updatedDate,
     readTime: '5 min', heroImage: [entrancePhoto, glampingInterior, eveningPhoto, glampingInteriorWide, glampingView, pathPhoto, glampingSunset, glampingExterior][index % 8], images: [], metaDescription: article.metaDescription,
     content: article.intro + '\n\n' + article.sections.map(s => `## ${s.heading}\n\n${s.content}`).join('\n\n'),
   })),

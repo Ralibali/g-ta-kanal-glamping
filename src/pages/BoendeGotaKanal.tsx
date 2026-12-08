@@ -12,21 +12,15 @@ const BoendeGotaKanal = () => {
       intro={
         <>
           <p>
-            Boende vid Göta kanal innebär för många en romantisk dröm – en
-            kanal som slingrar sig genom landskapet, slussar i trä och sten
-            och en tystnad som är svår att hitta i städer. Hos oss vid Bergs
-            Slussar bor du i ombonade glampingtält bara några meter från
-            själva kanalen, mitt i ett av Östergötlands mest älskade
-            kanalpartier.
+            Våra tre tält står på ängen vid Oscars sluss i Berg. Kommer du med bil
+            lämnar du den på besöksparkeringen och går sista biten med packningen.
+            Från tältet kan du följa dragvägen mot gästhamnen och fortsätta ner till Roxen.
           </p>
           <p>
-Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats
-            för upp till fyra gäster vardera. Tält 3 har plats för högst två gäster.
-            Dessutom ingår värme, el och minikylskåp. Det är ett naturnära boende vid Göta kanal
-            för dig som vill ha lugnet och utsikten utan att kompromissa på
-            komforten. Du bor i Vreta Kloster, en kort bilresa från
-            Linköping, och har slussarna, Roxen och historiska sevärdheter
-            inom gångavstånd.
+            Sjöbrisretreatet och Naturkärnan har dubbelsäng och en mindre bäddsoffa
+            och rymmer upp till fyra gäster vardera. Lugnets yta rymmer två.
+            Alla tre har bäddade sängar, el, värme och minikyl. Dusch och toalett
+            finns i servicehuset ungefär 150 meter från tälten.
           </p>
         </>
       }
@@ -132,11 +126,11 @@ Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats
       faqs={[
         {
           q: "Hur nära Göta kanal ligger tälten?",
-          a: "Tälten ligger inom någon minuts promenad från kanalen och slusstrappan vid Bergs Slussar. Du har kanalutsikt från området.",
+          a: "Tälten står vid Oscars sluss. Den stora slusstrappan, Carl Johans slussar, ligger på andra sidan gästhamnen mot Roxen.",
         },
         {
-          q: "Kan jag se båtar slussa från boendet?",
-          a: "Ja, under båtsäsongen passerar fritidsbåtar slussarna dagligen. Det är ett av områdets mest uppskattade inslag.",
+          q: "Var kan jag se båtar slussa?",
+          a: "Gå längs kanalen till gästhamnen och följ gångvägen utmed Carl Johans slusstrappa. När en båt passerar kan du se den från gångvägen.",
         },
         {
           q: "Finns det möjlighet att cykla längs kanalen?",
@@ -148,7 +142,7 @@ Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats
         },
         {
           q: "Hur tidigt på året har ni öppet?",
-          a: "Säsongen startar i maj när nätterna blivit milda och pågår till september. Boka tidigt för bästa val av datum.",
+          a: "Öppningsdatum kan variera mellan säsongerna. Välj dina datum och antal gäster i kalendern för att se vilka tält som går att boka.",
         },
       ]}
       cta={{
