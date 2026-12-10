@@ -3,8 +3,8 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import ChatWidget from "@/components/ChatWidget";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PageHead from "@/components/SiteMetaManager";
-import { mapUrl, bookUrl, rate } from "@/data/lodging";
+import PageHead, { JsonLd } from "@/components/SiteMetaManager";
+import { mapUrl, bookUrl, rate, siteOrigin, lodgingSchema, contactDetails, contactAddress } from "@/data/lodging";
 
 type Topic = "kontakt" | "glamping-linkoping" | "bokningsvillkor" | "integritet";
 type Article = { title: string; sections: [string, string][] };
@@ -67,12 +67,18 @@ const articles: Record<"en" | "de", Record<Topic, Article>> = {
 export default function GuestInformation({ lang, topic }: { lang: "en" | "de"; topic: Topic }) {
   const { title, sections } = articles[lang][topic];
   return <LanguageProvider value={lang}><PageHead title={title} description={sections[0][1].split(". ")[0] + "."} /><Navbar solid />
+    {topic === "kontakt" && <><JsonLd data={lodgingSchema} /><JsonLd data={{
+      "@context": "https://schema.org", "@type": "ContactPage",
+      "@id": `${siteOrigin}/${lang}/kontakt#webpage`,
+      name: title, url: `${siteOrigin}/${lang}/kontakt`, inLanguage: lang,
+      mainEntity: { "@id": lodgingSchema["@id"] },
+    }} /></>}
     <main id="main-content" tabIndex={-1} className="canal-reading container max-w-3xl space-y-8 pb-16 pt-28">
       <h1 className="font-serif text-4xl font-bold">{title}</h1>
       {sections.map(([heading, body]) => <section key={heading}><h2 className="mb-2 text-xl font-semibold">{heading}</h2><p>{body}</p></section>)}
       {topic === "kontakt" && <><ChatWidget /><button className="min-h-11 underline" onClick={() => window.dispatchEvent(new Event("open-chat"))}>{lang === "en" ? "Message the host" : "Nachricht an den Gastgeber"}</button></>}
-      <address className="flex flex-wrap gap-4 not-italic underline"><a href="mailto:hej@goglampingsweden.se">hej@goglampingsweden.se</a><a href="tel:+46722254993">+46 72 225 49 93</a></address>
-      {(topic === "kontakt" || topic === "glamping-linkoping") && <a className="block underline" href={mapUrl}>Oscars Slussar 2 · Google Maps</a>}
+      <address className="flex flex-wrap gap-4 not-italic underline"><a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a><a href={`tel:${contactDetails.telephone}`}>{contactDetails.displayPhone}</a></address>
+      {(topic === "kontakt" || topic === "glamping-linkoping") && <a className="block underline" href={mapUrl}>{contactAddress} · Google Maps</a>}
       <Link to={bookUrl(lang)} className="inline-block rounded-full bg-primary px-6 py-3 text-white">{lang === "en" ? "Check available dates" : "Freie Termine ansehen"}</Link>
     </main><Footer /></LanguageProvider>;
 }

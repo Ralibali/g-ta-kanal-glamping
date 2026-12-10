@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { mapUrl } from "@/data/lodging";
 
 /**
- * Global listener for contact-intent clicks (tel:, mailto:, sms:) and
+ * Global listener for contact-intent clicks (tel:, mailto:, sms:, our map) and
  * outgoing links to the StayBoost booking page (opened in a separate window).
  * Uses only low-cardinality props — never a destination that contains a user
  * identifier.
@@ -10,8 +11,8 @@ import { trackEvent } from "@/lib/analytics";
 export function useContactLinkTracking() {
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+      const target = e.target;
+      if (!(target instanceof Element)) return;
       const anchor = target.closest("a");
       if (!anchor) return;
       const href = anchor.getAttribute("href") || "";
@@ -27,6 +28,11 @@ export function useContactLinkTracking() {
       }
       if (href.startsWith("sms:")) {
         trackEvent("Contact Click", { product_category: "contact", source: "sms" });
+        return;
+      }
+      if (href === mapUrl) {
+        // A map open is intent to visit, not a booking or a completed sale.
+        trackEvent("Contact Click", { product_category: "contact", source: "map" });
         return;
       }
 

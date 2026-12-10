@@ -2,6 +2,20 @@ import type { Lang } from "@/i18n/LanguageContext";
 
 export const siteOrigin = "https://goglampingsweden.se";
 export const brand = "Bergs Slussar Glamping";
+// Published contact details, shared by visible contact links and structured data.
+export const contactDetails = {
+  telephone: "+46722254993",
+  displayPhone: "+46 72 225 49 93",
+  email: "hej@goglampingsweden.se",
+  address: {
+    streetAddress: "Oscars Slussar 2",
+    postalCode: "590 77",
+    addressLocality: "Vreta Kloster",
+    addressRegion: "Östergötland",
+    addressCountry: "SE",
+  },
+};
+export const contactAddress = `${contactDetails.address.streetAddress}, ${contactDetails.address.postalCode} ${contactDetails.address.addressLocality}`;
 export const nightlyRate = 700;
 export const rate = (lang: Lang = "sv") => new Intl.NumberFormat(
   { sv: "sv-SE", en: "en-GB", de: "de-DE" }[lang],
@@ -26,7 +40,8 @@ export const lodgingSchema = {
   "@context": "https://schema.org", "@type": "LodgingBusiness", "@id": siteOrigin + "/#lodging",
   name: brand, alternateName: "Go Glamping Sweden", url: siteOrigin + "/",
   parentOrganization: { "@type": "Organization", name: "Aurora Media AB" },
-  address: { "@type": "PostalAddress", streetAddress: "Oscars Slussar 2", postalCode: "590 77", addressLocality: "Vreta Kloster", addressRegion: "Östergötland", addressCountry: "SE" },
+  address: { "@type": "PostalAddress", ...contactDetails.address },
+  telephone: contactDetails.telephone,
   geo: { "@type": "GeoCoordinates", ...geo }, hasMap: mapUrl,
   priceRange: "SEK " + nightlyRate + "+", currenciesAccepted: "SEK",
   potentialAction: {
@@ -37,7 +52,7 @@ export const lodgingSchema = {
       urlTemplate: siteOrigin + bookUrl(lang),
     })),
   },
-  checkinTime: "15:00", checkoutTime: "11:00", email: "hej@goglampingsweden.se",
+  checkinTime: "15:00", checkoutTime: "11:00", email: contactDetails.email,
   image: siteOrigin + "/og-image.jpg",
   sameAs: [
     "https://www.facebook.com/goglampingsweden",
