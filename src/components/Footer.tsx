@@ -1,4 +1,4 @@
-import { homeUrl, bookUrl, mapUrl } from "@/data/lodging";
+import { homeUrl, bookUrl, mapUrl, contactDetails, contactAddress } from "@/data/lodging";
 import { Mail, MessageCircle } from "lucide-react";
 import { useLang, t } from "@/i18n/LanguageContext";
 
@@ -41,14 +41,15 @@ const Footer = () => {
           <div>
             <p className="font-semibold mb-4 text-white/90">{t(lang, "Kontakt", "Contact", "Kontakt")}</p>
             <div className="flex flex-col gap-3 text-sm text-white/60">
+              <address className="not-italic">{contactAddress}</address>
               <a href={(lang === "sv" ? "" : "/" + lang) + "/kontakt"}
                 className="hover:text-white flex items-center gap-2 transition-colors text-left"
               >
                 <MessageCircle size={14} aria-hidden="true" /> {t(lang, "Kontakta oss", "Contact us", "Kontakt")}
               </a>
-              <a href="tel:+46722254993" className="hover:text-white">+46 72 225 49 93</a>
-              <a href="mailto:hej@goglampingsweden.se" className="hover:text-white flex items-center gap-2 transition-colors">
-                <Mail size={14} aria-hidden="true" /> hej@goglampingsweden.se
+              <a href={`tel:${contactDetails.telephone}`} className="hover:text-white">{contactDetails.displayPhone}</a>
+              <a href={`mailto:${contactDetails.email}`} className="hover:text-white flex items-center gap-2 transition-colors">
+                <Mail size={14} aria-hidden="true" /> {contactDetails.email}
               </a>
               <a
                 href={mapUrl}

@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import PageHead from "./SiteMetaManager";
+import PageHead, { JsonLd } from "./SiteMetaManager";
 import Navbar from "@/components/Navbar";
 import LandingPhotos from "./LandingPhotos";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { lodgingSchema } from "@/data/lodging";
 
 export type SeoFaq = { q: string; a: string };
 
@@ -34,10 +35,12 @@ const SeoLanding = ({
 }: SeoLandingProps) => {
 
   const ctaHref = cta.href ?? "/boka";
+  const isContactPage = canonical.endsWith("/kontakt");
 
   return (
     <LanguageProvider value="sv">
       <PageHead title={title} description={description} />
+      {isContactPage && <JsonLd data={lodgingSchema} />}
       <Navbar solid />
       <main id="main-content" tabIndex={-1} className="canal-reading pt-24">
         <script
@@ -45,10 +48,13 @@ const SeoLanding = ({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "WebPage",
+              "@type": isContactPage ? "ContactPage" : "WebPage",
+              "@id": canonical + "#webpage",
               name: title,
               description,
               url: canonical,
+              about: { "@id": lodgingSchema["@id"] },
+              ...(isContactPage ? { mainEntity: { "@id": lodgingSchema["@id"] } } : {}),
             }),
           }}
         />

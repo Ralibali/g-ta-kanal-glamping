@@ -1,4 +1,4 @@
-import { mapUrl, mapQuery } from "@/data/lodging";
+import { mapUrl, mapQuery, contactAddress } from "@/data/lodging";
 import ExternalEmbedGate from '@/components/ExternalEmbedGate';
 import { motion } from "framer-motion";
 import { MapPin, Car, Bus, ExternalLink } from "lucide-react";
@@ -36,7 +36,7 @@ const MapSection = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">{t(lang, "Adress", "Address", "Adresse")}</p>
-                  <p className="text-muted-foreground">Oscars Slussar 2, Vreta Kloster</p>
+                  <p className="text-muted-foreground">{contactAddress}</p>
                   <p className="text-muted-foreground text-sm">
                     {t(lang, "(ca 15 min från Linköping)", "(approx. 15 min from Linköping)", "(etwa 15 Minuten von Linköping)")}
                   </p>
