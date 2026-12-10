@@ -4,8 +4,8 @@ import SeoLanding from "@/components/SeoLanding";
 const BoendeGotaKanal = () => {
   return (
     <SeoLanding
-      title="Boende vid Göta kanal – glamping i Vreta Kloster"
-      description="Boende vid Göta kanal i Östergötland. Glampingtält vid Bergs Slussar med bäddade sängar, värme och el. Bo nära kanalen, Roxen och Linköping."
+      title="Boende vid Göta kanal – glamping vid Bergs slussar"
+      description="Bo i ett av tre glampingtält vid Bergs slussar. Bäddade sängar, värme och minikyl, med plats för upp till fyra gäster. Se lediga datum och totalpris."
       canonical="https://goglampingsweden.se/boende-gota-kanal"
       breadcrumbLabel="Boende vid Göta kanal"
       h1="Boende vid Göta kanal – glamping vid Bergs Slussar"
@@ -21,6 +21,16 @@ const BoendeGotaKanal = () => {
             och rymmer upp till fyra gäster vardera. Lugnets yta rymmer två.
             Alla tre har bäddade sängar, el, värme och minikyl. Dusch och toalett
             finns i servicehuset ungefär 150 meter från tälten.
+          </p>
+          <p>
+            <Link to="/boka" className="text-primary underline underline-offset-4">
+              Se lediga tält och totalpris för dina datum
+            </Link>
+            {" eller "}
+            <Link to="/boende-bergs-slussar#tent-comparison" className="text-primary underline underline-offset-4">
+              jämför tältens bäddar och antal gäster
+            </Link>
+            .
           </p>
         </>
       }
@@ -46,7 +56,7 @@ const BoendeGotaKanal = () => {
           ),
         },
         {
-          h2: "Glamping vid Göta kanal med komfort som ett hotell",
+          h2: "Vad ingår när du bor i glampingtältet?",
           body: (
             <>
               <p>
@@ -125,6 +135,14 @@ const BoendeGotaKanal = () => {
       ]}
       faqs={[
         {
+          q: "Hur ser jag totalpriset för vårt sällskap?",
+          a: "Välj datum och ange alla gäster på bokningssidan. Då visas vilka tält som är lediga och vad vistelsen kostar. Kontrollera valda tillval och totalpriset innan du slutför bokningen.",
+        },
+        {
+          q: "Vilka tider gäller och erbjuds frukost?",
+          a: "Ordinarie incheckning börjar klockan 15 och utcheckning sker senast klockan 11. Vi erbjuder inte frukost under 2027. Ta gärna med egen frukost och förvara den i tältets minikyl.",
+        },
+        {
           q: "Hur nära Göta kanal ligger tälten?",
           a: "Tälten står vid Oscars sluss. Den stora slusstrappan, Carl Johans slussar, ligger på andra sidan gästhamnen mot Roxen.",
         },
@@ -147,8 +165,8 @@ const BoendeGotaKanal = () => {
       ]}
       cta={{
         heading: "Boka boende vid Göta kanal",
-        text: "Glamping vid en av kanalens vackraste platser – med allt du behöver för en avkopplande vistelse.",
-        button: "Boka glamping",
+        text: "Välj datum och antal gäster för att se vilket tält som passar och vad hela vistelsen kostar.",
+        button: "Se lediga tält och totalpris",
       }}
     />
   );
