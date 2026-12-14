@@ -252,11 +252,18 @@ describe("StayBoost website integration", () => {
     render(<BookingWidget />);
     const iframe = getFrame();
     const post = vi.spyOn(iframe.contentWindow!, "postMessage");
-    vi.spyOn(iframe, "getBoundingClientRect").mockReturnValue({ top: -250, bottom: 1850, height: 2100 } as DOMRect);
+    const rect = vi.spyOn(iframe, "getBoundingClientRect");
+    rect.mockReturnValue({ top: -250, bottom: 1850, height: 2100, width: 364.75 } as DOMRect);
     vi.stubGlobal("innerHeight", 800);
     send(iframe, { type: "stayboost:ready" });
     act(() => window.dispatchEvent(new Event("scroll")));
     expect(frames).toHaveLength(1);
+    act(() => frames.splice(0).forEach((callback) => callback(0)));
+    expect(post).toHaveBeenCalledExactlyOnceWith({ type: "stayboost:viewport", top: 250, height: 800, width: 364 }, "https://stayboost.se");
+
+    post.mockClear();
+    rect.mockReturnValue({ top: -250, bottom: 1850, height: 2100, width: 0 } as DOMRect);
+    act(() => window.dispatchEvent(new Event("resize")));
     act(() => frames.splice(0).forEach((callback) => callback(0)));
     expect(post).toHaveBeenCalledExactlyOnceWith({ type: "stayboost:viewport", top: 250, height: 800 }, "https://stayboost.se");
   });
