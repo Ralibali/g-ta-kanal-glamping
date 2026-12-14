@@ -86,9 +86,10 @@ function StayboostFrame({ slug }: { slug: string }) {
       const element = frame.current;
       const target = element?.contentWindow;
       if (!element || !target) return;
-      const area = visibleFrameArea(element.getBoundingClientRect(), window.innerHeight);
+      const rect = element.getBoundingClientRect();
+      const area = visibleFrameArea(rect, window.innerHeight);
       setFrameInView(frameFillsScreen(area, window.innerHeight));
-      if (area) target.postMessage({ type: "stayboost:viewport", ...area }, STAYBOOST_ORIGIN);
+      if (area) target.postMessage({ type: "stayboost:viewport", ...area, width: Math.floor(rect.width) }, STAYBOOST_ORIGIN);
     };
     const scheduleViewport = () => {
       if (!viewportRequest) viewportRequest = window.requestAnimationFrame(sendViewport);
