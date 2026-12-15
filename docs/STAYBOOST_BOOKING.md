@@ -6,7 +6,7 @@ StayBoost is the website's only booking system. Sirvoy's booking, availability a
 ## Booking form
 
 - The home page and the Swedish, English and German booking pages embed
-  `https://stayboost.se/boka/anlaggning-c96440?lang=sv|en|de&embed=goglamping&returnTo=goglamping`.
+  `https://stayboost.se/boka/anlaggning-c96440?lang=sv|en|de&embed=goglamping&returnTo=goglamping&returnOnCancel=1`.
 - `VITE_STAYBOOST_PROPERTY_SLUG` is an optional build setting for another property.
   An invalid value shows the contact fallback instead of a form.
 - The parent accepts messages only from the mounted frame at exactly
@@ -27,8 +27,13 @@ StayBoost is the website's only booking system. Sirvoy's booking, availability a
   `/boka?payment=paid#boka` (`/en/boka` and `/de/boka` in those languages). The
   page then opens the frame with `payment=paid`. The frame shows the booking it
   saved before Stripe, with the link to the guest page, and sends `booking_paid`
-  once StayBoost has the payment. The address carries no booking data. A guest
-  who leaves Stripe without paying comes back to `?payment=cancelled`, as before.
+  once StayBoost has the payment. The address carries no booking data.
+- `returnOnCancel=1` tells StayBoost the page also passes `payment=cancelled`
+  to the frame. The frame checks the guest's saved reservation. Guests who
+  leave checkout can resume the same Stripe session while the hold lasts.
+  A return link alone cannot release a tent or confirm payment. StayBoost
+  keeps its guest page as a fallback for older builds and blocked storage.
+  This requires the updated StayBoost frame and `booking-engine` function.
 - The page tells the frame which part of it is visible (`stayboost:viewport`), so
   StayBoost opens its dialogs where the guest is looking.
 - StayBoost answers the handshake from both `goglampingsweden.se` and

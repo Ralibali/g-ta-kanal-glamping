@@ -1,7 +1,7 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import editorialArticles from '@/content/editorial/articles.json';
-import { EditorialBody } from '@/components/EditorialBody';
+import { ArticleBlock, EditorialBody } from '@/components/EditorialBody';
 import NotFound from "./NotFound";
 import PageHead, { JsonLd, PrivateHead } from "@/components/SiteMetaManager";
 import { brand } from "@/data/lodging";
@@ -22,24 +22,21 @@ const BlogPost = () => {
   if (!post) return <><PrivateHead /><NotFound /></>;
 
 
-  // Simple markdown-ish rendering: split by ## headings and paragraphs
   const renderContent = (content: string) => {
-    const lines = content.trim().split("\n");
+    const blocks = content.trim().split(/\n\s*\n/);
     const elements: JSX.Element[] = [];
     let imageIndex = 0;
 
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (!line) continue;
+    for (let i = 0; i < blocks.length; i++) {
+      const block = blocks[i];
 
-      if (line.startsWith("## ")) {
-        // Insert an image before every second heading if available
+      if (block.startsWith("## ")) {
         if (imageIndex < post.images.length && elements.length > 2) {
           elements.push(
             <img
               key={`img-${imageIndex}`}
               src={post.images[imageIndex]}
-              alt={post.imageAlts?.[imageIndex] ?? line.replace("## ", "")}
+              alt={post.imageAlts?.[imageIndex] ?? block.slice(3)}
               className="rounded-2xl w-full my-8"
               loading="lazy"
             />
@@ -51,34 +48,12 @@ const BlogPost = () => {
             key={`h-${i}`}
             className="font-serif text-2xl font-bold text-foreground mt-10 mb-4"
           >
-            {line.replace("## ", "")}
+            {block.slice(3)}
           </h2>
-        );
-      } else if (line.startsWith("- **")) {
-        elements.push(
-          <li
-            key={`li-${i}`}
-            className="text-muted-foreground leading-relaxed ml-4"
-            dangerouslySetInnerHTML={{
-              __html: line
-                .replace(/^- /, "")
-                .replace(/\*\*(.*?)\*\*/g, "<strong class='text-foreground'>$1</strong>")
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href='$2' class='text-primary hover:underline font-medium'>$1</a>")
-                .replace(/–/g, "–"),
-            }}
-          />
         );
       } else {
         elements.push(
-          <p
-            key={`p-${i}`}
-            className="text-muted-foreground leading-relaxed mb-4"
-            dangerouslySetInnerHTML={{
-              __html: line
-                .replace(/\*\*(.*?)\*\*/g, "<strong class='text-foreground'>$1</strong>")
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href='$2' class='text-primary hover:underline font-medium'>$1</a>"),
-            }}
-          />
+          <ArticleBlock key={i} text={block} className="text-muted-foreground leading-relaxed mb-4" />
         );
       }
     }

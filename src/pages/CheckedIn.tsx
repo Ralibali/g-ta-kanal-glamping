@@ -226,11 +226,11 @@ const CheckedIn = ({ initialLang = "sv" }: { initialLang?: Lang } = {}) => {
             <ArrowRight size={16} />
           </Link>
           <a
-            href="mailto:info@auroramedia.se"
+            href="mailto:hej@goglampingsweden.se"
             className="flex items-center justify-center gap-2 w-full border border-primary-foreground/25 text-primary-foreground rounded-xl py-3 text-sm"
           >
             <Mail size={15} />
-            {t.help} info@auroramedia.se
+            {t.help} hej@goglampingsweden.se
           </a>
           <div className="text-center">
             <Link to={homeUrl(lang)} className="text-primary-foreground/60 hover:text-primary-foreground text-sm">

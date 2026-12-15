@@ -51,7 +51,7 @@
 .canal-book:hover { background: #fff; }
 .canal-secondary { color: #fff; }
 .canal-secondary:hover, .canal-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.canal-facts { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--canal-rule); margin: 18px 0 0; }
+.canal-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid var(--canal-rule); margin: 18px 0 0; }
 .canal-facts > div { padding: 15px clamp(14px, 1.7vw, 27px); }
 .canal-facts > div + div { border-left: 1px solid var(--canal-rule); }
 .canal-facts dt { font-size: 14px; color: var(--canal-muted); }
@@ -178,3 +178,9 @@
 .canal-guide-hero img, .canal-guide-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
 .canal-guide-hero img { z-index: -2; object-fit: cover; }
 .canal-guide-hero::before { content: ""; z-index: -1; background: linear-gradient(to bottom,rgba(28,27,22,.16),rgba(28,27,22,.88)); }
+
+@media (max-width: 860px) {
+  .canal-facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .canal-facts > div:nth-child(odd) { border-left: 0; }
+  .canal-facts > div:nth-child(n+3) { border-top: 1px solid var(--canal-rule); }
+}

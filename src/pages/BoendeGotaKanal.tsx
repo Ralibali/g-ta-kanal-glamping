@@ -29,8 +29,7 @@ const BoendeGotaKanal = () => {
             {" eller "}
             <Link to="/boende-bergs-slussar#tent-comparison" className="text-primary underline underline-offset-4">
               jämför tältens bäddar och antal gäster
-            </Link>
-            .
+            </Link>.
           </p>
         </>
       }
@@ -70,14 +69,12 @@ const BoendeGotaKanal = () => {
               <p>
                 Egen frukost kan förvaras i minikylen. Är du nyfiken på alla
                 detaljer kring just glamping-konceptet hittar du dem på vår
-                sida om{" "}
-                <Link
+                sida om <Link
                   to="/glamping-gota-kanal"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping vid Göta kanal
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),
@@ -95,14 +92,12 @@ const BoendeGotaKanal = () => {
                 Vadstena under en dagsutflykt.
               </p>
               <p>
-                Mer info om vägen hit hittar du under{" "}
-                <Link
+                Mer info om vägen hit hittar du under <Link
                   to="/glamping-linkoping"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping nära Linköping
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),
@@ -120,14 +115,12 @@ const BoendeGotaKanal = () => {
                 än bara kanalen.
               </p>
               <p>
-                Läs gärna mer om regionen som helhet på{" "}
-                <Link
+                Läs gärna mer om regionen som helhet på <Link
                   to="/glamping-ostergotland"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping i Östergötland
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),

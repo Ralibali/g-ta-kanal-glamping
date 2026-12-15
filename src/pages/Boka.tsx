@@ -1,8 +1,9 @@
+import { nightlyPrices } from "@/data/season";
 import { useEffect, useState } from "react";
 import "./Boka.css";
 import { useHydrated } from "@/hooks/useHydrated";
 import PageHead from "@/components/SiteMetaManager";
-import { rate } from "@/data/lodging";
+import SeasonPrices from "@/components/SeasonPrices";
 import { useLocation } from "react-router-dom";
 import { BedDouble, Flame, Bath, TreePine, Coffee, Waves, ListPlus, CalendarCheck, KeyRound, MailCheck, ArrowRight, Mail } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
@@ -33,7 +34,7 @@ const COPY = {
     stickyCall: "Mejla oss",
     stickyStrap: "Incheckning från 15.00 · Utcheckning senast 11.00",
     heroEyebrow: "Glamping vid Göta kanal",
-    heroPrice: `Från ${rate("sv")} kr per natt för en vuxen`,
+    heroPrice: `Säsongen 2027 · ${nightlyPrices()}`,
     bookEyebrow: "Bokning",
     bookTitle: "Boka din vistelse",
     bookLead: "Välj datum och antal gäster för att se lediga tält och aktuellt pris.",
@@ -69,7 +70,7 @@ const COPY = {
     faqTitle: "Bra att veta",
     faqs: [
       { q: "När kan vi checka in?", a: "Incheckning sker från klockan 15:00. Du får en personlig incheckningslänk via e-post med kod och praktisk information innan ankomst." },
-      { q: "När behöver vi checka ut?", a: "Utcheckning sker senast klockan 11:00. Vill ni stanna längre kan sen utcheckning ofta läggas till mot en tilläggsavgift." },
+      { q: "När behöver vi checka ut?", a: "Utcheckning sker senast klockan 11:00. Sen utcheckning kl. 12 går att välja i mån av plats. Se prislistan vid kalendern." },
       { q: "Finns det toalett och dusch?", a: "Ja, det finns ett servicehus med moderna toaletter och duschar i närheten av tälten." },
       { q: "Kan vi lägga till frukost?", a: "Vi erbjuder inte frukost under 2027. Det finns en minikyl för egen frukost. Dina bokade tillval visas i bokningsbekräftelsen via e-post och på din gästsida." },
       { q: "Får barn bo i tälten?", a: "Ja, barn är varmt välkomna. Tält 1 och 2 har plats för upp till fyra gäster vardera med dubbelsäng och en mindre bäddsoffa för två. Tält 3 har plats för högst två gäster." },
@@ -91,7 +92,7 @@ const COPY = {
     stickyCall: "Email us",
     stickyStrap: "Check-in from 3 pm · Check-out by 11 am",
     heroEyebrow: "Glamping by the Göta Canal",
-    heroPrice: `From SEK ${rate("en")} per night for one adult`,
+    heroPrice: `2027 season · ${nightlyPrices("en")}`,
     bookEyebrow: "Booking",
     bookTitle: "Book your stay",
     bookLead: "Pick dates and number of guests to see available tents and current prices.",
@@ -127,7 +128,7 @@ const COPY = {
     faqTitle: "Good to know",
     faqs: [
       { q: "When can we check in?", a: "Check-in is from 3:00 pm. You'll get a personal check-in link by email with your code and practical info before arrival." },
-      { q: "When do we need to check out?", a: "Check-out is by 11:00 am. If you'd like to stay longer, late check-out can often be added for a small fee." },
+      { q: "When do we need to check out?", a: "Check-out is by 11:00 am. Late check-out at noon is subject to availability. See prices above the calendar." },
       { q: "Are there toilets and showers?", a: "Yes, there's a service house with modern toilets and showers close to the tents." },
       { q: "Can we add breakfast?", a: "Breakfast is not available in 2027. Each tent has a mini fridge for your own breakfast. Your booked extras are listed in your confirmation email and on your guest page." },
       { q: "Are children welcome?", a: "Yes, children are warmly welcome. Tents 1 and 2 accommodate up to four guests each, with a double bed and a small sofa bed for two. Tent 3 accommodates up to two guests." },
@@ -149,7 +150,7 @@ const COPY = {
     stickyCall: "Schreiben Sie uns",
     stickyStrap: "Check-in ab 15 Uhr · Check-out bis 11 Uhr",
     heroEyebrow: "Glamping am Göta-Kanal",
-    heroPrice: `Ab ${rate("de")} SEK pro Nacht für einen Erwachsenen`,
+    heroPrice: `Saison 2027 · ${nightlyPrices("de")}`,
     bookEyebrow: "Buchung",
     bookTitle: "Aufenthalt buchen",
     bookLead: "Wählen Sie Daten und Gästezahl, um verfügbare Zelte und aktuelle Preise zu sehen.",
@@ -185,7 +186,7 @@ const COPY = {
     faqTitle: "Gut zu wissen",
     faqs: [
       { q: "Wann können wir einchecken?", a: "Check-in ist ab 15:00 Uhr. Sie erhalten vor der Ankunft einen persönlichen Check-in-Link per E-Mail mit Code und praktischen Informationen." },
-      { q: "Wann müssen wir auschecken?", a: "Check-out ist bis spätestens 11:00 Uhr. Wenn Sie länger bleiben möchten, kann oft ein später Check-out gegen einen kleinen Aufpreis hinzugefügt werden." },
+      { q: "Wann müssen wir auschecken?", a: "Check-out ist bis spätestens 11:00 Uhr. Eine Abreise um 12 Uhr ist je nach Verfügbarkeit möglich. Die Preise finden Sie über dem Kalender." },
       { q: "Gibt es Toiletten und Duschen?", a: "Ja, es gibt ein Servicehaus mit modernen Toiletten und Duschen in der Nähe der Zelte." },
       { q: "Können wir Frühstück hinzufügen?", a: "2027 bieten wir kein Frühstück an. Für Ihr eigenes Frühstück ist ein Minikühlschrank vorhanden. Ihre gebuchten Extras finden Sie in der Buchungsbestätigung per E-Mail und auf Ihrer Gästeseite." },
       { q: "Sind Kinder willkommen?", a: "Ja, Kinder sind herzlich willkommen. Zelt 1 und Zelt 2 bieten jeweils Platz für bis zu vier Gäste, mit einem Doppelbett und einem kleinen Schlafsofa für zwei. Zelt 3 bietet Platz für höchstens zwei Gäste." },
@@ -290,6 +291,7 @@ const BookingCard = ({ t, notice }: { t: Copy; notice?: string }) => (
           <a href="#talten">{t.compareTents} <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
 
+        <SeasonPrices compact />
         {notice && <p role="status" className="mb-4 rounded-xl bg-muted p-4">{notice}</p>}
         <BookingWidget />
 
@@ -432,7 +434,7 @@ const Boka = ({ lang: initialLang }: BokaProps = {}) => {
           <main id="main-content" tabIndex={-1}>
             <Hero t={t} />
             <BookingCard t={t} notice={cancelled ? {
-              sv: "Du lämnade betalningen. Ett tält som reserverats i kassan hålls i högst 31 minuter från det att betalningen startade.",
+              sv: "Du avbröt betalningen. Tältet kan vara reserverat i upp till 31 minuter från det att du öppnade kassan. Kontrollera betalningsstatus nedan innan du bokar på nytt.",
               en: "You left checkout. A tent held for payment is reserved for up to 31 minutes from the start of checkout.",
               de: "Sie haben die Zahlung verlassen. Das Zelt bleibt ab Zahlungsbeginn bis zu 31 Minuten reserviert.",
             }[lang] : undefined} />

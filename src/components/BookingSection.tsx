@@ -1,3 +1,4 @@
+import SeasonPrices from "./SeasonPrices";
 import { useLang, t } from "@/i18n/LanguageContext";
 import BookingWidget from "./BookingWidget";
 
@@ -16,6 +17,7 @@ const BookingSection = () => {
           </p>
         </div>
 
+        <SeasonPrices compact />
         <BookingWidget />
 
         <p className="text-center text-[#505e51] text-sm mt-4">

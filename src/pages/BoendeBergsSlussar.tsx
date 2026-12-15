@@ -1,7 +1,8 @@
+import { nightlyPrices } from "@/data/season";
 import { Link } from "react-router-dom";
 import TentComparison from "@/components/TentComparison";
 import SeoLanding from "@/components/SeoLanding";
-import { mapUrl, rate, siteOrigin } from "@/data/lodging";
+import { mapUrl, siteOrigin } from "@/data/lodging";
 
 export default function BoendeBergsSlussar() {
   return <SeoLanding title="Boende vid Bergs Slussar – tält, pris och utrustning"
@@ -21,8 +22,8 @@ export default function BoendeBergsSlussar() {
         </>,
       },
       {h2:"Vilket tält passar ert sällskap?",body:<><TentComparison lang="sv" /><p>Är ni tre eller fyra kan ni välja Sjöbrisretreatet eller Naturkärnan. För två som vill dela en dubbelsäng passar alla tre tälten. Sängarna är bäddade när du kommer. Handdukar, el, värme, fläkt, minikylskåp, kaffe, te och slutstädning ingår. På uteplatsen finns plats att sitta ner med morgonkaffet innan du går till slussarna.</p></>},
-      {h2:"Pris per natt",body:<p>En natt kostar från {rate()} kr för en vuxen. Datum, tält och antal gäster påverkar slutpriset. Välj hela sällskapet i <Link to="/boka">bokningen för att se totalpris och tillgänglighet</Link>. För en natt tidigt eller sent på säsongen finns särskilda råd om <Link to="/glamping-i-maj">glamping i maj</Link> och <Link to="/hostglamping">höstglamping i september</Link>.</p>},
-      {h2:"Frukost vid kanalen",body:<p>Vi erbjuder inte frukost under 2027. Du kan ta med egen frukost och använda minikylen. Om ni tänker äta middag ute, kolla öppettiden för just den kvällen när ni väljer matställe.</p>},
+      {h2:"Pris per natt",body:<p>Priser för säsongen 2027. {nightlyPrices()} Barn och tillval tillkommer. Välj hela sällskapet i <Link to="/boka">bokningen för att se totalpris och tillgänglighet</Link>. För en natt tidigt eller sent på säsongen finns särskilda råd om <Link to="/glamping-i-maj">glamping i maj</Link> och <Link to="/hostglamping">höstglamping i september</Link>.</p>},
+      {h2:"Ta med egen frukost",body:<p>Vi erbjuder inte frukost under 2027. Du kan ta med egen frukost och använda minikylen. Om ni tänker äta middag ute, kolla öppettiden för just den kvällen när ni väljer matställe.</p>},
       {h2:"Parkering och promenaden fram",body:<p>Använd besöksparkeringen vid Bergs slussar och följ skyltningen på plats för avgift och parkeringstid. Sista biten till tälten går till fots. <a href={mapUrl}>Kartan visar läget vid Oscars sluss</a>. Kommer ni med buss, cykel eller mycket packning finns mer hjälp i <Link to="/glamping-linkoping">vägbeskrivningen från Linköping</Link>. I <Link to="/blogg/bergs-slussar-guide">guiden till slussområdet</Link> finns promenader, café och tips om var det är lätt att följa en båt.</p>},
     ]}
     faqs={[{q:"När kan vi checka in och ut?",a:"Incheckning börjar klockan 15 och ordinarie utcheckning är senast klockan 11. Om ni behöver andra tider, kontakta värden före ankomst."},{q:"Kan vi boka för bara en natt?",a:"Sök på ankomst- och avresedatum i direktbokningen. Där visas vilka tält som är tillgängliga för just den natten."}]}

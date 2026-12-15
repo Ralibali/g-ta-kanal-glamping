@@ -26,16 +26,16 @@ export function resolveBookingConfig(slug?: string): BookingConfig {
 export const bookingConfig = resolveBookingConfig(import.meta.env.VITE_STAYBOOST_PROPERTY_SLUG);
 
 /**
- * The booking form. Framed, it asks Stripe to send a paying guest back to this
- * page (`returnTo`); the page then opens the frame with `payment: "paid"`, and
- * the frame shows the booking and reports it once the payment is in.
+ * The frame verifies both Stripe return paths. It can resume an unpaid session
+ * with the booking it saved before checkout. No guest token crosses origins.
  */
-export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true, payment?: "paid", unitId?: string) {
+export function stayboostBookingUrl(slug: string, lang: Lang, embedded = true, payment?: "paid" | "cancelled", unitId?: string) {
   const url = new URL(`/boka/${encodeURIComponent(slug)}`, STAYBOOST_ORIGIN);
   url.searchParams.set("lang", lang);
   if (embedded) {
     url.searchParams.set("embed", "goglamping");
     url.searchParams.set("returnTo", "goglamping");
+    url.searchParams.set("returnOnCancel", "1");
     if (payment) url.searchParams.set("payment", payment);
   }
   if (unitId && !payment) url.searchParams.set("unit", unitId);

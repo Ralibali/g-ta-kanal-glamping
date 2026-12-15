@@ -28,13 +28,20 @@ const Footer = () => {
               <a href={sectionHref("aktiviteter")} className="hover:text-white transition-colors">{t(lang, "Aktiviteter", "Activities", "Aktivitäten")}</a>
               <a href={sectionHref("kontakt")} className="hover:text-white transition-colors">{t(lang, "Hitta hit", "Find us", "Anfahrt")}</a>
               <a href={sectionHref("faq")} className="hover:text-white transition-colors">FAQ</a>
-              <a href="/blogg" className="hover:text-white transition-colors">{t(lang, "Guider och inspiration", "Guides and inspiration", "Reiseführer (Schwedisch)")}</a>
+              <a href="/blogg" hrefLang="sv" className="hover:text-white transition-colors">{t(lang, "Blogg och guider", "Blog and guides (in Swedish)", "Blog und Reiseführer (auf Schwedisch)")}</a>
               <a href={(lang === "sv" ? "" : "/" + lang) + "/integritet"} className="hover:text-white transition-colors">{t(lang, "Integritet och cookies", "Privacy and cookies", "Datenschutz")}</a>
               <a href={(lang === "sv" ? "" : "/" + lang) + "/bokningsvillkor"} className="hover:text-white transition-colors">{t(lang, "Bokningsvillkor", "Booking terms", "Buchungsbedingungen")}</a>
-              {lang === "sv" && <><a href="/boende-bergs-slussar">Boende vid Bergs slussar</a><a href="/blogg/infor-din-vistelse">Inför din vistelse</a><a href="/glamping-i-maj">Glamping i maj</a><a href="/hostglamping">Höstglamping</a></>}
               <a href={(lang === "sv" ? "" : "/" + lang) + "/glamping-linkoping"} className="hover:text-white transition-colors">{t(lang, "Glamping nära Linköping", "Glamping near Linköping", "Glamping bei Linköping")}</a>
-              <a href="/glamping-gota-kanal" className="hover:text-white transition-colors">Glamping vid Göta kanal</a>
-              <a href="/glamping-ostergotland" className="hover:text-white transition-colors">Glamping i Östergötland</a>
+              {lang === "sv" && <>
+                <a href="/blogg/infor-din-vistelse">Inför din vistelse</a>
+                <a href="/boende-bergs-slussar">Boende vid Bergs slussar</a>
+                <a href="/boende-gota-kanal">Boende längs Göta kanal</a>
+                <a href="/glamping-gota-kanal">Glamping vid Göta kanal</a>
+                <a href="/glamping-vreta-kloster">Glamping vid Vreta kloster</a>
+                <a href="/glamping-ostergotland">Glamping i Östergötland</a>
+                <a href="/glamping-i-maj">Glamping i maj</a>
+                <a href="/hostglamping">Höstglamping</a>
+              </>}
             </nav>
           </div>
 

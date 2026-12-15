@@ -29,7 +29,7 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   ...editorialArticles.map((article, index) => ({
-    slug: article.slug, title: article.title, excerpt: article.intro, date: article.publishedDate, updated: article.updatedDate,
+    slug: article.slug, title: article.title, excerpt: article.metaDescription, date: article.publishedDate, updated: article.updatedDate,
     readTime: '5 min', heroImage: [entrancePhoto, glampingInterior, eveningPhoto, glampingInteriorWide, glampingView, pathPhoto, glampingSunset, glampingExterior][index % 8], images: [], metaDescription: article.metaDescription,
     content: article.intro + '\n\n' + article.sections.map(s => `## ${s.heading}\n\n${s.content}`).join('\n\n'),
   })),
@@ -39,6 +39,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Planerar du ett besök till Bergs Slussar? Här är våra ärliga tips på vad du bör tänka på när du väljer boende, och vad som gör platsen så speciell.",
     date: "2025-08-12",
+    updated: "2026-12-15",
     readTime: "5 min",
     heroImage: glampingExterior,
     metaDescription:
@@ -95,7 +96,7 @@ Vill du läsa mer om kanalen själv finns en längre text på vår sida om [glam
 
 ## När är bästa tiden att besöka Bergs Slussar?
 
-Säsongen löper från maj till september. Juli och första halvan av augusti är som mest livliga med båtar och dagsbesökare. För en lugnare upplevelse är juni och slutet av augusti ofta perfekta veckor.
+I juli och första halvan av augusti kommer flest båtar och dagsbesökare. Vill du ha det lite lugnare passar ofta juni eller slutet av augusti. I [bokningskalendern](/boka) ser du vilka nätter tälten är öppna för bokning.
 
 ## Hur långt är det från Linköping till Bergs Slussar?
 
@@ -191,6 +192,7 @@ Tre tält och en kort sommarsäsong – välj era datum medan plats finns.
     excerpt:
       "Behöver du en kort paus från vardagen utan att resa långt? En weekend i ett glampingtält vid Bergs Slussar är ofta allt som krävs.",
     date: "2025-09-08",
+    updated: "2026-12-15",
     readTime: "5 min",
     heroImage: glampingSunset,
     metaDescription:
@@ -199,7 +201,7 @@ Tre tält och en kort sommarsäsong – välj era datum medan plats finns.
     content: `
 ## En weekend som faktiskt vilar dig
 
-Det finns en sorts tröttat som inte går bort av att sova ut hemma. Den behöver miljöombyte. En weekend nära Linköping i en helt annan miljö, men utan långa restider, är ett av de mest underskattade sätten att fylla på energi. Att lämna stadens ljud på fredagseftermiddagen och vakna i ett tält vid Göta kanal på lördagsmorgonen är förvånansvärt mycket mer än två nätter någonstans.
+Det finns en sorts trötthet som inte går bort av att sova ut hemma. Den behöver miljöombyte. En weekend nära Linköping i en helt annan miljö, men utan långa restider, är ett av de mest underskattade sätten att fylla på energi. Att lämna stadens ljud på fredagseftermiddagen och vakna i ett tält vid Göta kanal på lördagsmorgonen är förvånansvärt mycket mer än två nätter någonstans.
 
 Femton minuter med bil från centrala Linköping ligger Bergs Slussar. Det betyder att du kan jobba klart fredagen, packa lätt och vara på plats lagom till middag.
 
@@ -219,11 +221,13 @@ Vill du läsa mer om läget och vägen hit finns sidan om [glamping nära Linkö
 
 Det fina med en weekend här är att ni kan göra mycket eller väldigt lite. Båda fungerar.
 
-- **Fredagskväll**: Anlände, packa upp, ta en kvällspromenad ner till slusstrappan.
-- **Lördag förmiddag**: Frukost vid kanalen, en längre vandring eller cykeltur längs kanalen.
-- **Lördag eftermiddag**: Bad eller paddleboard på Roxen.
-- **Lördag kväll**: Middag på en av närliggande restauranger eller grilla vid tältet.
-- **Söndag morgon**: Långsam frukost, ännu en promenad och utcheckning klockan elva.
+- **Fredag kväll** – packa upp och ta en kvällspromenad ner till slusstrappan.
+- **Lördag förmiddag** – ät er medhavda frukost på uteplatsen och cykla en bit längs dragvägen.
+- **Lördag eftermiddag** – bada i Roxen om vädret tillåter.
+- **Lördag kväll** – ät middag på en av restaurangerna i närheten.
+- **Söndag morgon** – ta en sista promenad före utcheckningen klockan elva.
+
+Vi erbjuder inte frukost under 2027. Ta med det ni vill äta på morgonen och förvara kylvarorna i tältets minikyl.
 
 Ingen behöver göra allt. Ofta är det den dag ni inte planerar något som blir bäst.
 
@@ -241,7 +245,7 @@ Det betyder att ni kan packa en liten väska, kasta in den i bilen och åka. Mer
 
 ## När är bäst att åka
 
-Säsongen löper maj till september. Sensommarweekenden – mitten av augusti – är ofta som vackrast. Kvällarna är fortfarande långa, kanalen är full av båtar men inte överfull, och morgnarna har den där lite kyligare luften som gör kaffet bättre.
+Titta i [bokningskalendern](/boka) för att se vilka helger ni kan bo här. Mitten av augusti är ofta en fin tid för en helg vid kanalen. Kvällarna är fortfarande långa, kanalen är full av båtar men inte överfull, och morgnarna har den där lite kyligare luften som gör kaffet bättre.
 
 ## Vanliga frågor
 

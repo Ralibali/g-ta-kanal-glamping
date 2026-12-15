@@ -68,8 +68,7 @@ const GlampingGotaKanal = () => {
               nedför mot sjön. På tillbakavägen blir det uppför, så du kan vända redan efter en eller två slussar om du vill
               ta en kortare promenad. Vill du fortsätta hela vägen ner till Roxen, räkna med samma backe på vägen hem till tältet.
               När båtarna passerar beror på säsong och trafik. Inför din promenad kan du läsa om
-              båtsäsongen hos{" "}
-              <a href="https://www.gotakanal.se" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">gotakanal.se</a>.
+              båtsäsongen hos <a href="https://www.gotakanal.se" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">gotakanal.se</a>.
             </p>
 
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Aktiviteter vid kanalen</h2>
@@ -96,8 +95,7 @@ const GlampingGotaKanal = () => {
             </p>
 
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Bergs Slussar ligger centralt i Östergötland, bara 15 minuter från Linköping. Vill du veta mer om vad regionen erbjuder? Läs om{" "}
-              <Link to="/glamping-ostergotland" className="text-primary hover:underline font-medium">glamping i Östergötland</Link>.
+              Bergs Slussar ligger centralt i Östergötland, bara 15 minuter från Linköping. Vill du veta mer om vad regionen erbjuder? Läs om <Link to="/glamping-ostergotland" className="text-primary hover:underline font-medium">glamping i Östergötland</Link>.
             </p>
 
             <h2 className="font-serif text-2xl font-bold mb-4">En kväll längs dragvägen</h2>

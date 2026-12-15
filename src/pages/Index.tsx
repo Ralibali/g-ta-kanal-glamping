@@ -1,7 +1,8 @@
+import { nightlyPrices, season, stayDate } from "@/data/season";
 import "./CanalHome.css";
 import { ArrowRight } from "lucide-react";
 import PageHead, { JsonLd } from "@/components/SiteMetaManager";
-import { lodgingSchema, rate } from "@/data/lodging";
+import { lodgingSchema } from "@/data/lodging";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -27,9 +28,9 @@ const Index = ({ lang = "sv" }: IndexProps) => {
   return (
     <LanguageProvider value={lang}>
       <PageHead title={{ sv: "Bergs Slussar Glamping – glampingtält vid Göta kanal", en: "Bergs Slussar Glamping – tents by the Göta Canal", de: "Bergs Slussar Glamping – Zelte am Göta-Kanal" }[lang]}
-        description={{ sv: `Bo vid Oscars sluss nära Linköping. Tre uppvärmda tält från ${rate()} kr per natt för en vuxen, med bäddade sängar. Se datum, tillval och boka direkt.`,
-          en: "Stay in one of three heated tents at Oscars Lock by the Göta Canal, a short drive from Linköping. Check availability and prices for your dates and book directly.",
-          de: "Übernachten Sie in einem von drei beheizten Zelten am Göta-Kanal bei Linköping. Termine und Preise direkt bei Bergs Slussar Glamping." }[lang]} />
+        description={{ sv: `Glamping vid Göta kanal nära Linköping 2027. ${nightlyPrices()} Bäddade sängar och städning ingår.`,
+          en: `Glamping by the Göta Canal near Linköping in 2027. ${nightlyPrices("en")} Linen and cleaning included.`,
+          de: `Glamping am Göta-Kanal bei Linköping 2027. ${nightlyPrices("de")} Inklusive Bettwäsche und Reinigung.` }[lang]} />
       <JsonLd data={lodgingSchema} />
       <div className="canal-home">
         <Navbar />
@@ -42,8 +43,8 @@ const Index = ({ lang = "sv" }: IndexProps) => {
           <GallerySection />
           <ActivitiesSection />
           {lang === "sv" && <section className="canal-seasons canal-wrap">
-            <h2>Maj eller september?</h2>
-            <p>Långa kvällar på dragvägen i maj eller en septembermorgon vid slussarna. I våra guider hittar du utflykter och vad du behöver tänka på under respektive månad.</p>
+            <h2>Vår eller höst vid kanalen?</h2>
+            <p>Vi öppnar den {stayDate(season.firstNight)}. Läs om vårutflykter före öppningen och om att bo i tält när septemberkvällarna blir svalare.</p>
             <div className="season-links">
               <a className="canal-link" href="/glamping-i-maj">Glamping i maj <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/hostglamping">Höstglamping i september <ArrowRight size={16} aria-hidden="true" /></a>

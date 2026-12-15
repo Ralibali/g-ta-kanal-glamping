@@ -1,9 +1,10 @@
+import { money, season } from "@/data/season";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import entrance from "@/assets/img_9376.webp";
 import portrait from "@/assets/bergs-entrance-portrait.webp";
 import entranceMedium from "@/assets/bergs-entrance-800.webp";
 import { trackEvent } from "@/lib/analytics";
-import { rate, rating } from "@/data/lodging";
+import { rating } from "@/data/lodging";
 import { useLang, t } from "@/i18n/LanguageContext";
 
 export default function HeroSection() {
@@ -35,8 +36,10 @@ export default function HeroSection() {
     </section>
     <div className="canal-wrap">
       <dl className="canal-facts">
-        <div><dt>{t(lang, "En vuxen per natt", "One adult per night", "Eine Person pro Nacht")}</dt>
-          <dd><a href="#boka">{t(lang, "Från", "From", "Ab")} {rate(lang)} {lang === "sv" ? "kr" : "SEK"}</a></dd></div>
+        <div><dt>{t(lang, "En vuxen per natt", "One adult per night", "Ein Erwachsener pro Nacht")}</dt>
+          <dd><a href="#boka">{money(season.adultRates[0], lang)}</a></dd></div>
+        <div><dt>{t(lang, "Två vuxna per natt", "Two adults per night", "Zwei Erwachsene pro Nacht")}</dt>
+          <dd><a href="#boka">{money(season.adultRates[1], lang)}</a></dd></div>
         <div><dt>{rating.count} {t(lang, "gästomdömen", "guest reviews", "Gästebewertungen")}</dt>
           <dd><a href="#omdomen">{rating.value.toLocaleString(lang)} / 5</a></dd></div>
         <div><dt>{t(lang, "Med bil från Linköping", "Drive from Linköping", "Mit dem Auto ab Linköping")}</dt>
