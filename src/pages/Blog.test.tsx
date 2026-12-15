@@ -54,7 +54,9 @@ describe("guide links and excerpts", () => {
 
   it("keeps a space before links in the Göta kanal guide", () => {
     const guide = page("/boende-gota-kanal");
-    expect(guide).toHaveTextContent("på glamping i Östergötland.");
+    expect(guide).toHaveTextContent("på utflykter i Östergötland med Berg som bas.");
+    expect(guide).toHaveTextContent("En natt för familjen kostar 2 653 kr.");
+    expect(guide).toHaveTextContent("Två nätter i samma bokning kostar 4 648 kr totalt.");
     expect(guide.querySelector('a[href="/glamping-ostergotland"]')!.previousSibling?.textContent).toMatch(/på $/);
   });
 

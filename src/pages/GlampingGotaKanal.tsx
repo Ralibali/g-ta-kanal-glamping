@@ -51,15 +51,15 @@ const GlampingGotaKanal = () => {
 
           <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-              Glamping vid Göta kanal – Sov direkt intill slussarna
+              Glamping vid Göta kanal – från tältet till slusstrappan
             </h1>
 
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Tänk dig att vakna till ljudet av vatten som forslar genom historiska slussar, omgiven av Östergötlands gröna landskap. Bergs Slussar Glamping ger dig precis den upplevelsen – komfortabla tält med alla bekvämligheter, placerade alldeles intill en av Göta kanals mest ikoniska platser.
+              Från uteplatsen vid tältet har du två håll att välja på. Gå mot gästhamnen för att se Carl Johans slusstrappa och sjön Roxen, eller följ dragvägen västerut mot Ljungsbro. Här är våra förslag för en eftermiddag, en kväll och en morgon vid kanalen.
             </p>
 
             <LandingPhotos />
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Göta kanals historia och Bergs Slussar</h2>
+            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Eftermiddag vid slusstrappan i Berg</h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
               Göta kanal går mellan Sjötorp vid Vänern och Mem vid Östersjön. Från tälten vid Oscars sluss kan du följa kanalen österut till gästhamnen i Berg. Där börjar <a className="underline" href="https://www.gotakanal.se/sv/se-gora/sevardheter/slussar-broar/carl-johans-slusstrappa">Carl Johans slusstrappa</a>. De sju sammankopplade slussarna tar båtarna 18,8 meter mellan gästhamnen och sjön Roxen.
             </p>
@@ -76,7 +76,7 @@ const GlampingGotaKanal = () => {
               {[
                 { icon: Waves, title: "SUP & paddling", text: "Kontakta oss före besöket för aktuell information om SUP-uthyrning." },
                 { icon: Footprints, title: "Vandring", text: "Stjärnorpsravinen och kanalpromenaden bjuder på varierande terräng och vacker natur." },
-                { icon: Ship, title: "Båttrafik", text: "Följ båtarna genom de sju slussarna – ett fascinerande skådespel varje dag under sommaren." },
+                { icon: Ship, title: "Båttrafik", text: "Se båtarna ta sig genom slusstrappan när det är trafik på kanalen." },
                 { icon: Waves, title: "Bad i Roxen", text: "Sjön Roxen ligger alldeles intill med badplatser och klart vatten för ett uppfriskande dopp." },
               ].map((a) => (
                 <div key={a.title} className="bg-sand rounded-xl p-5">
@@ -89,17 +89,21 @@ const GlampingGotaKanal = () => {
               ))}
             </div>
 
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Varför glamping vid kanalen?</h2>
+            <h2 className="font-serif text-2xl font-bold mb-4">En kväll längs dragvägen</h2>
+            <p className="text-muted-foreground leading-relaxed mb-6">Kommer du på cykel kan den sista etappen få sluta vid tältet. Lämna väskorna och gå ner mot Roxen medan det fortfarande är ljust. På vägen tillbaka passar det att stanna vid gästhamnen och se om ett kök är öppet för kvällen. Fråga om öppettider innan ni bestämmer er, särskilt om ni reser före eller efter sommarens högsäsong. <Link to="/blogg/bergs-slussar-guide" className="underline">Besöksguiden till Bergs slussar</Link> visar var slusstrappan börjar och vilka vägar som passar om ni vill promenera en kortare sträcka.</p>
+
+            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Morgonkaffe på tältets uteplats</h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Glamping kombinerar det bästa av camping och hotellkomfort. Du sover nära naturen men med riktiga sängar, värme och el. Vid Bergs Slussar får du dessutom en unik plats som inte går att replikera – kanalen, slussarna och den historiska miljön skapar en atmosfär som inget hotell kan matcha. Tälten är ombonade med dubbelsängar, minikylskåp och allt sänglinne inkluderat. Servicehuset med dusch och toalett ligger bara 150 meter bort.
+              Lägg frukosten i minikylen när du kommer. På morgonen finns kaffe och te i tältet och du kan
+              äta på din egen uteplats. Vill du duscha före avfärd finns handdukar i tältet
+              och en gemensam dusch i servicehuset ungefär 150 meter bort.
+              Före utcheckningen kl. 11 hinner du ta en kort promenad tillbaka till Oscars sluss.
+              Här kan du <Link to="/boende-gota-kanal" className="underline">jämföra boende vid Göta kanal och se pris för hela familjen</Link>.
             </p>
 
             <p className="text-muted-foreground leading-relaxed mb-8">
               Bergs Slussar ligger centralt i Östergötland, bara 15 minuter från Linköping. Vill du veta mer om vad regionen erbjuder? Läs om <Link to="/glamping-ostergotland" className="text-primary hover:underline font-medium">glamping i Östergötland</Link>.
             </p>
-
-            <h2 className="font-serif text-2xl font-bold mb-4">En kväll längs dragvägen</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">Kommer du på cykel kan den sista etappen få sluta vid tältet. Lämna väskorna och gå ner mot Roxen medan det fortfarande är ljust. På vägen tillbaka passar det att stanna vid gästhamnen och se om ett kök är öppet för kvällen. Fråga om öppettider innan ni bestämmer er, särskilt om ni reser före eller efter sommarens högsäsong. <Link to="/blogg/bergs-slussar-guide" className="underline">Besöksguiden till Bergs slussar</Link> visar var slusstrappan börjar och vilka vägar som passar om ni vill promenera en kortare sträcka.</p>
 
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
               <Link to="/boka" className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg">

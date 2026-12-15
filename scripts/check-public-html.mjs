@@ -78,7 +78,14 @@ for (const path of paths) {
     }
     assert.equal((prices.match(/400/g) ?? []).length, 2, path + " early / late fees");
     assert.equal(doc.querySelectorAll("#priser dt").length, 6);
+    const feeNotice = {
+      sv: "Avgiften för avbokningsskyddet återbetalas aldrig.",
+      en: "The cancellation protection fee is never refunded.",
+      de: "Die Gebühr für den Stornoschutz wird nie erstattet.",
+    }[doc.documentElement.lang];
+    assert(one("#priser").textContent.includes(feeNotice), path + " missing protection fee condition");
     if (path.endsWith("/bokningsvillkor")) {
+      assert.equal(visible.split(feeNotice).length, 3, path + " missing condition in cancellation terms");
       assert(visible.includes("559272-0220") && visible.includes("Oscars Slussar 2") && visible.includes("585 78"));
       assert(main.querySelector('a[href^="https://www.arn.se/"]'));
       assert(main.querySelector('a[href="tel:+46722254993"]'));

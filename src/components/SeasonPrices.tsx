@@ -43,6 +43,9 @@ export default function SeasonPrices({ compact = false }: { compact?: boolean })
         <dt>{label}</dt><dd className="whitespace-nowrap font-medium tabular-nums">{amount}</dd>
       </div>)}
     </dl>
+    <p>{t(lang, "Avgiften för avbokningsskyddet återbetalas aldrig.",
+      "The cancellation protection fee is never refunded.",
+      "Die Gebühr für den Stornoschutz wird nie erstattet.")}</p>
     <p>{t(lang,
       "Alla priser inkluderar moms. Tidig ankomst och sen avresa erbjuds i mån av plats. I kalendern ser du vad som går att boka för dina datum.",
       "All prices include VAT. Early arrival and late departure depend on availability. Check the calendar for your dates.",

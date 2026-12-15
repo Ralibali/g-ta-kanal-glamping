@@ -44,13 +44,13 @@ const BookingTerms = () => {
         <section>
           <h2 className="font-serif text-xl font-bold text-foreground mb-3">Avbokningspolicy</h2>
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
-            <li><strong className="text-foreground">Mer än 5 dagar före ankomst:</strong> Kostnadsfri avbokning. Fullständig återbetalning.</li>
-            <li><strong className="text-foreground">3–5 dagar före ankomst:</strong> 50 % av bokningsbeloppet återbetalas. Resterande behålls då städning och förberedelser redan är bokade och medför kostnader.</li>
-            <li><strong className="text-foreground">Mindre än 3 dagar före ankomst:</strong> Ingen återbetalning, av samma skäl.</li>
+            <li><strong className="text-foreground">Mer än 5 dagar före ankomst:</strong> Du får tillbaka hela kostnaden för boendet och tillvalen, förutom avgiften för avbokningsskyddet.</li>
+            <li><strong className="text-foreground">3–5 dagar före ankomst:</strong> Utan avbokningsskydd får du tillbaka 50 % av bokningsbeloppet. Resterande behålls då städning och förberedelser redan är bokade och medför kostnader.</li>
+            <li><strong className="text-foreground">Mindre än 3 dagar före ankomst:</strong> Utan avbokningsskydd får du ingen återbetalning.</li>
             <li><strong className="text-foreground">Utebliven ankomst (no-show):</strong> Ingen återbetalning.</li>
-            <li><strong className="text-foreground">Sjukdom/olycka:</strong> Kostnadsfri avbokning mot uppvisande av läkarintyg.</li>
-            <li><strong className="text-foreground">Avbokningsskydd:</strong> Välj skyddet för {money(season.protection)} när du bokar. Då får du full återbetalning oavsett anledning fram till incheckning. Mejla oss med bokningsnumret för att använda skyddet.</li>
-            <li>För att avboka, ange ditt bokningsnummer och ankomstdatum i ett mejl till <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>.</li>
+            <li><strong className="text-foreground">Sjukdom/olycka:</strong> Med läkarintyg får du tillbaka kostnaden för boendet och övriga tillval.</li>
+            <li><strong className="text-foreground">Avbokningsskydd:</strong> Välj skyddet för {money(season.protection)} när du bokar. Avbokar du före din bokade incheckningstid får du tillbaka hela kostnaden för boendet och övriga tillval, oavsett anledning. Avgiften för avbokningsskyddet återbetalas aldrig.</li>
+            <li>Avboka via din gästsida eller mejla bokningsnummer och ankomstdatum till <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>.</li>
           </ul>
         </section>
 
@@ -99,7 +99,7 @@ const BookingTerms = () => {
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
             <li>Gästen ansvarar för eventuella skador på tält och inventarier under vistelsen.</li>
             <li>Bergs Slussar Glamping ansvarar inte för förlust eller stöld av personliga tillhörigheter.</li>
-            <li>Vid force majeure (naturkatastrofer, myndighetsförbud etc.) erbjuds ombokning eller full återbetalning.</li>
+            <li>Vid force majeure (naturkatastrofer, myndighetsförbud etc.) erbjuds ombokning eller återbetalning av boendet och övriga tillval.</li>
           </ul>
         </section>
 
