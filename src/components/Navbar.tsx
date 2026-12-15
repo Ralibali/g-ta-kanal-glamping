@@ -82,7 +82,10 @@ export default function Navbar({ solid = false, sectionLinks }: NavbarProps) {
     </div>
     {open && <div id="mobile-navigation" className="canal-mobile-links canal-wrap">
       {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-      <a href={contact}>{t(lang, "Kontakta oss", "Contact us", "Kontakt")}</a>
+      <a href="/blogg" hrefLang="sv" onClick={() => setOpen(false)}>
+        {t(lang, "Blogg och guider", "Blog and guides (in Swedish)", "Blog und Reiseführer (auf Schwedisch)")}
+      </a>
+      <a href={contact} onClick={() => setOpen(false)}>{t(lang, "Kontakta oss", "Contact us", "Kontakt")}</a>
       {languages}
     </div>}
   </nav>;

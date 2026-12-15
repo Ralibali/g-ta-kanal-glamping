@@ -64,14 +64,12 @@ const RomantiskWeekendOstergotland = () => {
               </p>
               <p>
                 Om ni vill ha mer tips på utflykter i regionen finns en
-                översikt på vår sida om{" "}
-                <Link
+                översikt på vår sida om <Link
                   to="/glamping-ostergotland"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping i Östergötland
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),
@@ -89,21 +87,17 @@ const RomantiskWeekendOstergotland = () => {
                 platsen.
               </p>
               <p>
-                Läs mer om hur det är att{" "}
-                <Link
+                Läs mer om hur det är att <Link
                   to="/boende-gota-kanal"
                   className="text-primary hover:underline font-medium"
                 >
                   bo vid Göta kanal
-                </Link>{" "}
-                eller om{" "}
-                <Link
+                </Link> eller om <Link
                   to="/boende-bergs-slussar"
                   className="text-primary hover:underline font-medium"
                 >
                   övernattning vid Bergs Slussar
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),
@@ -120,14 +114,12 @@ const RomantiskWeekendOstergotland = () => {
                 Ni kan ta med egen frukost.
               </p>
               <p>
-                Behöver ni mer info om vägen hit kan ni läsa om{" "}
-                <Link
+                Behöver ni mer info om vägen hit kan ni läsa om <Link
                   to="/glamping-linkoping"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping nära Linköping
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),

@@ -208,7 +208,7 @@ export default function Sup() {
         <section id="lock-code-block" className="rounded-3xl border bg-card p-5">
           <h2 className="flex items-center gap-2 font-serif text-lg"><Lock size={18} />{t.codeLabel}</h2>
           <p className="mt-2">{translate(lang, "Kontakta värden för att kontrollera att en bräda är ledig innan du betalar. Du får låskoden av värden när Swish-betalningen har bekräftats.", "Contact the host to check that a board is available before paying. The host gives you the lock code once your Swish payment is confirmed.", "Fragen Sie vor der Zahlung beim Gastgeber nach, ob ein Board frei ist. Sobald die Swish-Zahlung bestätigt wurde, erhalten Sie den Schlosscode vom Gastgeber.")}</p>
-          <a className="underline" href="mailto:info@auroramedia.se">info@auroramedia.se</a>
+          <a className="underline" href="mailto:hej@goglampingsweden.se">hej@goglampingsweden.se</a>
         </section>
 
         {/* Rules */}

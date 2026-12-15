@@ -9,6 +9,12 @@ const { paths, redirects, privatePaths, privatePrefixes } = JSON.parse(readFileS
 const xml = new JSDOM(read("sitemap.xml"), { contentType: "application/xml" }).window.document;
 const sitemapNS = "http://www.sitemaps.org/schemas/sitemap/0.9";
 const imageNS = "http://www.google.com/schemas/sitemap-image/1.1";
+const xhtmlNS = "http://www.w3.org/1999/xhtml";
+const sitemapAlternates = new Map([...xml.getElementsByTagNameNS(sitemapNS, "url")].map(entry => [
+  entry.getElementsByTagNameNS(sitemapNS, "loc")[0].textContent,
+  [...entry.getElementsByTagNameNS(xhtmlNS, "link")].map(link =>
+    [link.getAttribute("rel"), link.getAttribute("hreflang"), link.getAttribute("href")]),
+]));
 const sitemapPhotos = new Map([...xml.getElementsByTagNameNS(sitemapNS, "url")].map(entry => [
   entry.getElementsByTagNameNS(sitemapNS, "loc")[0].textContent,
   [...entry.getElementsByTagNameNS(imageNS, "loc")].map(tag => tag.textContent),
@@ -62,11 +68,40 @@ for (const path of paths) {
   assert.equal(new URL(shareImage).origin, origin);
   assert(existsSync("dist" + new URL(shareImage).pathname), path + " missing social preview");
   const schemas = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(script => JSON.parse(script.textContent));
+  const visible = main.textContent.replace(/\s+/gu, " ");
+  const copy = [visible, one('meta[name="description"]').content].join(" ");
+  assert(!/(?:\b700 (?:kr|SEK)|SEK 700\b|1[ .,]295 (?:kr|SEK)|SEK 1,295|info@auroramedia\.se|påglamping|påhej@)/i.test(copy), "Stale public copy at " + path);
+  if (["/", "/en", "/de"].includes(path) || /\/(boka|bokningsvillkor)$/.test(path)) {
+    const prices = one("#priser").textContent.replace(/[\s.,]/gu, "");
+    for (const amount of [995, 1995, 2895, 3495, 329, 499, 399]) {
+      assert(prices.includes(String(amount)), path + " missing price " + amount);
+    }
+    assert.equal((prices.match(/400/g) ?? []).length, 2, path + " early / late fees");
+    assert.equal(doc.querySelectorAll("#priser dt").length, 6);
+    const feeNotice = {
+      sv: "Avgiften för avbokningsskyddet återbetalas aldrig.",
+      en: "The cancellation protection fee is never refunded.",
+      de: "Die Gebühr für den Stornoschutz wird nie erstattet.",
+    }[doc.documentElement.lang];
+    assert(one("#priser").textContent.includes(feeNotice), path + " missing protection fee condition");
+    if (path.endsWith("/bokningsvillkor")) {
+      assert.equal(visible.split(feeNotice).length, 3, path + " missing condition in cancellation terms");
+      assert(visible.includes("559272-0220") && visible.includes("Oscars Slussar 2") && visible.includes("585 78"));
+      assert(main.querySelector('a[href^="https://www.arn.se/"]'));
+      assert(main.querySelector('a[href="tel:+46722254993"]'));
+    }
+  }
+  if (path === "/glamping-i-maj") {
+    assert(visible.includes("31 maj 2027") && visible.includes("vinterstängda") && !visible.includes("1 december 2026"));
+  }
   if (["/", "/en", "/de"].includes(path)) {
     assert(photos.length >= 3, path + " missing tent photography in sitemap");
     assert.equal(schemas.filter(s => s["@type"] === "LodgingBusiness").length, 1);
     const lodging = schemas.find(s => s["@type"] === "LodgingBusiness");
     assert.equal(lodging.checkoutTime, "11:00");
+    assert.deepEqual(lodging.containsPlace.map(place => place.occupancy.maxValue), [4, 4, 2]);
+    assert.deepEqual(lodging.makesOffer.map(offer => offer.price), [995, 1995, 2895, 3495]);
+    assert(lodging.makesOffer.every(offer => offer.priceCurrency === "SEK" && offer.availabilityEnds === "2027-09-29"));
     assert.equal(lodging.potentialAction["@type"], "ReserveAction");
     const bookingRoutes = { sv: "/boka", en: "/en/boka", de: "/de/boka" };
     assert.deepEqual(Object.fromEntries(lodging.potentialAction.target.map(entry => [
@@ -109,9 +144,16 @@ for (const path of paths) {
   if (path === "/boende-bergs-slussar") assert.equal(doc.querySelector("h2").textContent, "Finns det hotell vid Bergs Slussar?");
   if (path === "/") for (const target of ["/glamping-i-maj", "/hostglamping"]) assert(doc.querySelector('a[href="' + target + '"]'));
   const alternates = [...doc.querySelectorAll("link[hreflang]")];
+  assert.deepEqual(sitemapAlternates.get(origin + path), alternates.map(tag => [tag.rel, tag.hreflang, tag.href]), path + " sitemap alternates");
   if (["/", "/en", "/de"].includes(path) || /^\/(?:en\/|de\/)?(?:boka|kontakt|integritet|bokningsvillkor|glamping-linkoping)$/.test(path)) {
     assert.deepEqual(alternates.map(tag => tag.hreflang).sort(), ["de","en","sv","x-default"]);
-    assert(alternates.every(tag => paths.includes(new URL(tag.href).pathname)));
+    const topic = path.replace(/^\/(en|de)(?=\/|$)/, "").replace(/^\/$/, "");
+    for (const tag of alternates) {
+      const prefix = ["sv", "x-default"].includes(tag.hreflang) ? "" : "/" + tag.hreflang;
+      assert.equal(tag.rel, "alternate");
+      assert.equal(tag.href, origin + ((prefix + topic) || "/"), path + " " + tag.hreflang);
+      assert(paths.includes(new URL(tag.href).pathname));
+    }
   } else { assert.equal(alternates.length, 0); }
   for (const a of doc.querySelectorAll('a[href^="/"]')) {
     const target = new URL(a.href);
@@ -156,7 +198,14 @@ try {
   const guest = await fetch(base + "/stay/preview-test");
   assert.equal(guest.headers.get("x-robots-tag"), "noindex, nofollow");
   assert((await guest.text()).includes('name="robots" content="noindex,nofollow"'));
-  assert.equal((await fetch(base + "/page-that-does-not-exist")).status, 404);
+  for (const path of ["/finnsinte123", "/blogg/okand-artikel", "/en/unknown"]) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 404, path);
+    const doc = JSDOM.fragment(await response.text());
+    assert.equal(doc.querySelector('meta[name="robots"]').content, "noindex,nofollow");
+    assert(doc.querySelector('nav a[href="/"]') && doc.querySelector('main a[href="/boka"]'));
+    assert(!doc.querySelector('link[rel="canonical"]'));
+  }
   console.log("Verified public, redirected, private and missing pages over HTTP.");
 } finally {
   await new Promise(resolve => server.httpServer.close(resolve));

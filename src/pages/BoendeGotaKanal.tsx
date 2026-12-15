@@ -1,18 +1,19 @@
+import { money, season, stayDate } from "@/data/season";
 import { Link } from "react-router-dom";
 import SeoLanding from "@/components/SeoLanding";
 
 const BoendeGotaKanal = () => {
   return (
     <SeoLanding
-      title="Boende vid Göta kanal – glamping vid Bergs slussar"
-      description="Bo i ett av tre glampingtält vid Bergs slussar. Bäddade sängar, värme och minikyl, med plats för upp till fyra gäster. Se lediga datum och totalpris."
+      title="Boende vid Göta kanal för 1–4 gäster | Bergs Slussar Glamping"
+      description={`Sov vid Oscars sluss i Berg. En natt för två vuxna kostar ${money(season.adultRates[1])} under säsongen 2027. Se familjepris, jämför tält och boka direkt.`}
       canonical="https://goglampingsweden.se/boende-gota-kanal"
       breadcrumbLabel="Boende vid Göta kanal"
-      h1="Boende vid Göta kanal – glamping vid Bergs Slussar"
+      h1="Boende vid Göta kanal för två eller hela familjen"
       intro={
         <>
           <p>
-            Våra tre tält står på ängen vid Oscars sluss i Berg. Kommer du med bil
+            Våra tre glampingtält står på ängen vid Oscars sluss i Berg, nära Linköping. Kommer du med bil
             lämnar du den på besöksparkeringen och går sista biten med packningen.
             Från tältet kan du följa dragvägen mot gästhamnen och fortsätta ner till Roxen.
           </p>
@@ -29,28 +30,29 @@ const BoendeGotaKanal = () => {
             {" eller "}
             <Link to="/boende-bergs-slussar#tent-comparison" className="text-primary underline underline-offset-4">
               jämför tältens bäddar och antal gäster
-            </Link>
-            .
+            </Link>.
           </p>
         </>
       }
       sections={[
         {
-          h2: "Kanalens lugn alldeles utanför tältet",
+          h2: "Vad kostar en eller två nätter för en familj?",
           body: (
             <>
               <p>
-                Göta kanal är inte bara en transportväg utan ett levande
-                kulturarv. Vid Bergs Slussar trängs båtar i högsäsong och
-                cyklister rullar förbi på kanalvägen. Men på morgnarna och
-                kvällarna är det stilla på ett sätt som är svårt att
-                beskriva. När du har ditt boende vid kanalen får du den
-                tystnaden som en del av vistelsen.
+                Två vuxna och två barn i åldern 4–12 år kan dela Sjöbrisretreatet eller Naturkärnan.
+                De vuxna sover i dubbelsängen och barnen delar den mindre bäddsoffan.
+                Barnavgiften på {money(season.child)} per barn betalar ni bara en gång per bokning.
               </p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>En natt för familjen kostar <strong>{money(season.adultRates[1] + 2 * season.child)}</strong>.</li>
+                <li>Två nätter i samma bokning kostar <strong>{money(2 * season.adultRates[1] + 2 * season.child)}</strong> totalt.</li>
+              </ul>
               <p>
-                Du kan sitta utanför tältet med kaffe i hand och se solen
-                spegla sig i vattnet, eller följa dragvägen till fots eller
-                cykel utan att behöva sätta dig i bilen.
+                Prisexemplen gäller säsongen 2027 och inkluderar moms och slutstädning. Barn under fyra år
+                bor gratis och räknas med i antalet gäster. Från 13 år gäller vuxenpris.
+                Se <Link to="/boka#priser">hela prislistan med tillval</Link> om ni vill ta med hund
+                eller stanna en timme längre på avresedagen.
               </p>
             </>
           ),
@@ -60,24 +62,15 @@ const BoendeGotaKanal = () => {
           body: (
             <>
               <p>
-                Många som söker boende vid Göta kanal jämför camping,
-                stuguthyrning och hotell. Vår glamping ligger någonstans
-                mittemellan. Du sover under tältduk men i en riktig säng,
-                har värme och el, kan ladda telefonen och dricka iskall
-                dryck ur minikylskåpet. Servicehuset med dusch och toalett
-                ligger på området.
+                När ni kommer är sängarna bäddade. Handdukar, kaffe och te finns i tältet.
+                Ta med det ni vill äta på morgonen och lägg kylvarorna i minikylen. Vi serverar ingen
+                frukost under 2027. Dusch, toalett och plats för disk finns i det gemensamma servicehuset.
               </p>
               <p>
-                Egen frukost kan förvaras i minikylen. Är du nyfiken på alla
-                detaljer kring just glamping-konceptet hittar du dem på vår
-                sida om{" "}
-                <Link
-                  to="/glamping-gota-kanal"
-                  className="text-primary hover:underline font-medium"
-                >
-                  glamping vid Göta kanal
-                </Link>
-                .
+                Reser ni på cykel kan ni lämna sovsäck och liggunderlag hemma.
+                Ta gärna med ett par lätta skor till promenaden mellan tältet och servicehuset.
+                I guiden till <Link to="/glamping-gota-kanal">glamping vid Göta kanal</Link> hittar ni
+                kvällspromenaden från tältet till slusstrappan.
               </p>
             </>
           ),
@@ -95,41 +88,25 @@ const BoendeGotaKanal = () => {
                 Vadstena under en dagsutflykt.
               </p>
               <p>
-                Mer info om vägen hit hittar du under{" "}
-                <Link
+                Mer info om vägen hit hittar du under <Link
                   to="/glamping-linkoping"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping nära Linköping
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),
         },
         {
-          h2: "Boende i Östergötland med naturen runt knuten",
+          h2: "Hur väljer vi var längs Göta kanal vi ska bo?",
           body: (
-            <>
-              <p>
-                Östergötland är en av Sveriges mest mångsidiga regioner
-                naturmässigt. Från Bergs Slussar når du Roxen på några
-                minuter, Stjärnorpsravinen ligger inom promenadavstånd och
-                Ombergs ekopark vid Vättern är en perfekt dagsutflykt. Det
-                gör vårt boende till en bra utgångspunkt om du vill se mer
-                än bara kanalen.
-              </p>
-              <p>
-                Läs gärna mer om regionen som helhet på{" "}
-                <Link
-                  to="/glamping-ostergotland"
-                  className="text-primary hover:underline font-medium"
-                >
-                  glamping i Östergötland
-                </Link>
-                .
-              </p>
-            </>
+            <p>
+              Följ din planerade rutt på kartan innan du bokar. Oscars sluss i Berg passar om du vill
+              avsluta cykeldagen här eller göra en dagsutflykt mot Borensberg. Ska du vidare nästa morgon,
+              räkna med att ordinarie utcheckning är senast kl. 11. Vill du bo kvar två nätter kan du
+              lämna packningen i tältet under dagen. Här finns fler förslag på <Link to="/glamping-ostergotland">utflykter i Östergötland med Berg som bas</Link>.
+            </p>
           ),
         },
       ]}
@@ -160,7 +137,7 @@ const BoendeGotaKanal = () => {
         },
         {
           q: "Hur tidigt på året har ni öppet?",
-          a: "Öppningsdatum kan variera mellan säsongerna. Välj dina datum och antal gäster i kalendern för att se vilka tält som går att boka.",
+          a: `Första ankomstdag är den ${stayDate(season.firstNight)}. I kalendern ser du om det finns lediga tält för ditt sällskap.`,
         },
       ]}
       cta={{

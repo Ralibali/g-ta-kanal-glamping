@@ -1,3 +1,5 @@
+import { season } from "./season";
+import { tents } from "./tents";
 import type { Lang } from "@/i18n/LanguageContext";
 
 export const siteOrigin = "https://goglampingsweden.se";
@@ -16,10 +18,11 @@ export const contactDetails = {
   },
 };
 export const contactAddress = `${contactDetails.address.streetAddress}, ${contactDetails.address.postalCode} ${contactDetails.address.addressLocality}`;
-export const nightlyRate = 700;
-export const rate = (lang: Lang = "sv") => new Intl.NumberFormat(
-  { sv: "sv-SE", en: "en-GB", de: "de-DE" }[lang],
-).format(nightlyRate);
+export const operator = {
+  name: "Aurora Media AB",
+  registration: "559272-0220",
+  address: "Stjärnorp skolan 1, 585 78 Vreta Kloster",
+};
 export const homeUrl = (lang: Lang) => lang === "sv" ? "/" : "/" + lang;
 export const bookUrl = (lang: Lang) => lang === "sv" ? "/boka" : "/" + lang + "/boka";
 
@@ -39,11 +42,35 @@ export const rating = { value: 4.6, count: 49 };
 export const lodgingSchema = {
   "@context": "https://schema.org", "@type": "LodgingBusiness", "@id": siteOrigin + "/#lodging",
   name: brand, alternateName: "Go Glamping Sweden", url: siteOrigin + "/",
-  parentOrganization: { "@type": "Organization", name: "Aurora Media AB" },
+  parentOrganization: { "@type": "Organization", name: operator.name, identifier: operator.registration },
   address: { "@type": "PostalAddress", ...contactDetails.address },
   telephone: contactDetails.telephone,
   geo: { "@type": "GeoCoordinates", ...geo }, hasMap: mapUrl,
-  priceRange: "SEK " + nightlyRate + "+", currenciesAccepted: "SEK",
+  priceRange: `SEK ${season.adultRates[0]}–${season.adultRates[3]}`, currenciesAccepted: "SEK",
+  containsPlace: tents.map(tent => ({
+    "@type": "Accommodation",
+    "@id": siteOrigin + "/#tent-" + tent.number,
+    name: tent.name,
+    accommodationCategory: "Glamping tent",
+    occupancy: { "@type": "QuantitativeValue", maxValue: tent.guests },
+    petsAllowed: true,
+    amenityFeature: ["Heating", "Electricity", "Mini fridge", "Bed linen", "Towels", "Shared shower and toilet"]
+      .map(name => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+  })),
+  makesOffer: season.adultRates.map((price, i) => ({
+    "@type": "Offer",
+    name: `Glamping · ${i + 1} ${i === 0 ? "vuxen" : "vuxna"} per natt`,
+    url: siteOrigin + "/boka#priser",
+    availabilityStarts: season.firstNight, availabilityEnds: season.lastNight,
+    priceCurrency: "SEK", price,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification", price, priceCurrency: "SEK", valueAddedTaxIncluded: true,
+      unitText: "night",
+    },
+    itemOffered: { "@type": "Service", name: brand,
+      areaServed: tents.filter(tent => tent.guests >= i + 1).map(tent => ({ "@id": siteOrigin + "/#tent-" + tent.number })),
+    },
+  })),
   potentialAction: {
     "@type": "ReserveAction",
     target: (["sv", "en", "de"] as const).map(lang => ({

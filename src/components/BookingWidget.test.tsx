@@ -114,7 +114,7 @@ describe("StayBoost website integration", () => {
 
   it("passes the site's language to the booking form and separate-window link", () => {
     render(<LanguageProvider value="de"><BookingWidget /></LanguageProvider>);
-    expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("src", "https://stayboost.se/boka/example?lang=de&embed=goglamping&returnTo=goglamping");
+    expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("src", "https://stayboost.se/boka/example?lang=de&embed=goglamping&returnTo=goglamping&returnOnCancel=1");
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("allow", "clipboard-write");
     expect(screen.getByTitle("Bergs Slussar Glamping buchen")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     expect(screen.getByRole("link", { name: "Buchung in einem eigenen Fenster öffnen" })).toHaveAttribute("href", "https://stayboost.se/boka/example?lang=de");
@@ -146,7 +146,7 @@ describe("StayBoost website integration", () => {
     Reflect.deleteProperty(Element.prototype, "scrollIntoView");
   });
 
-  it("opens the frame on the paid booking when Stripe sends the guest back", () => {
+  it("passes only verified return types to the frame after hydration", () => {
     // jsdom has no scrolling; record which element the page brings into view.
     const scrollIntoView = vi.fn();
     const original = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
@@ -160,8 +160,17 @@ describe("StayBoost website integration", () => {
       expect(screen.getByRole("link", { name: "Öppna bokningen i ett eget fönster" })).toHaveAttribute("href", "https://stayboost.se/boka/example?lang=sv");
       expect(scrollIntoView.mock.contexts).toEqual([document.getElementById("boka")]);
       cleanup();
-      render(<BookingSection />, "/boka?payment=cancelled");
-      expect(new URL(getFrame().getAttribute("src")!).searchParams.has("payment")).toBe(false);
+      hydratePage(<LanguageProvider value="de"><BookingSection /></LanguageProvider>, "/de/boka?payment=cancelled&talt=2&token=must-not-cross#boka");
+      const cancelled = new URL(getFrame().src);
+      expect(cancelled.searchParams.get("lang")).toBe("de");
+      expect(cancelled.searchParams.get("payment")).toBe("cancelled");
+      expect(cancelled.searchParams.get("returnOnCancel")).toBe("1");
+      expect(cancelled.searchParams.has("unit")).toBe(false);
+      expect(cancelled.searchParams.has("token")).toBe(false);
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+      cleanup();
+      render(<BookingSection />, "/boka?payment=untrusted");
+      expect(new URL(getFrame().src).searchParams.has("payment")).toBe(false);
       expect(scrollIntoView).toHaveBeenCalledTimes(2);
       cleanup();
       render(<BookingSection />, "/boka");

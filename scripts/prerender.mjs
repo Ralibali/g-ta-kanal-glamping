@@ -18,10 +18,10 @@ async function save(path, contents) {
 }
 
 function xmlText(value) {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function sitemapEntry(url, lastmod, body) {
+function sitemapEntry(url, lastmod, body, head) {
   const photos = new Set();
   const page = JSDOM.fragment(body);
   for (const img of page.querySelectorAll("img[src][alt]")) {
@@ -30,8 +30,10 @@ function sitemapEntry(url, lastmod, body) {
     if (src.origin === url.origin && /\.(?:jpe?g|png|webp|avif)$/i.test(src.pathname)) photos.add(src.href);
   }
   const images = [...photos].map(src => "<image:image><image:loc>" + xmlText(src) + "</image:loc></image:image>");
+  const alternates = [...JSDOM.fragment(head).querySelectorAll('link[rel="alternate"][hreflang]')].map(link =>
+    `<xhtml:link rel="alternate" hreflang="${xmlText(link.hreflang)}" href="${xmlText(link.href)}"/>`);
   return "<url><loc>" + xmlText(url.href) + "</loc>" +
-    (lastmod ? "<lastmod>" + xmlText(lastmod) + "</lastmod>" : "") + images.join("") + "</url>";
+    (lastmod ? "<lastmod>" + xmlText(lastmod) + "</lastmod>" : "") + alternates.join("") + images.join("") + "</url>";
 }
 
 export async function generate({ root, build: options, mode }) {
@@ -39,7 +41,7 @@ export async function generate({ root, build: options, mode }) {
   const serverDir = resolve(root, "dist-ssr");
   const template = await readFile(join(output, "index.html"), "utf8");
   await build({ root, mode, publicDir: false, build: { ssr: "src/entry-server.tsx", outDir: serverDir, emptyOutDir: true } });
-  const { paths, render, redirects, siteOrigin, lastModified, legacyGuestPaths } =
+  const { paths, render, renderNotFound, redirects, siteOrigin, lastModified, legacyGuestPaths } =
     await import(pathToFileURL(join(serverDir, "entry-server.js")).href + "?build=" + Date.now());
   const privatePaths = [...guestShells, ...legacyGuestPaths.filter(path => !redirects[path])];
   const privateHead = '<meta data-rh="true" name="robots" content="noindex,nofollow"><meta data-rh="true" name="referrer" content="no-referrer">';
@@ -58,9 +60,9 @@ export async function generate({ root, build: options, mode }) {
     const html = template.replace('<html lang="sv">', "<html " + lang + ">").replace("<!--page-head-->", () => head)
       .replace('<div id="root"></div>', () => '<div id="root" data-page="' + path + '">' + body + '</div>');
     await save(join(output, path, "index.html"), html);
-    sitemapEntries.push(sitemapEntry(new URL(path, siteOrigin), lastModified[path], body));
+    sitemapEntries.push(sitemapEntry(new URL(path, siteOrigin), lastModified[path], body, head));
   }
-  await save(join(output, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + sitemapEntries.join("\n") + '\n</urlset>\n');
+  await save(join(output, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + sitemapEntries.join("\n") + '\n</urlset>\n');
 
   const apache = ["Options -MultiViews", "DirectorySlash Off", "RewriteEngine On"];
   const rules = [];
@@ -79,7 +81,8 @@ export async function generate({ root, build: options, mode }) {
   await save(join(output, "_redirects"), rules.join("\n") + "\n");
   await save(join(output, "_headers"), [...privatePaths, ...privatePrefixes.map(prefix => prefix + "/*"), "/guest.html", "/404.html"].map(path =>
     path + "\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer").join("\n") + "\n");
-  const missing = shell.replace("Gästinformation |", "Sidan finns inte |").replace('<div id="root"></div>', '<div id="root"><main><h1>Sidan finns inte</h1><a href="/">Till startsidan</a></main></div>');
+  const missing = shell.replace("Gästinformation |", "Sidan finns inte |")
+    .replace('<div id="root"></div>', () => '<div id="root">' + renderNotFound() + '</div>');
   await save(join(output, "404.html"), missing);
   // Used only by the local production preview, outside the published directory.
   await save(join(serverDir, "routing.json"), JSON.stringify({ redirects, paths, privatePaths, privatePrefixes }));

@@ -1,3 +1,6 @@
+import SeasonPrices from "@/components/SeasonPrices";
+import TermsContact from "@/components/TermsContact";
+import { money, season } from "@/data/season";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import PageHead from "@/components/SiteMetaManager";
@@ -35,17 +38,19 @@ const BookingTerms = () => {
           </ul>
         </section>
 
+        <SeasonPrices />
+
         {/* Avbokning */}
         <section>
           <h2 className="font-serif text-xl font-bold text-foreground mb-3">Avbokningspolicy</h2>
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
-            <li><strong className="text-foreground">Mer än 5 dagar före ankomst:</strong> Kostnadsfri avbokning. Fullständig återbetalning.</li>
-            <li><strong className="text-foreground">3–5 dagar före ankomst:</strong> 50 % av bokningsbeloppet återbetalas. Resterande behålls då städning och förberedelser redan är bokade och medför kostnader.</li>
-            <li><strong className="text-foreground">Mindre än 3 dagar före ankomst:</strong> Ingen återbetalning, av samma skäl.</li>
+            <li><strong className="text-foreground">Mer än 5 dagar före ankomst:</strong> Du får tillbaka hela kostnaden för boendet och tillvalen, förutom avgiften för avbokningsskyddet.</li>
+            <li><strong className="text-foreground">3–5 dagar före ankomst:</strong> Utan avbokningsskydd får du tillbaka 50 % av bokningsbeloppet. Resterande behålls då städning och förberedelser redan är bokade och medför kostnader.</li>
+            <li><strong className="text-foreground">Mindre än 3 dagar före ankomst:</strong> Utan avbokningsskydd får du ingen återbetalning.</li>
             <li><strong className="text-foreground">Utebliven ankomst (no-show):</strong> Ingen återbetalning.</li>
-            <li><strong className="text-foreground">Sjukdom/olycka:</strong> Kostnadsfri avbokning mot uppvisande av läkarintyg.</li>
-            <li><strong className="text-foreground">Avbokningsskydd:</strong> Köp avbokningsskydd för 399 kr vid bokning – då får du full återbetalning oavsett anledning, ända fram till ankomstdagen.</li>
-            <li>För att avboka, ange ditt bokningsnummer och ankomstdatum i ett mejl till <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>.</li>
+            <li><strong className="text-foreground">Sjukdom/olycka:</strong> Med läkarintyg får du tillbaka kostnaden för boendet och övriga tillval.</li>
+            <li><strong className="text-foreground">Avbokningsskydd:</strong> Välj skyddet för {money(season.protection)} när du bokar. Avbokar du före din bokade incheckningstid får du tillbaka hela kostnaden för boendet och övriga tillval, oavsett anledning. Avgiften för avbokningsskyddet återbetalas aldrig.</li>
+            <li>Avboka via din gästsida eller mejla bokningsnummer och ankomstdatum till <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>.</li>
           </ul>
         </section>
 
@@ -55,8 +60,8 @@ const BookingTerms = () => {
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
             <li><strong className="text-foreground">Incheckning:</strong> Från kl. 15:00 på ankomstdagen.</li>
             <li><strong className="text-foreground">Utcheckning:</strong> Senast kl. 11:00 på avresedagen.</li>
-            <li><strong className="text-foreground">Sen utcheckning:</strong> 400 kr när tillvalet erbjuds. Se tiden i bokningen.</li>
-            <li><strong className="text-foreground">Tidig incheckning:</strong> 400 kr när tillvalet erbjuds. Se tiden i bokningen.</li>
+            <li><strong className="text-foreground">Sen utcheckning:</strong> Kl. 12 för {money(season.lateDeparture)} när tillvalet erbjuds.</li>
+            <li><strong className="text-foreground">Tidig incheckning:</strong> Kl. 12 för {money(season.earlyArrival)} när tillvalet erbjuds.</li>
             <li>Incheckning sker digitalt via länk som skickas med bokningsbekräftelsen.</li>
           </ul>
         </section>
@@ -67,7 +72,7 @@ const BookingTerms = () => {
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
             <li>Rökning är inte tillåten i eller i närheten av tälten.</li>
             <li>Håll ljudnivån nere, särskilt kvällstid – visa hänsyn till medgäster och grannar.</li>
-            <li>Husdjur kan eventuellt medtagas efter överenskommelse – kontakta oss innan bokning.</li>
+            <li>Husdjur är välkomna i alla tre tält. Välj Husdjur när du bokar och håll djuret kopplat på området.</li>
             <li>Tältet ska lämnas i rimligt skick. Skräp och matrester tas med vid utcheckning.</li>
             <li>Disk sker i servicehuset (~150 m från tälten). Lämna köksytan ren efter användning.</li>
             <li>Städning ingår i priset, men vi ber er visa omsorg om tält och inventarier.</li>
@@ -94,7 +99,7 @@ const BookingTerms = () => {
           <ul className="space-y-2 text-muted-foreground text-sm leading-relaxed list-disc list-inside">
             <li>Gästen ansvarar för eventuella skador på tält och inventarier under vistelsen.</li>
             <li>Bergs Slussar Glamping ansvarar inte för förlust eller stöld av personliga tillhörigheter.</li>
-            <li>Vid force majeure (naturkatastrofer, myndighetsförbud etc.) erbjuds ombokning eller full återbetalning.</li>
+            <li>Vid force majeure (naturkatastrofer, myndighetsförbud etc.) erbjuds ombokning eller återbetalning av boendet och övriga tillval.</li>
           </ul>
         </section>
 
@@ -104,15 +109,7 @@ const BookingTerms = () => {
           <p className="mt-3 text-muted-foreground leading-relaxed">Den personliga informationen inför ankomst skickas separat. Spara meddelandet så att du kan hitta det på resan. För frågor om att ta sig till tältet, parkera eller packa finns guiden <Link to="/blogg/infor-din-vistelse" className="underline">Inför din vistelse</Link>. Behöver du hjälp att hitta en bekräftelse, använd vår <Link to="/kontakt" className="underline">kontaktsida</Link> och ange datumet du planerar att komma.</p>
         </section>
 
-        {/* Kontakt */}
-        <section className="bg-muted rounded-2xl p-6">
-          <h2 className="font-serif text-lg font-bold text-foreground mb-2">Frågor?</h2>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            Kontakta oss på{" "}
-            <a href="mailto:hej@goglampingsweden.se" className="text-accent font-medium hover:underline">hej@goglampingsweden.se</a>
-            {" "}så hjälper vi dig.
-          </p>
-        </section>
+        <TermsContact />
 
         <div className="pt-4">
           <Link

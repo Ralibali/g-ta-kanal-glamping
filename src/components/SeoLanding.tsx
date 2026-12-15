@@ -1,3 +1,4 @@
+import { nightlyPrices } from "@/data/season";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
@@ -145,6 +146,7 @@ const SeoLanding = ({
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6 max-w-xl mx-auto">
                 {cta.text}
+                {ctaHref === "/boka" && <span className="mt-2 block">Säsongen 2027 · {nightlyPrices()}</span>}
               </p>
               <a href={ctaHref} className="inline-flex min-h-11 items-center gap-3 bg-primary px-6 py-3 font-semibold text-primary-foreground hover:underline">
                 {cta.button}

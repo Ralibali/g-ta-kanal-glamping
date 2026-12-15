@@ -875,7 +875,7 @@ export default function Stay({ initialLang }: StayProps = {}) {
                     <span className="text-xs font-medium">{isSv ? "Hitta hit" : "Directions"}</span>
                   </a>
                   <a
-                    href="mailto:info@auroramedia.se"
+                    href="mailto:hej@goglampingsweden.se"
                     className="flex flex-col items-center gap-1 rounded-lg border bg-card hover:bg-muted/40 transition-colors p-2.5 text-center"
                   >
                     <MessageCircle className="h-4 w-4 text-primary" />
@@ -1286,7 +1286,7 @@ export default function Stay({ initialLang }: StayProps = {}) {
                   </div>
                   <p className="text-xs text-muted-foreground text-center">
                     {isSv ? "Kvarstår problemet? Mejla oss på " : "Still stuck? Email us at "}
-                    <a href="mailto:info@auroramedia.se" className="underline">info@auroramedia.se</a>.
+                    <a href="mailto:hej@goglampingsweden.se" className="underline">hej@goglampingsweden.se</a>.
                   </p>
                 </CardContent>
               </Card>
@@ -1434,9 +1434,9 @@ export default function Stay({ initialLang }: StayProps = {}) {
 
             <InfoRow icon={<Phone className="h-4 w-4" />} title={isSv ? "Kontakt under vistelsen" : "Contact during your stay"}>
               {isSv ? (
-                <>Mejla <a href="mailto:info@auroramedia.se" className="text-primary underline">info@auroramedia.se</a> om ni behöver hjälp.</>
+                <>Mejla <a href="mailto:hej@goglampingsweden.se" className="text-primary underline">hej@goglampingsweden.se</a> om ni behöver hjälp.</>
               ) : (
-                <>Email <a href="mailto:info@auroramedia.se" className="text-primary underline">info@auroramedia.se</a> if you need help.</>
+                <>Email <a href="mailto:hej@goglampingsweden.se" className="text-primary underline">hej@goglampingsweden.se</a> if you need help.</>
               )}
             </InfoRow>
           </CardContent>
@@ -1774,7 +1774,7 @@ function downloadReceipt(params: {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(90);
-  doc.text('Aurora Media AB  ·  info@auroramedia.se', 56, y);
+  doc.text('Aurora Media AB  ·  hej@goglampingsweden.se', 56, y);
   y += 8;
   doc.text('goglampingsweden.se  ·  Bergs Slussar, Ljungsbro', 56, y);
   y += 24;
@@ -1906,7 +1906,7 @@ function NeedHelpSection({
     }
   };
 
-  const email = 'info@auroramedia.se';
+  const email = 'hej@goglampingsweden.se';
   const subject = encodeURIComponent(
     isSv ? `Hjälp med beställning – bokning ${bookingNumber || ''}`
          : `Help with order – booking ${bookingNumber || ''}`,

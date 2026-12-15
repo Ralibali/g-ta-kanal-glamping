@@ -31,9 +31,9 @@ const T: Record<Lang, Record<string, string>> = {
     enterBookingError: "Ange ditt bokningsnummer eller namn.",
     bookingNotFound: "Bokningen hittades inte. Kontrollera och försök igen.",
     notFoundTitle: "Vi hittade ingen bokning",
-    notFoundHelp: "Dubbelkolla stavning och siffror. Hittar systemet fortfarande inte din bokning – mejla oss på info@auroramedia.se för hjälp.",
+    notFoundHelp: "Dubbelkolla stavning och siffror. Hittar systemet fortfarande inte din bokning – mejla oss på hej@goglampingsweden.se för hjälp.",
     smsNow: "Mejla oss nu",
-    callNow: "Mejla info@auroramedia.se",
+    callNow: "Mejla hej@goglampingsweden.se",
     continue: "Fortsätt",
     problemSms: "Problem?",
     smsContact: "Mejla oss",
@@ -66,7 +66,7 @@ const T: Record<Lang, Record<string, string>> = {
     enterBookingError: "Bitte geben Sie Ihre Buchungsnummer oder Ihren Namen ein.",
     bookingNotFound: "Buchung nicht gefunden. Bitte überprüfen und erneut versuchen.",
     notFoundTitle: "Wir konnten Ihre Buchung nicht finden",
-    notFoundHelp: "Überprüfen Sie Schreibweise und Zahlen. Wenn das System Ihre Buchung weiterhin nicht findet – schreiben Sie uns an info@auroramedia.se.",
+    notFoundHelp: "Überprüfen Sie Schreibweise und Zahlen. Wenn das System Ihre Buchung weiterhin nicht findet – schreiben Sie uns an hej@goglampingsweden.se.",
     smsNow: "Jetzt E-Mail senden",
     callNow: "E-Mail senden",
     continue: "Weiter",
@@ -88,7 +88,7 @@ const T: Record<Lang, Record<string, string>> = {
     swish: "Swish",
     notifyUs: "Uns benachrichtigen",
     notWorking: "Funktioniert etwas nicht?",
-    contactChristoffer: "E-Mail an info@auroramedia.se",
+    contactChristoffer: "E-Mail an hej@goglampingsweden.se",
     contactHost: "Fragen oder dringende Anliegen während Ihres Aufenthalts? Kontaktieren Sie den Gastgeber:",
     goHome: "Zur Startseite →",
   },
@@ -101,7 +101,7 @@ const T: Record<Lang, Record<string, string>> = {
     enterBookingError: "Enter your booking number or name.",
     bookingNotFound: "Booking not found. Please check and try again.",
     notFoundTitle: "We couldn't find your booking",
-    notFoundHelp: "Double-check the spelling and numbers. If the system still can't find your booking – email info@auroramedia.se for help.",
+    notFoundHelp: "Double-check the spelling and numbers. If the system still can't find your booking – email hej@goglampingsweden.se for help.",
     smsNow: "Email us now",
     callNow: "Email us",
     continue: "Continue",
@@ -415,7 +415,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
                     </div>
                   </div>
                   <a
-                    href="mailto:info@auroramedia.se"
+                    href="mailto:hej@goglampingsweden.se"
                     className="flex items-center justify-center gap-2 w-full bg-accent text-accent-foreground py-3 rounded-xl font-semibold text-sm hover:scale-[1.02] transition-transform shadow-md"
                   >
                     <MessageSquare size={16} />
@@ -434,7 +434,7 @@ const CheckIn = ({ initialLang = "sv" }: CheckInProps = {}) => {
               </button>
             </form>
             <p className="text-muted-foreground text-xs text-center mt-5">
-              {t.problemSms}{" "}<a href="mailto:info@auroramedia.se" className="text-accent font-semibold hover:underline">{t.smsContact}</a>
+              {t.problemSms}{" "}<a href="mailto:hej@goglampingsweden.se" className="text-accent font-semibold hover:underline">{t.smsContact}</a>
             </p>
           </div>
         )}

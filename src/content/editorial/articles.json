@@ -279,16 +279,16 @@
   {
     "slug": "glamping-med-hund-fragor-fore-bokning",
     "title": "Glamping med hund vid Bergs slussar",
-    "metaDescription": "Vill du ta med hund till Bergs Slussar Glamping? Läs vad som gäller för tältet och vilka uppgifter värden behöver före bokningen.",
-    "intro": "Vill du ta med hund till Bergs slussar? Kontakta oss före bokningen. Vi kontrollerar vilket tält som passar och om hund kan följa med under dina datum. Husdjur tas emot efter överenskommelse.",
+    "metaDescription": "Så bokar du glamping med hund vid Bergs slussar. Se hur du väljer tält, hittar avgiften för husdjur och kontrollerar att tillvalet finns med.",
+    "intro": "Du kan ta med hund till alla tre glampingtälten vid Bergs slussar. Välj husdjur som tillval för det tält där hunden ska bo. På [bokningssidan](/boka#priser) ser du vad tillvalet kostar.",
     "sections": [
       {
-        "heading": "Fråga om ett tält för dina datum",
-        "content": "Ange ankomstdag, avresedag, antal gäster och hur många hundar ni vill ta med. Har ni redan sett ett tält som passar, skriv namnet. Då kan vi ge besked om just det tältet och vilken avgift som gäller för vistelsen. Du når oss på [kontaktsidan](/kontakt)."
+        "heading": "Välj tält för ditt sällskap",
+        "content": "Sjöbrisretreatet och Naturkärnan har upp till fyra bäddar vardera. Lugnets yta rymmer två gäster. Jämför [tältens bäddar och utrustning](/boende-bergs-slussar) innan du väljer. Reser ni flera familjer och behöver mer än ett tält? Bestäm vem som har hundens bädd och matskålar så att ni får med tillvalet på rätt bokning."
       },
       {
-        "heading": "Ett exempel att skicka till oss",
-        "content": "”Hej! Vi är två vuxna som vill bo vid Bergs slussar över en helg och ta med en hund. Vi har tittat på [tält] från [ankomstdag] till [avresedag]. Kan vi boka det med hund de nätterna? Vad kostar tillvalet för vistelsen, och hur ser vi att det kommit med i bokningen?”\n\nOm ni reser som två familjer, ange i vilket tält hunden ska bo. Sjöbrisretreatet och Naturkärnan har upp till fyra bäddar vardera, medan Lugnets yta har två. Antalet bäddar hjälper er att välja tält för sällskapet. Värden behöver fortfarande bekräfta var hunden kan bo. I [jämförelsen av tälten](/boende-bergs-slussar) ser du hur bäddarna är fördelade."
+        "heading": "Kontrollera tillvalet före betalning",
+        "content": "Välj datum och antal gäster i [bokningen](/boka). När du valt tält lägger du till husdjur. Läs igenom sammanställningen innan du betalar. Där ska du se rätt tält, rätt datum och avgiften för hunden. Kontrollera också totalpriset för vistelsen.\n\nOm tillvalet saknas eller om ni vill ta med flera hundar, [kontakta värden](/kontakt) innan ni betalar. Ange vilka datum och vilket tält det gäller och hur många hundar ni reser med. Har du redan bokat och vill lägga till hund i efterhand? Uppge bokningsnumret när du hör av dig så kan vi titta på just din bokning."
       },
       {
         "heading": "Så ser vistelsen ut",
@@ -299,12 +299,12 @@
         "content": "En praktisk fråga är hur sällskapet vill göra när någon går till servicehuset eller hämtar mat. Reser du ensam med hund och behöver den följa dig överallt, fråga vilka gemensamma utrymmen den får följa med in i. Vill ni äta ute, stäm gärna av om hunden får följa med till bordet även om det blir regn och uteserveringen stänger.\n\nTa med sådant hunden brukar använda när den sover borta. Om ni behöver förvara mat i tältet är kylen en minikyl som också ska rymma er egen mat. För en tidig morgon går det att ta med egen frukost och äta på uteplatsen innan ni går vidare längs kanalen."
       },
       {
-        "heading": "När värden har svarat",
-        "content": "Kontrollera att tältet och datumen i svaret är de du väljer i bokningen, och spara överenskommelsen. Våra [bokningsvillkor](/bokningsvillkor) beskriver ordningsreglerna. För ett restaurangbesök eller en utflykt där ni vill ta med hunden kan ni fråga respektive besöksmål vilka regler som gäller där."
+        "heading": "Inför resan till Berg",
+        "content": "Läs igenom [bokningsvillkoren](/bokningsvillkor) och spara bokningsbekräftelsen så att du hittar den även på resan. Om ni planerar ett restaurangbesök eller en utflykt med hunden, fråga besöksmålet i förväg vilka regler som gäller där."
       }
     ],
-    "ctaHref": "/kontakt",
-    "ctaLabel": "Fråga värden om hund",
+    "ctaHref": "/boka",
+    "ctaLabel": "Välj datum och tält",
     "editorial": {
       "createdWith": "ChatGPT",
       "aiAssisted": true,
@@ -318,7 +318,7 @@
       "publishedAt": "2026-10-24T07:24:24.850365+00:00"
     },
     "publishedDate": "2026-10-24",
-    "updatedDate": "2026-12-08"
+    "updatedDate": "2026-12-15"
   },
   {
     "slug": "cykel-glamping-fragor-forvaring",

@@ -120,7 +120,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
     lateHow: "Tryck på Swisha så öppnas Swish-appen med 399 kr förifyllt. Vi får en notis direkt och bekräftar er sena utcheckning.",
     payCta: "Swisha 399 kr",
     paidToast: "Tack! Sen utcheckning bokad.",
-    email: "Mejla info@auroramedia.se",
+    email: "Mejla hej@goglampingsweden.se",
 
     truckBadge: "Vårt tips",
     truckTitle: "Bartrucken vid slussarna",
@@ -199,7 +199,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
     lateHow: "Tap Swish and the Swish app opens with 399 SEK prefilled. We get a notification instantly and confirm your late check-out.",
     payCta: "Swish 399 SEK",
     paidToast: "Thanks! Late check-out booked.",
-    email: "Email info@auroramedia.se",
+    email: "Email hej@goglampingsweden.se",
 
     truckBadge: "Our tip",
     truckTitle: "The Bar Truck by the locks",
@@ -278,7 +278,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
     lateHow: "Mit einem Tipp auf Swish öffnet sich die App mit dem Betrag von 399 SEK. Wir erhalten eine Nachricht und bestätigen Ihren späten Check-out.",
     payCta: "399 SEK mit Swish bezahlen",
     paidToast: "Vielen Dank! Ihr später Check-out ist gebucht.",
-    email: "E-Mail an info@auroramedia.se",
+    email: "E-Mail an hej@goglampingsweden.se",
     truckBadge: "Unser Tipp",
     truckTitle: "Der Bartruck an den Schleusen",
     truckLead: "Eine Empfehlung aus der Nachbarschaft",
@@ -611,7 +611,7 @@ export default function UnderVistelsen({ initialLang = "sv" }: UnderVistelsenPro
             </div>
             <div className="grid grid-cols-1 gap-2">
               <a
-                href="mailto:info@auroramedia.se"
+                href="mailto:hej@goglampingsweden.se"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors py-2.5 text-sm font-medium"
               >
                 <Mail className="h-4 w-4" /> {t.email}

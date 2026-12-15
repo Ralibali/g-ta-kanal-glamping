@@ -60,21 +60,17 @@ const GlampingVretaKloster = () => {
                 detta på gångavstånd.
               </p>
               <p>
-                Läs mer om kanalen på vår sida om{" "}
-                <Link
+                Läs mer om kanalen på vår sida om <Link
                   to="/glamping-gota-kanal"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping vid Göta kanal
-                </Link>{" "}
-                eller om hela{" "}
-                <Link
+                </Link> eller om hela <Link
                   to="/boende-bergs-slussar"
                   className="text-primary hover:underline font-medium"
                 >
                   boendet vid Bergs Slussar
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),
@@ -88,14 +84,12 @@ const GlampingVretaKloster = () => {
                 Linköping centrum. Det betyder att du kan kombinera lugnet
                 hos oss med en middag i staden, ett besök på Flygvapenmuseum
                 eller en dag i Gamla Linköping. Du hittar fler tips på vår
-                sida om{" "}
-                <Link
+                sida om <Link
                   to="/glamping-linkoping"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping nära Linköping
-                </Link>
-                .
+                </Link>.
               </p>
               <p>
                 Många gäster väljer Vreta Kloster just av denna anledning –
@@ -116,14 +110,12 @@ const GlampingVretaKloster = () => {
               </p>
               <p>
                 Vill du läsa om regionen som helhet finns en översikt på vår
-                sida om{" "}
-                <Link
+                sida om <Link
                   to="/glamping-ostergotland"
                   className="text-primary hover:underline font-medium"
                 >
                   glamping i Östergötland
-                </Link>
-                .
+                </Link>.
               </p>
             </>
           ),
@@ -148,7 +140,7 @@ const GlampingVretaKloster = () => {
         },
         {
           q: "Vilka veckor passar bäst att boka?",
-          a: "Hela säsongen från maj till september fungerar bra. Juli och första halvan av augusti är intensivast, så för lugnare upplevelser kan juni och slutet av augusti vara fina alternativ.",
+          a: "Vill du ha det lite lugnare passar ofta juni eller slutet av augusti bra. Juli och första halvan av augusti är livligast. Titta i bokningskalendern för att se vilka nätter tälten är öppna.",
         },
       ]}
       cta={{

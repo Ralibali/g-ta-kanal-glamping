@@ -36,8 +36,7 @@ function BookingHelp() {
 
 function StayboostFrame({ slug }: { slug: string }) {
   const lang = useLang();
-  // Stripe sends the guest back with `payment=paid` or `payment=cancelled`; a
-  // paid booking is shown in the frame.
+  // Only the frame can check the saved booking and resume an unpaid checkout.
   const location = useLocation();
   const clientParameters = useHydrated();
   const search = new URLSearchParams(location.search);
@@ -46,7 +45,7 @@ function StayboostFrame({ slug }: { slug: string }) {
   // Keep the frame mounted when another tent is picked so its dates and party survive.
   const initialUnit = useRef(preferred);
   const calendar = useRef<HTMLDivElement>(null);
-  const paid = clientParameters && payment === "paid";
+  const paymentReturn = clientParameters && (payment === "paid" || payment === "cancelled") ? payment : undefined;
   const bookingLink = location.pathname.endsWith("/boka") || (clientParameters && (
     payment !== null || preferred !== undefined || location.hash === "#boka" || location.hash === "#bokningskalender"
   ));
@@ -147,7 +146,7 @@ function StayboostFrame({ slug }: { slug: string }) {
       window.removeEventListener("scroll", scheduleViewport);
       window.removeEventListener("resize", scheduleViewport);
     };
-  }, [slug, lang, paid, attempt]);
+  }, [slug, lang, paymentReturn, attempt]);
 
   useEffect(() => {
     if (location.hash === "#bokningskalender") calendar.current?.scrollIntoView({ block: "start" });
@@ -172,9 +171,9 @@ function StayboostFrame({ slug }: { slug: string }) {
       {status === "error" && <><BookingHelp /><div className="pb-4 text-center"><button type="button" onClick={() => { initialUnit.current = preferred; setAttempt(value => value + 1); }} className="underline text-foreground">{t(lang, "Försök igen", "Try again", "Erneut versuchen")}</button></div></>}
     </div>
     <iframe
-      key={`${slug}-${lang}-${paid}-${attempt}`}
+      key={`${slug}-${lang}-${paymentReturn}-${attempt}`}
       ref={frame}
-      src={stayboostBookingUrl(slug, lang, true, paid ? "paid" : undefined, clientParameters ? initialUnit.current : undefined)}
+      src={stayboostBookingUrl(slug, lang, true, paymentReturn, clientParameters ? initialUnit.current : undefined)}
       title={t(lang, "Boka Bergs Slussar Glamping", "Book Bergs Slussar Glamping", "Bergs Slussar Glamping buchen")}
       className={`${status === "error" ? "hidden" : "block"} w-full rounded-t-2xl border-0`}
       loading={bookingLink ? "eager" : "lazy"}
