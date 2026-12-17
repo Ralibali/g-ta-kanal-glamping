@@ -27,8 +27,8 @@ interface IndexProps {
 const Index = ({ lang = "sv" }: IndexProps) => {
   return (
     <LanguageProvider value={lang}>
-      <PageHead title={{ sv: "Bergs Slussar Glamping – glampingtält vid Göta kanal", en: "Bergs Slussar Glamping – tents by the Göta Canal", de: "Bergs Slussar Glamping – Zelte am Göta-Kanal" }[lang]}
-        description={{ sv: `Glamping vid Göta kanal nära Linköping 2027. ${nightlyPrices()} Bäddade sängar och städning ingår.`,
+      <PageHead title={{ sv: "Bergs Slussar Glamping vid Göta kanal i Östergötland", en: "Bergs Slussar Glamping – tents by the Göta Canal", de: "Bergs Slussar Glamping – Zelte am Göta-Kanal" }[lang]}
+        description={{ sv: `Boka ett av tre tält nära Linköping ${season.firstNight.slice(0, 4)}. ${nightlyPrices()} Bäddade sängar och städning ingår.`,
           en: `Glamping by the Göta Canal near Linköping in 2027. ${nightlyPrices("en")} Linen and cleaning included.`,
           de: `Glamping am Göta-Kanal bei Linköping 2027. ${nightlyPrices("de")} Inklusive Bettwäsche und Reinigung.` }[lang]} />
       <JsonLd data={lodgingSchema} />
@@ -43,9 +43,11 @@ const Index = ({ lang = "sv" }: IndexProps) => {
           <GallerySection />
           <ActivitiesSection />
           {lang === "sv" && <section className="canal-seasons canal-wrap">
-            <h2>Vår eller höst vid kanalen?</h2>
-            <p>Vi öppnar den {stayDate(season.firstNight)}. Läs om vårutflykter före öppningen och om att bo i tält när septemberkvällarna blir svalare.</p>
+            <h2>När kan du bo i tält vid Bergs slussar?</h2>
+            <p>Säsongens första natt är den {stayDate(season.firstNight)} och den sista är den {stayDate(season.lastNight)}. Stannar du en natt? Följ slusstrappan ner till Roxen. Har du en hel dag kan du cykla längs kanalen mot Borensberg.</p>
             <div className="season-links">
+              <a className="canal-link" href="/boka">Se lediga datum och totalpris <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="canal-link" href="/glamping-ostergotland">Utflykter i Östergötland <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/glamping-i-maj">Glamping i maj <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/hostglamping">Höstglamping i september <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
