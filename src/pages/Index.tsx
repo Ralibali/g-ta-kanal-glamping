@@ -47,6 +47,7 @@ const Index = ({ lang = "sv" }: IndexProps) => {
             <p>Säsongens första natt är den {stayDate(season.firstNight)} och den sista är den {stayDate(season.lastNight)}. Stannar du en natt? Följ slusstrappan ner till Roxen. Har du en hel dag kan du cykla längs kanalen mot Borensberg.</p>
             <div className="season-links">
               <a className="canal-link" href="/boka">Se lediga datum och totalpris <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="canal-link" href="/presentkort">Ge bort en natt med presentkort <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/glamping-ostergotland">Utflykter i Östergötland <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/glamping-i-maj">Glamping i maj <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/hostglamping">Höstglamping i september <ArrowRight size={16} aria-hidden="true" /></a>
