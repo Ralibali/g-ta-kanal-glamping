@@ -1,7 +1,6 @@
 # Bergs Slussar Glamping: fakta för publika sidor
 
-Kontrollerat mot `main` den 10 december 2026, commit
-`220bb6d5b71b1ff306ca236a83cd91c190372739`. Läs den aktuella källan igen innan
+Grundkontroll den 10 december 2026. Priser, husdjur och ordinarie tider kontrollerade på nytt den 18 december 2026 mot [säsongsdata](../../src/data/season.ts), [frågor och svar](../../src/components/FAQSection.tsx) och [webbplatsen](https://goglampingsweden.se/). Läs den aktuella källan igen innan
 uppgifter ändras. Boka med datum och hela sällskapet för att se faktisk
 tillgänglighet och det aktuella totalpriset.
 
@@ -19,14 +18,11 @@ tillgänglighet och det aktuella totalpriset.
 | I tältet | Bäddade sängar, handdukar, värme, el och minikyl | [Om boendet](../../src/components/AboutSection.tsx), [det som ingår](../../src/components/IncludedSection.tsx) |
 | Ordinarie tider | Incheckning från 15.00, utcheckning senast 11.00 | [Verksamhetsdata](../../src/data/lodging.ts), [bokningsvillkor](../../src/pages/BookingTerms.tsx) |
 | Frukost 2027 | Erbjuds inte. Gästen kan ta med egen frukost och använda minikylen | [FAQ](../../src/components/FAQSection.tsx), [bokningsvillkor](../../src/pages/BookingTerms.tsx) |
-| Hund | Kontakta boendet före bokning för att kontrollera tält och tillgänglighet | [FAQ](../../src/components/FAQSection.tsx) |
+| Hund | Tillvalet Husdjur gäller alla tre tält och kostar 499 kr per bokning under säsongen 2027. Håll hunden kopplad på området. | [FAQ](../../src/components/FAQSection.tsx) |
 
 ## Pris, tillval och villkor
 
-- Det publicerade frånpriset i koden är 700 kr per natt för en vuxen. FAQ anger
-  från 1 295 kr för två vuxna. Dessa belopp är frånpriser, inte en offert för
-  valfria datum eller ett helt sällskap. Se [prisdata](../../src/data/lodging.ts)
-  och [FAQ](../../src/components/FAQSection.tsx).
+- För nätterna 31 maj till och med 29 september 2027 kostar en natt 995 kr för en vuxen och 1 995 kr för två vuxna. I tält 1 och 2 kostar natten 2 895 kr för tre vuxna och 3 495 kr för fyra. Se [säsongens priser](../../src/data/season.ts) och [bokningssidan](https://goglampingsweden.se/boka). Kontrollera nästa säsong separat.
 - Använd bokningens datum, gästantal och valda tillval för totalpriset. Länka
   till bokningssidan; skapa inte ett nytt fast familjepris från frånpriset.
   Se [bokningsavsnittet](../../src/components/BookingSection.tsx).
