@@ -58,6 +58,18 @@ describe("Gästsökning", () => {
     mock({ ...data, ...change });
     await expect(search()).rejects.toThrow();
   });
+  it("filters winter alternatives without hiding the two valid dates", async () => {
+    const dates = { checkin: "2027-09-29", checkout: "2027-09-30", adults: 2 };
+    const nearby = [
+      ["09-30", "10-01"],
+      ["09-28", "09-29"],
+      ["09-27", "09-28"],
+    ].map(([start, end]) => ({ ...offer, checkin: "2027-" + start, checkout: "2027-" + end }));
+    mock({ ...data, exact: [], nearby });
+    const result = await searchReception(slug, dates, "sv", new AbortController().signal);
+    expect(result.offers.map((row) => row.checkin)).toEqual(["2027-09-28", "2027-09-27"]);
+  });
+
   it("fails closed on transport error", async () => {
     mock({}, false);
     await expect(search()).rejects.toThrow();

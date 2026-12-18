@@ -61,7 +61,7 @@ export async function searchReception(slug: string, q: RequestDates, lang: Lang,
     throw new Error("invalid offer");
   const alternative = !data.exact.length;
   const rows: unknown[] = alternative ? data.nearby : data.exact;
-  const offers = rows.map((row) => {
+  const offers = rows.flatMap((row) => {
     const { unitId, name, checkin, checkout, total } = (row ?? {}) as Record<string, unknown>;
     if (
       typeof unitId !== "string" ||
@@ -78,19 +78,20 @@ export async function searchReception(slug: string, q: RequestDates, lang: Lang,
       throw new Error("invalid stay");
     const stay = { checkin, checkout, adults: q.adults };
     if (
-      !inSeason(stay) ||
       nights(stay) !== nights(q) ||
       alternative === (checkin === q.checkin) ||
       Math.abs(Date.parse(checkin) - Date.parse(q.checkin)) > 14 * day
     )
       throw new Error("mismatched dates");
+    // Nearby stays may straddle our seasonal closure. Keep valid alternatives.
+    if (!inSeason(stay)) return [];
     // Use the configured property only. The guest reviews current availability again at checkout.
     const link = new URL(stayboostBookingUrl(slug, lang, false, undefined, unitId));
     link.searchParams.set("stay", "1");
     link.searchParams.set("checkin", checkin);
     link.searchParams.set("checkout", checkout);
     link.searchParams.set("adults", String(q.adults));
-    return { name, checkin, checkout, total, href: link.href };
+    return [{ name, checkin, checkout, total, href: link.href }];
   });
   return { alternative, offers: offers.slice(0, 3) };
 }
