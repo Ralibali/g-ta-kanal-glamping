@@ -1376,8 +1376,8 @@ export default function Stay({ initialLang }: StayProps = {}) {
 
             <InfoRow icon={<Clock className="h-4 w-4" />} title={isSv ? "Incheckning & utcheckning" : "Check-in & check-out"}>
               {isSv
-                ? "Incheckning från kl 15:00, utcheckning senast kl 11:00. Vill ni ha mer tid? Tidig incheckning (kl 12:00) och sen utcheckning (till kl 12:00) finns som tillval här ovan, 399 kr styck. Ni checkar in själva, i lugn och ro — koden till tältet visas här på sidan när det är dags att checka in."
-                : "Check-in from 3:00 pm, check-out by 11:00 am. Want more time? Early check-in (12:00) and late check-out (until 12:00) are available as extras above, 399 SEK each. You check in yourselves at your own pace — the code to the tent appears here on this page when it's time to check in."}
+                ? "Incheckning från kl 15:00, utcheckning senast kl 11:00. Har ni bokat en annan tid gäller tiden i er bekräftelse. Aktuella tillval och priser visas här på gästsidan. Ni checkar in själva, i lugn och ro — koden till tältet visas här på sidan när det är dags att checka in."
+                : "Check-in from 3:00 pm, check-out by 11:00 am. If you booked a different time, use the time in your confirmation. Your guest page shows the available extras and prices. You check in yourselves at your own pace — the code to the tent appears here on this page when it's time to check in."}
             </InfoRow>
 
             <InfoRow icon={<ShowerHead className="h-4 w-4" />} title={isSv ? "Servicehus & servicekort" : "Service house & service card"}>
