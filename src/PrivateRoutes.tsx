@@ -15,6 +15,7 @@ import ShortRedirect from "./pages/ShortRedirect";
 import Sup from "./pages/Sup";
 import Employee from "./pages/Employee";
 import CleaningPortal from "./pages/CleaningPortal";
+import PresentkortTack from "./pages/PresentkortTack";
 import NotFound from "./pages/NotFound";
 
 export default function PrivateRoutes() {
@@ -46,6 +47,7 @@ export default function PrivateRoutes() {
     <Route path="/incheckning-glamping" element={<CheckIn />} />
     <Route path="/hantera-din-bokning-nedan" element={<ManageBookingSection />} />
     <Route path="/bokniung" element={<a href="/boka">Öppna bokningen</a>} />
+    <Route path="/presentkort/tack" element={<PresentkortTack />} />
     <Route path="*" element={<NotFound />} />
   </Routes></>;
 }

@@ -12,6 +12,7 @@ import GlampingOstergotland from "./pages/GlampingOstergotland";
 import GlampingVretaKloster from "./pages/GlampingVretaKloster";
 import RomantiskWeekendOstergotland from "./pages/RomantiskWeekendOstergotland";
 import { May, September, Contact } from "./pages/VisitPages";
+import Presentkort from "./pages/Presentkort";
 
 import GuestInformation from "./pages/GuestInformation";
 
@@ -26,5 +27,6 @@ export const publicPages: Record<string, ReactElement> = {
   "/glamping-ostergotland": <GlampingOstergotland />, "/glamping-vreta-kloster": <GlampingVretaKloster />,
   "/romantisk-weekend-ostergotland": <RomantiskWeekendOstergotland />,
   "/glamping-i-maj": <May />, "/hostglamping": <September />, "/kontakt": <Contact />,
+  "/presentkort": <Presentkort />,
   "/blogg": <Blog />, "/bokningsvillkor": <BookingTerms />, "/integritet": <Privacy />,
 };
