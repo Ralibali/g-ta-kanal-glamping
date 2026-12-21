@@ -712,6 +712,5 @@ Jämför först tält, sovplatser och vad som ingår på [boendesidan](/boende-b
 
 Har ni redan bokat kan ni använda [guiden inför vistelsen](/blogg/infor-din-vistelse) och [kontaktsidan](/kontakt) för praktiska frågor som inte besvaras av boendeinformationen. På så sätt blir utflykten en del av vistelsen, utan att ni behöver gissa om tider, utrustning eller regler.
     `,
-  }
   },
 ];
