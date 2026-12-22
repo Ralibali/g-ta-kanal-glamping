@@ -1,3 +1,4 @@
+import ContractWithdrawal from '@/components/ContractWithdrawal';
 import { Link } from "react-router-dom";
 import SeoLanding from "@/components/SeoLanding";
 import { giftCard, nightFor } from "@/data/giftCard";
@@ -32,10 +33,14 @@ export default function Presentkort() {
       breadcrumbLabel="Presentkort"
       h1="Presentkort på glamping vid Göta kanal"
       intro={
+        <>
         <p>
           Ge bort en natt i ett bäddat tält vid Bergs slussar. Du betalar med kort och vi mejlar presentkortet
           inom {deliveryHours} timmar, till dig eller direkt till den som ska få det.
         </p>
+        <p>Du har 14 dagars ångerrätt. Öppna formuläret här eller via länken i sidfoten.</p>
+        <ContractWithdrawal />
+        </>
       }
       sections={[
         {
@@ -128,7 +133,7 @@ export default function Presentkort() {
         },
         {
           q: "Kan jag ångra köpet?",
-          a: `Ja. Du har 14 dagars ångerrätt när du köper presentkortet på nätet. Mejla ${contactDetails.email} så hjälper vi dig.`,
+          a: `Ja. Du har 14 dagars ångerrätt när du köper presentkortet på nätet. Använd ”Ångra avtal här” överst på sidan eller mejla ${contactDetails.email}.`,
         },
         {
           q: "Vem säljer presentkortet?",
