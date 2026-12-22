@@ -39,6 +39,7 @@ export default function PresentkortTack() {
             Vi mejlar presentkortet inom {giftCard.deliveryHours} timmar. Skrev du mottagarens e-post i kassan skickar
             vi det dit. Annars kommer det till dig.
           </p>
+          <p>Du har 14 dagars ångerrätt. <a className="underline" href="/presentkort#angra-avtal">Ångra köp av presentkort</a></p>
           <p>
             Har kortet inte kommit i tid, eller vill du ändra hälsningen? Mejla{" "}
             <a className="text-primary underline underline-offset-4" href={`mailto:${contactDetails.email}`}>

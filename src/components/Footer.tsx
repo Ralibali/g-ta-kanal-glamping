@@ -34,6 +34,7 @@ const Footer = () => {
               <a href={(lang === "sv" ? "" : "/" + lang) + "/glamping-linkoping"} className="hover:text-white transition-colors">{t(lang, "Glamping nära Linköping", "Glamping near Linköping", "Glamping bei Linköping")}</a>
               {lang === "sv" && <>
                 <a href="/presentkort">Presentkort</a>
+                <a href="/presentkort#angra-avtal">Ångra köp av presentkort</a>
                 <a href="/blogg/infor-din-vistelse">Inför din vistelse</a>
                 <a href="/boende-bergs-slussar">Boende vid Bergs slussar</a>
                 <a href="/boende-gota-kanal">Boende längs Göta kanal</a>
