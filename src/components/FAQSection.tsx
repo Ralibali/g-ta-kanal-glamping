@@ -13,6 +13,7 @@ const questions = {
     ["När är incheckning och utcheckning?", `Incheckning från kl. 15 och utcheckning senast kl. 11. I mån av plats kan du checka in kl. 12 för ${money(season.earlyArrival)} eller checka ut kl. 12 för ${money(season.lateDeparture)}.`],
     ["Var parkerar vi?", "Använd den skyltade besöksparkeringen vid Bergs slussar och följ avgiften på plats. Därifrån går ni till fots fram till tältet."],
     ["Kan vi ta med hund?", `Ja, i alla tre tält. Välj Husdjur för ${money(season.pet)} per bokning. Håll hunden kopplad på området.`],
+    ["Säljer ni presentkort?", "Ja. Välj ett belopp på sidan Presentkort så mejlar vi kortet inom 24 timmar. Det gäller i 12 månader för boende och tillval."],
     ["När är säsongen?", `Vi öppnar den ${stayDate(season.firstNight)}. I kalendern ser du vilka nätter som är lediga för ditt sällskap.`],
   ],
   en: [
@@ -50,6 +51,7 @@ export default function FAQSection() {
       <a href={languageUrl("/bokningsvillkor", lang)} className="underline underline-offset-4">{t(lang, "Läs bokningsvillkoren", "Read the booking terms", "Buchungsbedingungen lesen")}</a>
       {" · "}
       <a href={languageUrl("/kontakt", lang)} className="underline underline-offset-4">{t(lang, "Fråga oss före bokning", "Ask us before booking", "Fragen vor der Buchung")}</a>
+      {lang === "sv" && <>{" · "}<a href="/presentkort" className="underline underline-offset-4">Köp presentkort</a></>}
     </p>
   </div></section>;
 }
