@@ -8,7 +8,7 @@ import { build } from "vite";
 const guestShells = [
   "/checkin", "/en/checkin", "/de/checkin", "/incheckad", "/en/checked-in", "/de/eingecheckt",
   "/under-vistelsen", "/during-your-stay", "/de/under-vistelsen", "/admin", "/admin/login",
-  "/stad", "/cleaning", "/jobb", "/frukost", "/breakfast", "/chat", "/unsubscribe", "/sup",
+  "/stad", "/cleaning", "/jobb", "/frukost", "/breakfast", "/chat", "/unsubscribe", "/sup", "/presentkort/tack",
 ];
 const privatePrefixes = ["/stay", "/en/stay", "/de/stay", "/s", "/admin"];
 
