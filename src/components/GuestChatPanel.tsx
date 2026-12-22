@@ -1,3 +1,4 @@
+import GuestStaySearch from "./GuestStaySearch";
 import { useEffect, useRef, useState } from "react";
 import { X, Send, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -230,7 +231,9 @@ export default function GuestChatPanel({ open, onClose }: ChatPanelProps) {
 
             {/* Content */}
             {!conversation ? (
-              <form onSubmit={startConversation} className="flex-1 overflow-y-auto p-4 space-y-3">
+              <div className="flex-1 overflow-y-auto p-4">
+              <GuestStaySearch />
+              <form onSubmit={startConversation} className="mt-3 space-y-3">
                 <p className="text-sm text-muted-foreground">
                   {t(
                     "Skriv ett meddelande så svarar vi på mail och här i chatten.",
@@ -275,6 +278,7 @@ export default function GuestChatPanel({ open, onClose }: ChatPanelProps) {
                   {t("Skicka", "Send", "Senden")}
                 </button>
               </form>
+              </div>
             ) : (
               <>
                 <div ref={scrollRef} className="flex-1 overflow-y-auto p-3 space-y-2 bg-muted/30">
