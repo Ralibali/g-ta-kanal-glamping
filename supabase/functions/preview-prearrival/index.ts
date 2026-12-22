@@ -182,7 +182,7 @@ Deno.serve(async (req) => {
   const cutoffDays = Number(settingsMap["order_cutoff_days"] ?? 2);
   const baseUrl = String(settingsMap["public_base_url"] ?? "https://goglampingsweden.se").replace(/\/$/, "");
 
-  // Prices for the email template — read from active addons
+  // Prices shown in the admin preview
   const { data: addonRows } = await admin.from("addons").select("slug, price_sek, active").eq("active", true);
   const priceBySlug = new Map<string, number>();
   for (const a of addonRows ?? []) priceBySlug.set(a.slug, Number(a.price_sek));
@@ -223,21 +223,12 @@ Deno.serve(async (req) => {
     bookingRow?.guest_first_name ||
     (bookingRow?.guest_name ? String(bookingRow.guest_name).split(",").pop()!.trim().split(" ")[0] : "Anna");
   const tentName = bookingRow?.tent_name || "Naturkärnan";
-  const nights = bookingRow?.nights ?? 2;
   const link = bookingRow?.public_token ? `${baseUrl}/stay/${bookingRow.public_token}` : `${baseUrl}/stay/PREVIEW`;
 
   // Render email
   const emailProps = {
     firstName,
     tentName,
-    checkinDate: bookingRow?.checkin_date,
-    checkoutDate: bookingRow?.checkout_date,
-    nights,
-    daysWord: "fem",
-    breakfastPrice,
-    fikaPrice,
-    earlyPrice,
-    latePrice,
     link,
     lang,
   };
