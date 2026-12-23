@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { inSeason, searchReception } from "@/lib/reception";
 import { STAYBOOST_PROPERTY_SLUG as slug } from "@/lib/booking-provider";
 import GuestStaySearch from "./GuestStaySearch";
@@ -13,12 +13,86 @@ function mock(value: unknown, ok = true) {
   vi.stubGlobal("fetch", request);
   return request;
 }
+const now = Date.parse(data.checkedAt);
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  vi.setSystemTime(now);
+});
 afterEach(() => {
-  vi.unstubAllGlobals();
   cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
+async function showSearch() {
+  render(<GuestStaySearch />);
+  fireEvent.click(screen.getByText("Vilka tält är lediga?"));
+  fireEvent.change(screen.getByLabelText("Ankomst"), { target: { value: q.checkin } });
+  fireEvent.change(screen.getByLabelText("Avresa"), { target: { value: q.checkout } });
+  expect(globalThis.fetch).not.toHaveBeenCalled();
+  await act(async () => {
+    fireEvent.click(screen.getByText("Visa pris och lediga tält"));
+  });
+}
+
 describe("Gästsökning", () => {
+  it.each([
+    undefined,
+    null,
+    "2026-12-18 16:00:00Z",
+    "2026-12-18T16:00:00.001Z",
+    "2026-12-18T15:59:00Z",
+    "2026-12-16T16:00:00Z",
+  ])("rejects unverified time %s even when there are no matches", async (checkedAt) => {
+    for (const exact of [[offer], []]) {
+      mock({ ...data, checkedAt, exact });
+      await expect(search()).rejects.toThrow();
+    }
+  });
+  it("uses only the remaining lifetime, preserves choices and accepts a fresh retry", async () => {
+    mock({ ...data, checkedAt: "2026-12-18T15:59:00.001Z" });
+    await showSearch();
+    expect(screen.getByText(/Testtält/)).toBeTruthy();
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(screen.queryByText(/Testtält/)).toBeNull();
+    expect(screen.queryByText(/Inga lediga/)).toBeNull();
+    const fetch = mock({ ...data, checkedAt: new Date().toISOString(), exact: [] });
+    await act(async () => {
+      fireEvent.click(screen.getByText("Sök igen"));
+    });
+    expect(fetch.mock.calls[0][0].searchParams.get("checkin")).toBe(q.checkin);
+    expect(screen.getByText(/Inga lediga/)).toBeTruthy();
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(screen.queryByText(/Inga lediga/)).toBeNull();
+    expect(screen.getByText("Sök igen")).toBeTruthy();
+  });
+  it("discards stale nearby dates when returning to a suspended tab", async () => {
+    mock({ ...data, exact: [], nearby: [{ ...offer, checkin: "2027-07-17", checkout: "2027-07-19" }] });
+    await showSearch();
+    expect(screen.getByText("Andra lediga datum")).toBeTruthy();
+    vi.setSystemTime(now + 61_000);
+    fireEvent(document, new Event("visibilitychange"));
+    expect(screen.queryByText(/Testtält/)).toBeNull();
+    expect(screen.getByText("Sök igen")).toBeTruthy();
+  });
+  it("prevents navigation after expiry even if the timer has not run", async () => {
+    mock(data);
+    await showSearch();
+    vi.setSystemTime(now + 60_000);
+    expect(fireEvent.click(screen.getByText(/Testtält/))).toBe(false);
+    expect(screen.getByText("Sök igen")).toBeTruthy();
+  });
+  it("does not confuse a future empty search with no availability", async () => {
+    mock({ ...data, exact: [], checkedAt: "2026-12-18T16:00:00.001Z" });
+    await showSearch();
+    expect(screen.queryByText(/Inga lediga/)).toBeNull();
+    expect(screen.getByText("Sök igen")).toBeTruthy();
+    expect(screen.getByText(/Bokningskalender/).getAttribute("href")).toBe("/boka");
+  });
   it("uses only the public fields and builds an independent link", async () => {
     const fetch = mock(data);
     const r = await search();
@@ -80,12 +154,8 @@ describe("Gästsökning", () => {
       exact: [],
       nearby: [{ ...offer, checkin: "2027-07-17", checkout: "2027-07-19" }],
     });
-    render(<GuestStaySearch />);
-    expect(fetch).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByLabelText("Ankomst"), { target: { value: q.checkin } });
-    fireEvent.change(screen.getByLabelText("Avresa"), { target: { value: q.checkout } });
-    fireEvent.click(screen.getByText("Visa pris och lediga tält"));
-    expect(await screen.findByText("Andra lediga datum")).toBeTruthy();
+    await showSearch();
+    expect(screen.getByText("Andra lediga datum")).toBeTruthy();
     expect(screen.getByText(/Testtält/).getAttribute("href")).toContain("checkin=2027-07-17");
     fireEvent.change(screen.getByLabelText("Vuxna"), { target: { value: "1" } });
     expect(screen.queryByText(/Testtält/)).toBeNull();

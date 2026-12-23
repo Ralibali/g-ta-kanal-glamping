@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { money, season, stayDate } from "@/data/season";
 import { useLang, t } from "@/i18n/LanguageContext";
 import { bookingConfig } from "@/lib/booking-provider";
-import { inSeason, lastCheckout, nextDay, searchReception } from "@/lib/reception";
+import {
+  inSeason,
+  isCurrentSearch,
+  lastCheckout,
+  nextDay,
+  searchReception,
+  UnverifiedSearchTime,
+} from "@/lib/reception";
 
 type Result = Awaited<ReturnType<typeof searchReception>>;
 const field = "block min-h-11 w-full rounded-md border border-input bg-background px-2 text-base";
@@ -11,11 +18,35 @@ export default function GuestStaySearch() {
   const lang = useLang();
   const label = (sv: string, en: string, de: string) => t(lang, sv, en, de);
   const [query, setQuery] = useState({ checkin: "", checkout: "", adults: 2 });
-  const [state, setState] = useState<Result | "busy" | "error" | "dates" | null>(null);
+  const [state, setState] = useState<Result | "busy" | "error" | "dates" | "expired" | null>(null);
   const current = useRef<AbortController | null>(null);
   useEffect(() => () => current.current?.abort(), []);
+  useEffect(() => {
+    if (!state || typeof state !== "object") return;
+    const expire = () => setState((previous) => (previous === state ? "expired" : previous));
+    const check = () => {
+      if (!isCurrentSearch(state.expiresAt)) expire();
+    };
+    const timer = window.setTimeout(expire, Math.max(0, state.expiresAt - Date.now()));
+    window.addEventListener("pageshow", check);
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", check);
+    check();
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", check);
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [state]);
   if (bookingConfig.provider !== "stayboost") return null;
   const slug = bookingConfig.slug;
+  function guardLink(event: MouseEvent<HTMLAnchorElement>) {
+    if (state && typeof state === "object" && !isCurrentSearch(state.expiresAt)) {
+      event.preventDefault();
+      setState("expired");
+    }
+  }
   function edit(changes: Partial<typeof query>) {
     current.current?.abort();
     current.current = null;
@@ -36,8 +67,8 @@ export default function GuestStaySearch() {
     try {
       const result = await searchReception(slug, query, lang, request.signal);
       if (current.current === request) setState(result);
-    } catch {
-      if (current.current === request) setState("error");
+    } catch (error) {
+      if (current.current === request) setState(error instanceof UnverifiedSearchTime ? "expired" : "error");
     } finally {
       clearTimeout(timeout);
     }
@@ -95,13 +126,21 @@ export default function GuestStaySearch() {
         >
           {state === "busy"
             ? label("Söker…", "Searching…", "Suche…")
-            : label(
-                "Visa pris och lediga tält",
-                "Check availability and prices",
-                "Verfügbarkeit und Preise prüfen",
-              )}
+            : state === "expired"
+              ? label("Sök igen", "Search again", "Erneut suchen")
+              : label(
+                  "Visa pris och lediga tält",
+                  "Check availability and prices",
+                  "Verfügbarkeit und Preise prüfen",
+                )}
         </button>
         <div role="status" className="space-y-2">
+          {state === "expired" &&
+            label(
+              "Sök igen för att se aktuella priser och lediga tält. Dina val finns kvar.",
+              "Search again for current prices and availability. Your choices are still here.",
+              "Suchen Sie erneut nach aktuellen Preisen und freien Zelten. Ihre Auswahl bleibt erhalten.",
+            )}
           {state === "dates" &&
             label(
               "Välj 1–30 nätter under säsongen.",
@@ -122,7 +161,14 @@ export default function GuestStaySearch() {
                   <strong>{label("Andra lediga datum", "Alternative dates", "Alternative Termine")}</strong>
                 )}
                 {state.offers.map((o) => (
-                  <a className="block rounded-md border p-3 underline" key={o.href} href={o.href}>
+                  <a
+                    className="block rounded-md border p-3 underline"
+                    key={o.href}
+                    href={o.href}
+                    onClick={guardLink}
+                    onAuxClick={guardLink}
+                    onContextMenu={guardLink}
+                  >
                     {o.name} · {money(o.total, lang)}
                     <br />
                     {stayDate(o.checkin, lang)} – {stayDate(o.checkout, lang)}
