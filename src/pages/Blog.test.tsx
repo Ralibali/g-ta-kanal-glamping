@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
@@ -39,11 +39,21 @@ describe("guide links and excerpts", () => {
     expect(article.querySelector("li:not(ul > li)")).toBeNull();
   });
 
-  it("renders the parish link and separate introduction paragraphs", () => {
+  it("keeps the two introduction paragraphs before the parish and church village links", () => {
     const article = page("/blogg/vreta-kloster-kyrka-ruin-besok").querySelector("article")!;
-    const link = article.querySelector('p a[href="https://www.svenskakyrkan.se/vretakloster/vreta-klosters-kyrka"]')!;
-    expect(link.parentElement).toHaveTextContent("Börja med församlingens besöksinformation.");
-    expect(link.parentElement!.nextElementSibling).toHaveTextContent("Ett enkelt sätt");
+    const intro = article.querySelectorAll(":scope > div > p");
+    expect(intro).toHaveLength(2);
+    expect(intro[0]).toHaveTextContent(/^Vreta klosters kyrka och klosterruin/);
+    expect(intro[1]).toHaveTextContent(/^Ett enkelt sätt/);
+
+    const section = article.querySelector("section")!;
+    expect(intro[1]).toAppearBefore(section);
+    const [visit, village] = section.querySelectorAll("p");
+    expect(visit).toHaveTextContent("Börja med församlingens besöksinformation.");
+    expect(within(visit).getByRole("link", { name: "församlingens besöksinformation" }))
+      .toHaveAttribute("href", "https://www.svenskakyrkan.se/vretakloster/vreta-klosters-kyrka");
+    expect(within(village).getByRole("link", { name: "Svenska kyrkans beskrivning av kyrkbyn" }))
+      .toHaveAttribute("href", "https://www.svenskakyrkan.se/linkoping/vreta-klosters-kyrkby");
   });
 
   it("links pet fees to booking for all three tents", () => {
