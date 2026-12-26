@@ -1,4 +1,4 @@
-import { money, season } from "@/data/season";
+import { money, season, stayDate } from "@/data/season";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import entrance from "@/assets/img_9376.webp";
 import portrait from "@/assets/bergs-entrance-portrait.webp";
@@ -27,6 +27,16 @@ export default function HeroSection() {
           <p>{t(lang, "Följ stigen genom ängen vid Oscars sluss. Här väntar tre tält med bäddade sängar, varsin uteplats och kanalen en kort promenad bort.",
             "Follow the meadow path at Oscars Lock. Three tents await, each with a made-up bed, its own deck and the canal a short walk away.",
             "Folgen Sie dem Wiesenweg an der Oscar-Schleuse. Hier stehen drei Zelte mit bezogenen Betten und eigener Terrasse. Zum Kanal sind es nur wenige Schritte.")}</p>
+          <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <div>
+              <dt>{t(lang, "Första natten", "First night", "Erste Nacht")}</dt>
+              <dd className="text-base font-semibold"><time dateTime={season.firstNight}>{stayDate(season.firstNight, lang)}</time></dd>
+            </div>
+            <div>
+              <dt>{t(lang, "Sista natten", "Last night", "Letzte Nacht")}</dt>
+              <dd className="text-base font-semibold"><time dateTime={season.lastNight}>{stayDate(season.lastNight, lang)}</time></dd>
+            </div>
+          </dl>
           <div className="canal-hero-actions">
             <a className="canal-book" href="#boka" onClick={() => trackEvent("Booking Started", { language: lang, product_category: "booking", source: "home_hero" })}>{t(lang, "Se lediga datum", "Check dates", "Freie Termine")} <ArrowRight size={19} aria-hidden="true" /></a>
             <a className="canal-secondary" href="#talten">{t(lang, "Jämför tälten", "Compare tents", "Zelte vergleichen")} <ArrowDown size={16} aria-hidden="true" /></a>
