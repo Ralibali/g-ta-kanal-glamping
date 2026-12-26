@@ -61,7 +61,7 @@ Boendeutbudet runt Bergs Slussar är varierat. Det finns campingplatser, stugor,
 - **Hur ska du ta dig hit?** Bil ger frihet, men buss från Linköping fungerar bra.
 - **Hur länge stannar du?** En enda natt fungerar, men många väljer två för att hinna landa.
 
-För dig som vill ha en mer utförlig genomgång av just glamping-alternativet finns vår sida om [boende vid Bergs Slussar](/boende-bergs-slussar).
+För dig som vill ha en mer utförlig genomgång av just glamping-alternativet finns vår sida om [boende vid Bergs Slussar](/boende-bergs-slussar). Cyklar du längs kanalen och väljer mellan flera stopp kan du läsa mer om [boende vid Göta kanal](/boende-gota-kanal) och se priset för en familj.
 
 ## Vad du bör packa
 
@@ -151,7 +151,7 @@ För dig som vill ha fler tips på området finns en översikt på sidan om [gla
 
 Många familjer som överväger camping landar i glamping istället när de tänker efter. Anledningen är enkel: ni slipper packa madrasser, sovsäckar och köksutrustning. Sängarna är bäddade, det finns värme om kvällen blir sval, minikylskåp för dryck och el för laddning.
 
-Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats för upp till fyra gäster vardera. De passar familjer med ett eller två barn. Tält 3 har plats för högst två gäster. Servicehuset med dusch och toalett ligger nära. Mer info hittar ni på sidan om [boende vid Bergs Slussar](/boende-bergs-slussar).
+Tält 1 och 2 har dubbelsäng och en mindre bäddsoffa för två, med plats för upp till fyra gäster vardera. De passar familjer med ett eller två barn. Tält 3 har plats för högst två gäster. Servicehuset med dusch och toalett ligger nära. Mer info hittar ni på sidan om [boende vid Bergs Slussar](/boende-bergs-slussar). Vad en eller två nätter kostar för två vuxna och två barn står på sidan om [familjeboende vid Göta kanal](/boende-gota-kanal).
 
 ## Praktiska tips för en lyckad familjeresa
 
@@ -544,7 +544,7 @@ Handdukar och sänglinne finns i tältet. Lämna därför sovsäcken hemma och a
 
 ## Boka din glampingupplevelse
 
-Säsongen är begränsad och platserna fylls snabbt. Om du drömmer om en natt under stjärnorna – fast med en riktig madrass under ryggen – är det dags att boka. Vi ser fram emot att välkomna dig till Bergs Slussar.
+Säsongen är begränsad och platserna fylls snabbt. Om du drömmer om en natt under stjärnorna – fast med en riktig madrass under ryggen – är det dags att boka. Se först [vad som ingår och vad det kostar att bo vid Göta kanal](/boende-gota-kanal). Vi ser fram emot att välkomna dig till Bergs Slussar.
     `,
   },
   {
@@ -708,7 +708,7 @@ Har ni hund, kontrollera både reservatets regler och boendets villkor. Husdjur 
 
 ## Från utflykt till bokning
 
-Jämför först tält, sovplatser och vad som ingår på [boendesidan](/boende-bergs-slussar). När ni har datum och antal gäster går ni till [bokningen](/boka) för att se faktisk tillgänglighet och totalpris. En artikel kan hjälpa er välja utflykt, men kalendern avgör vilket tält som går att boka.
+Jämför först tält, sovplatser och vad som ingår på [boendesidan](/boende-bergs-slussar). Vill ni stanna flera nätter finns [råd om var längs Göta kanal ni kan bo](/boende-gota-kanal). När ni har datum och antal gäster går ni till [bokningen](/boka) för att se faktisk tillgänglighet och totalpris. En artikel kan hjälpa er välja utflykt, men kalendern avgör vilket tält som går att boka.
 
 Har ni redan bokat kan ni använda [guiden inför vistelsen](/blogg/infor-din-vistelse) och [kontaktsidan](/kontakt) för praktiska frågor som inte besvaras av boendeinformationen. På så sätt blir utflykten en del av vistelsen, utan att ni behöver gissa om tider, utrustning eller regler.
     `,
