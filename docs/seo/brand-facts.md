@@ -22,7 +22,7 @@ tillgänglighet och det aktuella totalpriset.
 
 ## Pris, tillval och villkor
 
-- För nätterna 31 maj till och med 29 september 2027 kostar en natt 995 kr för en vuxen och 1 995 kr för två vuxna. I tält 1 och 2 kostar natten 2 895 kr för tre vuxna och 3 495 kr för fyra. Se [säsongens priser](../../src/data/season.ts) och [bokningssidan](https://goglampingsweden.se/boka). Kontrollera nästa säsong separat.
+- För nätterna 31 maj till och med 29 september 2027 kostar en vardagsnatt 995 kr för en vuxen, 1 995 kr för två, 2 895 kr för tre och 3 495 kr för fyra. Fredag och lördag: 1 495, 2 295, 3 195 och 3 795 kr. Eventnätter: 2 195, 2 695, 3 595 och 4 195 kr. Tre och fyra vuxna ryms i tält 1 och 2. Eventnätterna står i säsongsdata. Samma priser ska ligga som regler i StayBoost. Se [säsongens priser](../../src/data/season.ts) och [bokningssidan](https://goglampingsweden.se/boka). Kontrollera nästa säsong separat.
 - Använd bokningens datum, gästantal och valda tillval för totalpriset. Länka
   till bokningssidan; skapa inte ett nytt fast familjepris från frånpriset.
   Se [bokningsavsnittet](../../src/components/BookingSection.tsx).

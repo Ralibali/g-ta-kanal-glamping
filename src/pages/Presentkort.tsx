@@ -46,7 +46,7 @@ export default function Presentkort() {
                 {amounts.map(({ amount, adults, url }) => (
                   <li key={amount} className="rounded-2xl border border-border p-5">
                     <h3 className="font-serif text-2xl font-bold text-foreground">{money(amount)}</h3>
-                    <p>Räcker till en natt för {guests[adults]}, som kostar {money(nightFor(adults))}.</p>
+                    <p>Räcker till en vardagsnatt för {guests[adults]}, som kostar {money(nightFor(adults))}.</p>
                     <BuyLink url={url}>{`Köp för ${money(amount)}`}</BuyLink>
                   </li>
                 ))}

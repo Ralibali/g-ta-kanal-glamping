@@ -46,9 +46,9 @@ export default function HeroSection() {
     </section>
     <div className="canal-wrap">
       <dl className="canal-facts">
-        <div><dt>{t(lang, "En vuxen per natt", "One adult per night", "Ein Erwachsener pro Nacht")}</dt>
+        <div><dt>{t(lang, "En vuxen per natt, från", "One adult per night, from", "Ein Erwachsener pro Nacht, ab")}</dt>
           <dd><a href="#boka">{money(season.adultRates[0], lang)}</a></dd></div>
-        <div><dt>{t(lang, "Två vuxna per natt", "Two adults per night", "Zwei Erwachsene pro Nacht")}</dt>
+        <div><dt>{t(lang, "Två vuxna per natt, från", "Two adults per night, from", "Zwei Erwachsene pro Nacht, ab")}</dt>
           <dd><a href="#boka">{money(season.adultRates[1], lang)}</a></dd></div>
         <div><dt>{rating.count} {t(lang, "gästomdömen", "guest reviews", "Gästebewertungen")}</dt>
           <dd><a href="#omdomen">{rating.value.toLocaleString(lang)} / 5</a></dd></div>

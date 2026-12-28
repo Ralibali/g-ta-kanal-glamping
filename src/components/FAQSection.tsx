@@ -5,7 +5,7 @@ import { JsonLd } from "./SiteMetaManager";
 
 const questions = {
   sv: [
-    ["Vad kostar en natt och vad ingår?", `${nightlyPrices()} Priserna gäller hela säsongen 2027, även i juli. Välj datum för att se priset för just din natt. Sänglinne, handdukar, värme, el, minikyl, kaffe, te och slutstädning ingår.`],
+    ["Vad kostar en natt och vad ingår?", `${nightlyPrices()} Fredagar, lördagar och eventnätter kostar mer. Välj datum för att se priset för just din natt. Sänglinne, handdukar, värme, el, minikyl, kaffe, te och slutstädning ingår.`],
     ["Var ligger tälten?", "Vid Oscars sluss i Berg, några minuters promenad från den stora slusstrappan och ungefär 15 minuter med bil från Linköping."],
     ["Finns dusch och toalett i tältet?", "Tälten har inte egen dusch eller toalett. Ni använder det gemensamma servicehuset omkring 150 meter från tälten. Ta gärna med skor som fungerar på fuktigt gräs."],
     ["Vilket tält passar vårt sällskap?", "Sjöbrisretreatet och Naturkärnan rymmer högst fyra gäster vardera, med en dubbelsäng och en mindre bäddsoffa för två. Lugnets yta har en dubbelsäng och rymmer högst två gäster. Ange hela sällskapet när ni söker datum för att se vilka tält som passar."],
@@ -17,7 +17,7 @@ const questions = {
     ["När är säsongen?", `Vi öppnar den ${stayDate(season.firstNight)}. I kalendern ser du vilka nätter som är lediga för ditt sällskap.`],
   ],
   en: [
-    ["What does a night cost?", `${nightlyPrices("en")} These rates apply throughout the 2027 season, including July. Select your dates for the actual nightly price. Linen, towels, heating, electricity, a small fridge and cleaning are included.`],
+    ["What does a night cost?", `${nightlyPrices("en")} Fridays, Saturdays and event nights cost more. Select your dates for the actual nightly price. Linen, towels, heating, electricity, a small fridge and cleaning are included.`],
     ["Where are the tents?", "At Oscars Lock in Berg, a short walk from the flight of locks and about 15 minutes by car from Linköping."],
     ["Does the tent have its own bathroom?", "The tents do not have private showers or toilets. Guests use the shared service building about 150 metres from the tents."],
     ["Which tent suits our party?", "Sjöbrisretreatet and Naturkärnan each sleep up to four guests, with a double bed and a small sofa bed for two. Lugnets yta has a double bed and sleeps up to two guests. Enter everyone in your party when checking dates to see suitable tents."],
@@ -26,7 +26,7 @@ const questions = {
     ["Can we bring a dog?", `Yes, in all three tents. Select the pet extra for ${money(season.pet, "en")} per booking. Keep your dog on a lead on site.`],
   ],
   de: [
-    ["Was kostet eine Nacht?", `${nightlyPrices("de")} Diese Preise gelten während der gesamten Saison 2027, auch im Juli. Den Preis für Ihre Nacht sehen Sie im Kalender. Bettwäsche, Handtücher, Heizung, Strom und Endreinigung sind inbegriffen.`],
+    ["Was kostet eine Nacht?", `${nightlyPrices("de")} Freitage, Samstage und Eventnächte kosten mehr. Den Preis für Ihre Nacht sehen Sie im Kalender. Bettwäsche, Handtücher, Heizung, Strom und Endreinigung sind inbegriffen.`],
     ["Wo liegen die Zelte?", "An der Oscar-Schleuse in Berg, wenige Gehminuten von der Schleusentreppe und etwa 15 Autominuten von Linköping entfernt."],
     ["Hat das Zelt ein eigenes Bad?", "Die Zelte haben keine eigene Dusche oder Toilette. Sie nutzen das gemeinsame Servicehaus, rund 150 Meter von den Zelten entfernt."],
     ["Welches Zelt passt zu unserer Gruppe?", "Sjöbrisretreatet und Naturkärnan bieten jeweils Platz für höchstens vier Gäste, mit einem Doppelbett und einem kleinen Schlafsofa für zwei. Lugnets yta hat ein Doppelbett und bietet Platz für höchstens zwei Gäste. Geben Sie bei der Datumssuche alle Gäste an, um passende Zelte zu sehen."],

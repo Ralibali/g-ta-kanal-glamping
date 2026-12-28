@@ -6,7 +6,7 @@ const BoendeGotaKanal = () => {
   return (
     <SeoLanding
       title="Boende vid Göta kanal för 1–4 gäster | Bergs Slussar Glamping"
-      description={`Sov vid Oscars sluss i Berg. En natt för två vuxna kostar ${money(season.adultRates[1])} under säsongen 2027. Se familjepris, jämför tält och boka direkt.`}
+      description={`Sov vid Oscars sluss i Berg. En natt för två vuxna kostar från ${money(season.adultRates[1])} under säsongen 2027. Se familjepris, jämför tält och boka direkt.`}
       canonical="https://goglampingsweden.se/boende-gota-kanal"
       breadcrumbLabel="Boende vid Göta kanal"
       h1="Boende vid Göta kanal för två eller hela familjen"
@@ -45,8 +45,9 @@ const BoendeGotaKanal = () => {
                 Barnavgiften på {money(season.child)} per barn betalar ni bara en gång per bokning.
               </p>
               <ul className="list-disc space-y-2 pl-5">
-                <li>En natt för familjen kostar <strong>{money(season.adultRates[1] + 2 * season.child)}</strong>.</li>
-                <li>Två nätter i samma bokning kostar <strong>{money(2 * season.adultRates[1] + 2 * season.child)}</strong> totalt.</li>
+                <li>En vardagsnatt för familjen kostar <strong>{money(season.adultRates[1] + 2 * season.child)}</strong>.</li>
+                <li>Två vardagsnätter i samma bokning kostar <strong>{money(2 * season.adultRates[1] + 2 * season.child)}</strong> totalt.</li>
+                <li>En fredags- eller lördagsnatt kostar <strong>{money(season.weekendRates[1] + 2 * season.child)}</strong>. Eventnätter kostar mer.</li>
               </ul>
               <p>
                 Prisexemplen gäller säsongen 2027 och inkluderar moms och slutstädning. Barn under fyra år

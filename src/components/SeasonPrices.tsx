@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { money, nightlyPrices, season, stayDate } from "@/data/season";
+import { eventNightList, money, season, stayDate } from "@/data/season";
 import { t, useLang } from "@/i18n/LanguageContext";
 
 export default function SeasonPrices({ compact = false }: { compact?: boolean }) {
@@ -26,15 +26,26 @@ export default function SeasonPrices({ compact = false }: { compact?: boolean })
     [t(lang, "Avbokningsskydd", "Cancellation protection", "Stornoschutz"), price(season.protection)],
   ];
   const content = <div className="space-y-3 pb-3 text-sm leading-relaxed">
-    <p>{t(lang, `Säsongspriser för nätterna ${first}–${last}, även under högsäsong.`,
-      `Nightly rates from ${first} to ${last} inclusive, including peak season.`,
-      `Preise für die Nächte vom ${first} bis einschließlich ${last}, auch in der Hochsaison.`)}{" "}
-      {nightlyPrices(lang)}{" "}
-      {t(lang,
-        `I tält 1 och 2 kostar tre vuxna ${price(season.adultRates[2])} och fyra ${price(season.adultRates[3])} per natt.`,
-        `In tents 1 and 2, three adults pay ${price(season.adultRates[2])} and four pay ${price(season.adultRates[3])} per night.`,
-        `In Zelt 1 und 2 zahlen drei Erwachsene ${price(season.adultRates[2])} und vier ${price(season.adultRates[3])} pro Nacht.`)}
-    </p>
+    <p>{t(lang, `Pris per natt och tält för nätterna ${first}–${last}.`,
+      `Price per night and tent from ${first} to ${last} inclusive.`,
+      `Preis pro Nacht und Zelt vom ${first} bis einschließlich ${last}.`)}</p>
+    <table className="w-full border-collapse text-left tabular-nums">
+      <thead><tr className="border-b border-border">
+        <th scope="col" className="py-2 pr-2">{t(lang, "Vuxna", "Adults", "Erw.")}</th>
+        <th scope="col" className="px-1 py-2">{t(lang, "Vardag", "Weekday", "Werktag")}</th>
+        <th scope="col" className="px-1 py-2">{t(lang, "Fre–lör", "Fri–Sat", "Fr–Sa")}</th>
+        <th scope="col" className="py-2 pl-1">Event</th>
+      </tr></thead>
+      <tbody>{season.adultRates.map((rate, i) => <tr key={rate} className="border-b border-border">
+        <th scope="row" className="py-2 pr-2 font-medium">{i + 1}{i > 1 ? "*" : ""}</th>
+        <td className="whitespace-nowrap px-1 py-2">{price(rate)}</td>
+        <td className="whitespace-nowrap px-1 py-2">{price(season.weekendRates[i])}</td>
+        <td className="whitespace-nowrap py-2 pl-1">{price(season.eventRates[i])}</td>
+      </tr>)}</tbody>
+    </table>
+    <p>{t(lang, `* Tält 1 och 2. Eventpris gäller nätterna ${eventNightList(lang)}.`,
+      `* Tents 1 and 2. Event rates apply on the nights of ${eventNightList(lang)}.`,
+      `* Zelt 1 und 2. Der Eventpreis gilt für die Nächte ${eventNightList(lang)}.`)}</p>
     <p className="font-medium">{t(lang, "Barn och tillval betalas en gång per bokning. Från 13 år gäller vuxenpris.",
       "Children and extras are charged once per booking. Adult rates apply from age 13.",
       "Kinderpreise und Extras gelten einmal pro Buchung. Ab 13 Jahren gilt der Erwachsenenpreis.")}</p>

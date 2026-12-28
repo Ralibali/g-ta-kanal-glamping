@@ -384,7 +384,7 @@ För många är just det charmen – det är en helt annan känsla av frihet och
 
 ## Pris – en ärlig jämförelse
 
-Camping är billigare per natt. Det är ingen hemlighet. En tältplats kan kosta några hundralappar. Glamping ligger högre, men då ingår mycket som du annars hade behövt köpa eller äga: säng, sänglinne, värme, el, minikylskåp. Hos oss kostar en natt ${money(season.adultRates[0])} för en vuxen och ${money(season.adultRates[1])} för två vuxna under säsongen 2027.
+Camping är billigare per natt. Det är ingen hemlighet. En tältplats kan kosta några hundralappar. Glamping ligger högre, men då ingår mycket som du annars hade behövt köpa eller äga: säng, sänglinne, värme, el, minikylskåp. Hos oss kostar en natt från ${money(season.adultRates[0])} för en vuxen och från ${money(season.adultRates[1])} för två vuxna under säsongen 2027.
 
 Räknar du in tid och utrustning blir bilden mer nyanserad. För en helg kan glamping vara dyrare; för en weekendresa där du annars skulle behöva köpa eller låna utrustning kan det jämna ut sig. För dig som inte campar regelbundet är glamping ofta det rationella valet.
 
