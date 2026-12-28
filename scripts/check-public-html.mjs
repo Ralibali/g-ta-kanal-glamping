@@ -47,6 +47,7 @@ for (const path of paths) {
   }
   assert.equal(doc.documentElement.lang, path.startsWith("/de") ? "de" : path.startsWith("/en") ? "en" : "sv");
   assert(doc.querySelector("h2"), "No sections on " + path);
+  if (!path.startsWith("/en") && !path.startsWith("/de")) assert(one("title").textContent.length <= 75, path + " title too long");
   const text = [...doc.querySelectorAll("h1,h2,h3,h4,p,li,summary,figcaption,blockquote")].filter(node =>
     !node.closest("header,nav,footer") && !node.parentElement.closest("p,li,summary,blockquote")
   ).map(node => node.textContent).join(" ");
@@ -123,7 +124,7 @@ for (const path of paths) {
     const heading = [...doc.querySelectorAll("h3")].find(h => h.textContent === fridgeHeading);
     assert(heading?.nextElementSibling?.textContent.includes(breakfastPolicy), path + " missing seasonal breakfast information");
   }
-  if (["/boka", "/en/boka", "/de/boka", "/boende-bergs-slussar"].includes(path)) {
+  if (["/boka", "/en/boka", "/de/boka", "/boende-bergs-slussar", "/glamping-linkoping"].includes(path)) {
     const table = one("main table#tent-comparison");
     assert(table.caption?.textContent.trim(), path + " missing tent table caption");
     assert.equal(table.querySelectorAll('thead th[scope="col"]').length, 3);
@@ -141,7 +142,11 @@ for (const path of paths) {
       assert(doc.querySelector('#boka a[href="#talten"]') && doc.querySelector('#talten a[href="#boka"]'));
     }
   }
-  if (path === "/boende-bergs-slussar") assert.equal(doc.querySelector("h2").textContent, "Finns det hotell vid Bergs Slussar?");
+  if (path === "/boende-bergs-slussar") {
+    const order = [...doc.querySelectorAll("main h2")].map(h => h.textContent);
+    assert.equal(order[0], "Vilket tält passar ert sällskap?");
+    assert(order.includes("Finns det hotell vid Bergs Slussar?"));
+  }
   if (path === "/") for (const target of ["/glamping-i-maj", "/hostglamping"]) assert(doc.querySelector('a[href="' + target + '"]'));
   const alternates = [...doc.querySelectorAll("link[hreflang]")];
   assert.deepEqual(sitemapAlternates.get(origin + path), alternates.map(tag => [tag.rel, tag.hreflang, tag.href]), path + " sitemap alternates");

@@ -9,7 +9,7 @@ const questions = {
     ["Var ligger tälten?", "Vid Oscars sluss i Berg, några minuters promenad från den stora slusstrappan och ungefär 15 minuter med bil från Linköping."],
     ["Finns dusch och toalett i tältet?", "Tälten har inte egen dusch eller toalett. Ni använder det gemensamma servicehuset omkring 150 meter från tälten. Ta gärna med skor som fungerar på fuktigt gräs."],
     ["Vilket tält passar vårt sällskap?", "Sjöbrisretreatet och Naturkärnan rymmer högst fyra gäster vardera, med en dubbelsäng och en mindre bäddsoffa för två. Lugnets yta har en dubbelsäng och rymmer högst två gäster. Ange hela sällskapet när ni söker datum för att se vilka tält som passar."],
-    ["Hur bokar vi frukost?", "Vi erbjuder inte frukost under 2027. Ni kan ta med egen frukost och förvara den i tältets minikyl."],
+    ["Serverar ni frukost?", "Nej, vi erbjuder inte frukost under 2027. Ni kan ta med egen frukost och förvara den i tältets minikyl."],
     ["När är incheckning och utcheckning?", `Incheckning från kl. 15 och utcheckning senast kl. 11. I mån av plats kan du checka in kl. 12 för ${money(season.earlyArrival)} eller checka ut kl. 12 för ${money(season.lateDeparture)}.`],
     ["Var parkerar vi?", "Använd den skyltade besöksparkeringen vid Bergs slussar och följ avgiften på plats. Därifrån går ni till fots fram till tältet."],
     ["Kan vi ta med hund?", `Ja, i alla tre tält. Välj Husdjur för ${money(season.pet)} per bokning. Håll hunden kopplad på området.`],

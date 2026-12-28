@@ -27,8 +27,8 @@ interface IndexProps {
 const Index = ({ lang = "sv" }: IndexProps) => {
   return (
     <LanguageProvider value={lang}>
-      <PageHead title={{ sv: "Bergs Slussar Glamping vid Göta kanal i Östergötland", en: "Bergs Slussar Glamping – tents by the Göta Canal", de: "Bergs Slussar Glamping – Zelte am Göta-Kanal" }[lang]}
-        description={{ sv: `Boka ett av tre tält nära Linköping ${season.firstNight.slice(0, 4)}. ${nightlyPrices()} Bäddade sängar och städning ingår.`,
+      <PageHead title={{ sv: "Glamping i Östergötland | Bergs Slussar Glamping", en: "Bergs Slussar Glamping – tents by the Göta Canal", de: "Bergs Slussar Glamping – Zelte am Göta-Kanal" }[lang]}
+        description={{ sv: `Glamping vid Göta kanal, 15 minuter från Linköping. ${nightlyPrices()} Bäddade sängar och städning ingår.`,
           en: `Glamping by the Göta Canal near Linköping in 2027. ${nightlyPrices("en")} Linen and cleaning included.`,
           de: `Glamping am Göta-Kanal bei Linköping 2027. ${nightlyPrices("de")} Inklusive Bettwäsche und Reinigung.` }[lang]} />
       <JsonLd data={lodgingSchema} />
@@ -48,6 +48,8 @@ const Index = ({ lang = "sv" }: IndexProps) => {
             <div className="season-links">
               <a className="canal-link" href="/boka">Se lediga datum och totalpris <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/presentkort">Ge bort en natt med presentkort <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="canal-link" href="/boende-gota-kanal">Boende vid Göta kanal för familjen <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="canal-link" href="/blogg/glamping-med-hund-fragor-fore-bokning">Glamping med hund <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/glamping-ostergotland">Utflykter i Östergötland <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/glamping-i-maj">Glamping i maj <ArrowRight size={16} aria-hidden="true" /></a>
               <a className="canal-link" href="/hostglamping">Höstglamping i september <ArrowRight size={16} aria-hidden="true" /></a>

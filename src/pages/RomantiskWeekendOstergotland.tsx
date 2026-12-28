@@ -68,7 +68,7 @@ const RomantiskWeekendOstergotland = () => {
                   to="/glamping-ostergotland"
                   className="text-primary hover:underline font-medium"
                 >
-                  glamping i Östergötland
+                  utflykter i Östergötland
                 </Link>.
               </p>
             </>

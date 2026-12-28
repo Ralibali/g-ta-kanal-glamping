@@ -39,7 +39,7 @@ const Footer = () => {
                 <a href="/boende-gota-kanal">Boende längs Göta kanal</a>
                 <a href="/glamping-gota-kanal">Glamping vid Göta kanal</a>
                 <a href="/glamping-vreta-kloster">Glamping vid Vreta kloster</a>
-                <a href="/glamping-ostergotland">Glamping i Östergötland</a>
+                <a href="/glamping-ostergotland">Utflykter i Östergötland</a>
                 <a href="/glamping-i-maj">Glamping i maj</a>
                 <a href="/hostglamping">Höstglamping</a>
               </>}

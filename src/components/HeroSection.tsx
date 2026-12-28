@@ -24,7 +24,7 @@ export default function HeroSection() {
           {t(lang, "Göta kanal.", "Göta Canal.", "Göta-Kanal.")}
         </h1>
         <div className="canal-hero-intro">
-          <p>{t(lang, "Följ stigen genom ängen vid Oscars sluss. Här väntar tre tält med bäddade sängar, varsin uteplats och kanalen en kort promenad bort.",
+          <p>{t(lang, "Glamping i Östergötland, en kvart från Linköping. Tre tält med bäddade sängar och egen uteplats, en kort promenad från kanalen.",
             "Follow the meadow path at Oscars Lock. Three tents await, each with a made-up bed, its own deck and the canal a short walk away.",
             "Folgen Sie dem Wiesenweg an der Oscar-Schleuse. Hier stehen drei Zelte mit bezogenen Betten und eigener Terrasse. Zum Kanal sind es nur wenige Schritte.")}</p>
           <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
