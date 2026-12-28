@@ -46,7 +46,7 @@ export const lodgingSchema = {
   address: { "@type": "PostalAddress", ...contactDetails.address },
   telephone: contactDetails.telephone,
   geo: { "@type": "GeoCoordinates", ...geo }, hasMap: mapUrl,
-  priceRange: `SEK ${season.adultRates[0]}–${season.adultRates[3]}`, currenciesAccepted: "SEK",
+  priceRange: `SEK ${season.adultRates[0]}–${season.eventRates[3]}`, currenciesAccepted: "SEK",
   containsPlace: tents.map(tent => ({
     "@type": "Accommodation",
     "@id": siteOrigin + "/#tent-" + tent.number,
@@ -59,7 +59,7 @@ export const lodgingSchema = {
   })),
   makesOffer: season.adultRates.map((price, i) => ({
     "@type": "Offer",
-    name: `Glamping · ${i + 1} ${i === 0 ? "vuxen" : "vuxna"} per natt`,
+    name: `Glamping · ${i + 1} ${i === 0 ? "vuxen" : "vuxna"} per vardagsnatt`,
     url: siteOrigin + "/boka#priser",
     availabilityStarts: season.firstNight, availabilityEnds: season.lastNight,
     priceCurrency: "SEK", price,

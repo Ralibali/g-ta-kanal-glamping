@@ -74,7 +74,7 @@ for (const path of paths) {
   assert(!/(?:\b700 (?:kr|SEK)|SEK 700\b|1[ .,]295 (?:kr|SEK)|SEK 1,295|info@auroramedia\.se|påglamping|påhej@)/i.test(copy), "Stale public copy at " + path);
   if (["/", "/en", "/de"].includes(path) || /\/(boka|bokningsvillkor)$/.test(path)) {
     const prices = one("#priser").textContent.replace(/[\s.,]/gu, "");
-    for (const amount of [995, 1995, 2895, 3495, 329, 499, 399]) {
+    for (const amount of [995, 1995, 2895, 3495, 1495, 2295, 3195, 3795, 2195, 2695, 3595, 4195, 329, 499, 399]) {
       assert(prices.includes(String(amount)), path + " missing price " + amount);
     }
     assert.equal((prices.match(/400/g) ?? []).length, 2, path + " early / late fees");

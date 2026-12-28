@@ -33,7 +33,7 @@ export default function MobileBookingBar() {
       style={{ paddingBottom: "calc(8px + env(safe-area-inset-bottom, 0px))" }}>
       <div className="mx-auto flex max-w-lg items-center gap-2">
         <p className="min-w-0 flex-1 leading-tight">
-          <strong className="block text-sm">{money(season.adultRates[1], lang)}</strong>
+          <strong className="block text-sm">{t(lang, "Från", "From", "Ab")} {money(season.adultRates[1], lang)}</strong>
           <span className="text-xs">{t(lang, "per natt · 2 vuxna", "per night · 2 adults", "pro Nacht · 2 Erw.")}</span>
         </p>
         <a href="#boka" onClick={() => trackEvent("Booking Started", { language: lang, product_category: "booking", source: "mobile_booking_bar" })}
