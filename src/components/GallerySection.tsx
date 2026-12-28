@@ -9,6 +9,9 @@ import img5 from "@/assets/glamping-person-deck.jpg";
 import img6 from "@/assets/glamping-reading.jpg";
 import img7 from "@/assets/glamping-nature-kids.jpg";
 import img8 from "@/assets/glamping-interior-beds.jpg";
+import img1Small from "@/assets/glamping-interior-cozy-720.webp";
+import img3Small from "@/assets/glamping-night-lights-720.webp";
+import img4Small from "@/assets/glamping-view-field-720.webp";
 import arch1 from "@/assets/img_9376.webp";
 import arch2 from "@/assets/img_9374.webp";
 import sunset1 from "@/assets/img_9375.webp";
@@ -31,7 +34,11 @@ const images = [
   { src: img8, alt: {"sv": "Bäddade sängar i tältet", "en": "Made beds inside the tent", "de": "Bezogene Betten im Zelt"} },
 ];
 
-const previewIndices = [4, 1, 6];
+const previews = [
+  { index: 4, small: img3Small },
+  { index: 1, small: img1Small },
+  { index: 6, small: img4Small },
+];
 
 export default function GallerySection() {
   const lang = useLang();
@@ -58,8 +65,8 @@ export default function GallerySection() {
         </a>
       </div>
       <div className="gallery-strip">
-        {previewIndices.map(i => <a key={images[i].src} href={images[i].src} onClick={event => openPhoto(event, i)}>
-          <figure><img src={images[i].src} alt={images[i].alt[lang]} loading="lazy" decoding="async" />
+        {previews.map(({ index: i, small }) => <a key={images[i].src} href={images[i].src} onClick={event => openPhoto(event, i)}>
+          <figure><img src={small} alt={images[i].alt[lang]} loading="lazy" decoding="async" />
             <figcaption aria-hidden="true">{images[i].alt[lang]}</figcaption>
           </figure>
         </a>)}

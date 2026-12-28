@@ -1,5 +1,6 @@
 import { ArrowRight, Plus } from "lucide-react";
 import canal from "@/assets/glamping-nature-kids.jpg";
+import canalSmall from "@/assets/glamping-nature-kids-720.webp";
 import { useLang, t } from "@/i18n/LanguageContext";
 
 export default function ActivitiesSection() {
@@ -38,7 +39,7 @@ export default function ActivitiesSection() {
           {lang === "sv" && <a className="canal-link" href={route.guide}>{route.label} <ArrowRight size={16} aria-hidden="true" /></a>}
         </details>)}
       </div>
-      <img src={canal} width="1080" height="720" loading="lazy" decoding="async" alt={t(lang, "Två barn promenerar vid vattnet i kvällssolen", "Two children walk by the water in the evening sun", "Zwei Kinder gehen in der Abendsonne am Wasser entlang")} />
+      <img src={canal} srcSet={`${canalSmall} 720w, ${canal} 1000w`} sizes="(min-width: 800px) 48vw, calc(100vw - 40px)" width="1080" height="720" loading="lazy" decoding="async" alt={t(lang, "Två barn promenerar vid vattnet i kvällssolen", "Two children walk by the water in the evening sun", "Zwei Kinder gehen in der Abendsonne am Wasser entlang")} />
     </div>
   </section>;
 }
