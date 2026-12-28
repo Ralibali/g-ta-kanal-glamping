@@ -24,7 +24,9 @@ export default function PageHead({ title, description, article = false, image = 
   const path = pathname.replace(/\/+$/, "") || "/";
   const lang = /^\/de(?:\/|$)/.test(path) ? "de" : /^\/en(?:\/|$)/.test(path) ? "en" : "sv";
   const translated = path === languageUrl(path, lang);
-  const fullTitle = title.includes(brand) ? title : title + " | " + brand;
+  // Google cuts long titles. og:site_name and the site name carry the brand when it does not fit.
+  const branded = title + " | " + brand;
+  const fullTitle = title.includes(brand) || branded.length > 60 ? title : branded;
   const imageUrl = new URL(image, siteOrigin).href;
   return <Helmet>
     <html lang={lang} /><title>{fullTitle}</title>

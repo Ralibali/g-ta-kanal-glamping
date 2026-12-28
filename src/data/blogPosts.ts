@@ -1,6 +1,7 @@
 import entrancePhoto from "@/assets/img_9376.webp";
 import pathPhoto from "@/assets/img_9374.webp";
 import eveningPhoto from "@/assets/img_9375.webp";
+import { money, season } from "./season";
 import editorialArticles from '../content/editorial/articles.json';
 import glampingSunset from "@/assets/glamping-sunset.jpg";
 import glampingExterior from "@/assets/glamping-exterior-deck.jpg";
@@ -39,7 +40,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Planerar du ett besök till Bergs Slussar? Här är våra ärliga tips på vad du bör tänka på när du väljer boende, och vad som gör platsen så speciell.",
     date: "2025-08-12",
-    updated: "2026-12-15",
+    updated: "2026-12-28",
     readTime: "5 min",
     heroImage: glampingExterior,
     metaDescription:
@@ -73,7 +74,7 @@ Glamping innebär att det mesta redan finns på plats, men några saker är vär
 - **Kikare** – fågellivet är rikt och ibland glider havsörnen förbi.
 - **En bok eller spel** – för stunderna utanför tältet när du bara vill vara.
 
-Det du inte behöver packa hos oss är sänglinne, handdukar eller köksutrustning. Det ingår.
+Det du inte behöver packa hos oss är sänglinne och handdukar. Det ingår.
 
 ## Praktiskt om incheckning och tider
 
@@ -86,7 +87,7 @@ Vägen hit är enkel. Från Linköping kör du norrut mot Vreta Kloster i ungef�
 När du väl är på plats är det få platser i Östergötland som bjuder på så mycket inom så små avstånd. Slusstrappan med sina sju slussar är förstås huvudnumret, men ta dig också tid för:
 
 - En kvällspromenad ner mot Roxen.
-- Stjärnorpsravinen och slottsruinen, en kort vandring bort.
+- Stjärnorpsravinen och slottsruinen, omkring 4 km från Berg med bil eller cykel.
 - Ett besök vid Vreta Klosters kyrka, en av Sveriges äldsta klosterkyrkor.
 - Caféerna och restaurangerna kring slussarna.
 
@@ -94,21 +95,21 @@ Vill du läsa mer om kanalen själv finns en längre text på vår sida om [glam
 
 ## Vanliga frågor
 
-## När är bästa tiden att besöka Bergs Slussar?
+### När är bästa tiden att besöka Bergs Slussar?
 
 I juli och första halvan av augusti kommer flest båtar och dagsbesökare. Vill du ha det lite lugnare passar ofta juni eller slutet av augusti. I [bokningskalendern](/boka) ser du vilka nätter tälten är öppna för bokning.
 
-## Hur långt är det från Linköping till Bergs Slussar?
+### Hur långt är det från Linköping till Bergs Slussar?
 
 Cirka femton minuter med bil. Bussen tar något längre tid men är ett fungerande alternativ utan bil.
 
-## Behöver jag boka i förväg?
+### Behöver jag boka i förväg?
 
 Ja, särskilt under sommaren. Vi har tre tält och de fylls snabbt. Boka så tidigt du kan för bästa val av datum.
 
 ## Boka ditt boende vid Bergs Slussar
 
-Vill du uppleva platsen från sin bästa sida? Välj dina datum och kom hit medan plats finns.
+[Se lediga tält och pris](/boka), eller [jämför tälten vid Bergs slussar](/boende-bergs-slussar) först.
     `,
   },
   {
@@ -145,7 +146,7 @@ Området kring Bergs Slussar har något för alla familjer. Några förslag som 
 - **Kanalbåtsturer** – kortare turer som är överkomliga även för små barn.
 - **Fika vid slussarna** – det finns flera caféer där man kan sitta och se båtar slussa.
 
-För dig som vill ha fler tips på området finns en översikt på sidan om [glamping i Östergötland](/glamping-ostergotland).
+För dig som vill ha fler tips på området finns en översikt på sidan om [utflykter i Östergötland](/glamping-ostergotland).
 
 ## Att bo med barn – glamping vs camping
 
@@ -169,15 +170,15 @@ Kanalen är vacker men också vatten. Prata igenom med barnen var de får gå sj
 
 ## Vanliga frågor
 
-## Är det säkert med barn vid slussarna?
+### Är det säkert med barn vid slussarna?
 
 Ja, men slusskanterna saknar räcken på vissa ställen. Håll i mindre barn och prata igenom enkla regler innan ni går dit.
 
-## Finns det lekplats i området?
+### Finns det lekplats i området?
 
 Det finns inga stora lekplatser direkt vid slussarna, men området självt fungerar utmärkt som "lekplats". Roxen-stranden, dragvägarna och naturen runt om bjuder på mycket att utforska.
 
-## Vilket tält passar bäst för en familj?
+### Vilket tält passar bäst för en familj?
 
 Tält 1 och 2 passar familjer med upp till fyra gäster vardera. De har dubbelsäng och en mindre bäddsoffa för två – för en familj med ett eller två barn. Tält 3 har plats för högst två gäster.
 
@@ -249,15 +250,15 @@ Titta i [bokningskalendern](/boka) för att se vilka helger ni kan bo här. Mitt
 
 ## Vanliga frågor
 
-## Hur lång minsta vistelse rekommenderar ni?
+### Hur lång minsta vistelse rekommenderar ni?
 
 En natt fungerar, men två nätter ger er tid att verkligen landa. Många upplever att det är på den andra morgonen man riktigt slappnar av.
 
-## Kan vi grilla på området?
+### Kan vi grilla på området?
 
 Ja, det finns möjlighet att grilla. Egen matlagning inne i tältet är inte tillåten av brandsäkerhetsskäl.
 
-## Vad gör vi om det regnar?
+### Vad gör vi om det regnar?
 
 Tälten är byggda för svenskt väder och har värme. Regnet blir ofta en del av charmen – ta med en bok och låt ljudet av regn på tältduken bli helgens soundtrack.
 
@@ -324,15 +325,15 @@ Det är något särskilt med att komma hem efter en lång vandring och kliva dir
 
 ## Vanliga frågor
 
-## Hur långt är det till Stjärnorps ruin från glampingen?
+### Hur långt är det till Stjärnorps ruin från glampingen?
 
-Det går att kombinera promenad och en kort bilresa, men många vandrar hela vägen från området. Räkna med ungefär två timmar tur och retur i lugn takt.
+Omkring 4 km från Berg. Ta bilen eller cykeln till Stjärnorps kyrka, där det finns parkering intill slottsruinen. Därifrån börjar promenaden i ravinen.
 
-## Behöver man vara van vandrare?
+### Behöver man vara van vandrare?
 
 Nej. Lederna kring kanalen är platta och passar alla. Ravinerna kräver lite mer fotfäste men är inte tekniskt svåra.
 
-## Finns det guidade vandringar?
+### Finns det guidade vandringar?
 
 Det finns lokala arrangörer som erbjuder guidning under sommarsäsongen. Hör av dig till oss innan ankomst så tipsar vi om aktuella alternativ.
 
@@ -343,16 +344,19 @@ Sov i en bäddad säng efter en hel dag på stigarna. Glamping vid kanalen, mitt
   },
   {
     slug: "skillnaden-camping-glamping",
-    title: "Skillnaden mellan camping och glamping",
+    title: "Vad är glamping? Skillnaden mot camping",
     excerpt:
       "Vad skiljer egentligen camping från glamping? Vi går igenom de praktiska, ekonomiska och upplevelsemässiga skillnaderna – ärligt och utan svartmålning.",
     date: "2025-10-05",
+    updated: "2026-12-28",
     readTime: "5 min",
     heroImage: glampingInterior,
     metaDescription:
-      "Camping eller glamping? Så skiljer sig upplevelsen, komforten och priset. En ärlig jämförelse från Bergs Slussar Glamping.",
+      "Glamping är camping i ett färdigt tält med riktig säng. Se vad som skiljer i komfort, packning och pris, och vad som brukar ingå.",
     images: [glampingInteriorWide, glampingPersonDeck],
     content: `
+Glamping är camping där tältet redan står klart när du kommer, med riktig säng, sänglinne och ofta värme och el. Ordet är en sammandragning av glamorous och camping. Skillnaden mot vanlig camping är att du slipper ta med och sätta upp utrustningen själv. Vill du prova direkt kan du [se lediga tält vid Göta kanal](/boka).
+
 ## Två olika sätt att sova nära naturen
 
 Camping och glamping har samma utgångspunkt – du sover under tältduk i naturen istället för på hotell. Men där upphör likheterna ofta. Camping handlar om att klara sig själv, packa noggrant och bygga upp sitt eget lilla hem för natten. Glamping handlar om att kliva in i en miljö där allt redan är förberett.
@@ -380,7 +384,7 @@ För många är just det charmen – det är en helt annan känsla av frihet och
 
 ## Pris – en ärlig jämförelse
 
-Camping är billigare per natt. Det är ingen hemlighet. En tältplats kan kosta några hundralappar. Glamping ligger högre, men då ingår mycket som du annars hade behövt köpa eller äga: säng, sänglinne, värme, el, minikylskåp.
+Camping är billigare per natt. Det är ingen hemlighet. En tältplats kan kosta några hundralappar. Glamping ligger högre, men då ingår mycket som du annars hade behövt köpa eller äga: säng, sänglinne, värme, el, minikylskåp. Hos oss kostar en natt ${money(season.adultRates[0])} för en vuxen och ${money(season.adultRates[1])} för två vuxna under säsongen 2027.
 
 Räknar du in tid och utrustning blir bilden mer nyanserad. För en helg kan glamping vara dyrare; för en weekendresa där du annars skulle behöva köpa eller låna utrustning kan det jämna ut sig. För dig som inte campar regelbundet är glamping ofta det rationella valet.
 
@@ -399,21 +403,21 @@ Vill du läsa mer om hur den här platsen ser ut hittar du detaljer på sidan om
 
 ## Vanliga frågor
 
-## Är glamping värt pengarna?
+### Är glamping värt pengarna?
 
 Det beror på vad du jämför med. Mot hotell är det ofta mycket prisvärt. Mot egen camping är det dyrare, men du slipper utrustning och förberedelse.
 
-## Är det varmt i tältet på natten?
+### Är det varmt i tältet på natten?
 
 Ja. Tälten har värmeelement som klarar både svala vårnätter och augustinätter. Du sover gott även när det är kyligt ute.
 
-## Kan man laga mat i tältet?
+### Kan man laga mat i tältet?
 
 Nej, av brandsäkerhetsskäl. Du kan grilla på området och äta på närliggande restauranger. En minikyl finns i tältet.
 
 ## Prova glamping vid Bergs Slussar
 
-Är du nyfiken på vad skillnaden faktiskt känns som? Boka en natt så får du svaret själv.
+Är du nyfiken på vad skillnaden faktiskt känns som? [Se lediga nätter i våra tre tält](/boka) eller läs mer om vår [glamping i Östergötland](/).
     `,
   },
   {
@@ -447,7 +451,7 @@ Tips på vad du kan göra med en östgötsk sommarkväll:
 
 ## Bad, paddleboard och fiske i Roxen
 
-Roxen är Östergötlands bästa kept secret för dem som vill ha en sommarbad-sjö utan trängsel. Sjön ligger en kort promenad från Bergs Slussar och har flera fina badplatser. Vattnet är lugnt, vilket gör den perfekt för paddleboard. Lokala uthyrare har bräda och redskap att låna.
+Roxen är Östergötlands bästa kept secret för dem som vill ha en sommarbad-sjö utan trängsel. Sjön ligger en kort promenad från Bergs Slussar och har flera fina badplatser. Vattnet är lugnt, vilket gör den perfekt för paddleboard.
 
 För dig som fiskar är Roxen rik på gädda, abborre och gös. Det går bra att fiska från land eller ta sig ut med båt.
 
@@ -467,7 +471,7 @@ För dig som vill se mer av regionen finns flera klassiska utflyktsmål inom en 
 - **Gamla Linköping** – friluftsmuseum med rekonstruerad gammal stad.
 - **Flygvapenmuseum** – för dig som gillar teknikhistoria.
 
-Mer om regionen finns på sidan om [glamping i Östergötland](/glamping-ostergotland).
+Mer om regionen finns på sidan om [utflykter i Östergötland](/glamping-ostergotland).
 
 ## Sommarkvällar vid tältet
 
@@ -487,15 +491,15 @@ Tre tält. Tre månader. Det går snabbt.
 
 ## Vanliga frågor
 
-## När är bästa månaden för att besöka Östergötland?
+### När är bästa månaden för att besöka Östergötland?
 
 Juli är livligast, juni och augusti är ofta lugnare och lika vackra. Det beror på vad du söker.
 
-## Behöver vi bil?
+### Behöver vi bil?
 
 Bil är smidigast för dagsutflykter, men du kan komma hit med buss från Linköping och promenera eller cykla på plats.
 
-## Hur tidigt bör vi boka?
+### Hur tidigt bör vi boka?
 
 Sommarens populäraste veckor (mitten av juli) bokas ofta upp redan på våren. För juni och augusti har du oftast bättre framförhållning.
 
@@ -627,10 +631,11 @@ Vill ni stanna efter dagsbesöket? På [boendesidan för Bergs Slussar Glamping]
   },
   {
     slug: "naturupplevelser-ostergotland",
-    title: "Naturupplevelser i Östergötland nära Bergs slussar – välj rätt utflykt",
+    title: "Naturupplevelser i Östergötland – fem utflykter från Berg",
     excerpt:
       "Jämför fem utflykter från Bergs slussar: kanalpromenad, fågelskådning vid Roxen, Tinnerös eklandskap, Omberg och en lugn kväll vid tältet.",
     date: "2025-06-01",
+    updated: "2026-12-28",
     readTime: "9 min",
     heroImage: glampingNature,
     metaDescription:

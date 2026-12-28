@@ -51,6 +51,10 @@ const BlogPost = () => {
             {block.slice(3)}
           </h2>
         );
+      } else if (block.startsWith("### ")) {
+        elements.push(
+          <h3 key={`h-${i}`} className="font-serif text-xl font-bold text-foreground mt-8 mb-3">{block.slice(4)}</h3>
+        );
       } else {
         elements.push(
           <ArticleBlock key={i} text={block} className="text-muted-foreground leading-relaxed mb-4" />

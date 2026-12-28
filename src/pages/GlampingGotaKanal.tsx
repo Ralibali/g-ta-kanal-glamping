@@ -1,11 +1,18 @@
-import PageHead from "@/components/SiteMetaManager";
+import PageHead, { JsonLd } from "@/components/SiteMetaManager";
+import { nightlyPrices } from "@/data/season";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Waves, Footprints, Ship, ArrowRight } from "lucide-react";
+import { Bike, Waves, Footprints, Ship, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import LandingPhotos from "@/components/LandingPhotos";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+
+const faqs = [
+  ["Vad kostar en natt vid Göta kanal?", `${nightlyPrices()} Priserna gäller säsongen 2027. Sänglinne, handdukar, värme, el och städning ingår.`],
+  ["Hur nära kanalen står tälten?", "Tälten står på ängen vid Oscars sluss. Kanalen ligger en kort promenad bort."],
+  ["Finns dusch och toalett?", "Ja, i ett gemensamt servicehus ungefär 150 meter från tälten. Tälten har inget eget badrum."],
+];
 
 const GlampingGotaKanal = () => {
 
@@ -55,7 +62,7 @@ const GlampingGotaKanal = () => {
             </h1>
 
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Från uteplatsen vid tältet har du två håll att välja på. Gå mot gästhamnen för att se Carl Johans slusstrappa och sjön Roxen, eller följ dragvägen västerut mot Ljungsbro. Här är våra förslag för en eftermiddag, en kväll och en morgon vid kanalen.
+              Från uteplatsen vid tältet har du två håll att välja på. Gå mot gästhamnen för att se Carl Johans slusstrappa och sjön Roxen, eller följ dragvägen västerut mot Ljungsbro. Här är våra förslag för en eftermiddag, en kväll och en morgon vid kanalen. {nightlyPrices()} <Link to="/boka" className="text-primary underline underline-offset-4">Se lediga tält</Link>.
             </p>
 
             <LandingPhotos />
@@ -74,10 +81,10 @@ const GlampingGotaKanal = () => {
             <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Aktiviteter vid kanalen</h2>
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
               {[
-                { icon: Waves, title: "SUP & paddling", text: "Kontakta oss före besöket för aktuell information om SUP-uthyrning." },
-                { icon: Footprints, title: "Vandring", text: "Stjärnorpsravinen och kanalpromenaden bjuder på varierande terräng och vacker natur." },
+                { icon: Bike, title: "Cykling", text: "Dragvägen västerut mot Ljungsbro och Borensberg är grusad och fri från biltrafik." },
+                { icon: Footprints, title: "Vandring", text: "Gå längs slusstrappan till Roxen, eller ta bilen 4 km till Stjärnorp och följ stigen genom ravinen." },
                 { icon: Ship, title: "Båttrafik", text: "Se båtarna ta sig genom slusstrappan när det är trafik på kanalen." },
-                { icon: Waves, title: "Bad i Roxen", text: "Sjön Roxen ligger alldeles intill med badplatser och klart vatten för ett uppfriskande dopp." },
+                { icon: Waves, title: "Bad i Roxen", text: "Sjön ligger nedanför slusstrappan. Läs vår guide till bad vid Bergs slussar innan du går." },
               ].map((a) => (
                 <div key={a.title} className="bg-sand rounded-xl p-5">
                   <div className="flex items-center gap-3 mb-2">
@@ -102,8 +109,18 @@ const GlampingGotaKanal = () => {
             </p>
 
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Bergs Slussar ligger centralt i Östergötland, bara 15 minuter från Linköping. Vill du veta mer om vad regionen erbjuder? Läs om <Link to="/glamping-ostergotland" className="text-primary hover:underline font-medium">glamping i Östergötland</Link>.
+              Bergs Slussar ligger centralt i Östergötland, bara 15 minuter från Linköping. Vill du veta mer om vad regionen erbjuder? Läs om <Link to="/glamping-ostergotland" className="text-primary hover:underline font-medium">utflykter i Östergötland</Link> eller <Link to="/blogg/bada-vid-bergs-slussar" className="text-primary hover:underline font-medium">bad vid Bergs slussar</Link>.
             </p>
+
+            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Vanliga frågor</h2>
+            <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([name, text]) =>
+              ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }} />
+            <div className="mb-8">
+              {faqs.map(([q, a]) => <details key={q} className="border-b py-4">
+                <summary className="cursor-pointer font-serif text-lg font-semibold">{q}</summary>
+                <p className="pt-3 text-muted-foreground leading-relaxed">{a}</p>
+              </details>)}
+            </div>
 
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
               <Link to="/boka" className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-full text-lg font-semibold shadow-lg">
