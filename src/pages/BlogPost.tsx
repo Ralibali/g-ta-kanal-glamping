@@ -8,6 +8,12 @@ import { brand } from "@/data/lodging";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
+import { smallPhotos } from "@/data/photoSizes";
+
+function photoSet(src: string) {
+  const small = smallPhotos[src];
+  return small ? `${small} 720w, ${src} 1080w` : undefined;
+}
 
 const SITE = "https://goglampingsweden.se";
 
@@ -36,6 +42,8 @@ const BlogPost = () => {
             <img
               key={`img-${imageIndex}`}
               src={post.images[imageIndex]}
+              srcSet={photoSet(post.images[imageIndex])}
+              sizes="(min-width: 800px) 768px, calc(100vw - 40px)"
               alt={post.imageAlts?.[imageIndex] ?? block.slice(3)}
               className="rounded-2xl w-full my-8"
               loading="lazy"
@@ -80,6 +88,10 @@ const BlogPost = () => {
       <div className="canal-guide-hero">
         <img
           src={post.heroImage}
+          srcSet={photoSet(post.heroImage)}
+          // Phones take the small file; at 412 px wide 100vw is one pixel too many for it.
+          sizes="(max-width: 500px) 400px, 100vw"
+          fetchPriority="high"
           alt={post.heroAlt ?? post.title}
           className="w-full h-full object-cover"
         />

@@ -20,7 +20,7 @@
   inset: 0 0 auto;
   z-index: 50;
   color: #fff;
-  transition: background-color .18s, color .18s;
+  transition: background-color .18s;
 }
 .canal-nav-solid { background: var(--canal-paper); color: var(--canal-ink); border-bottom: 1px solid #c4c0b3; }
 .canal-nav-inner, .canal-nav-desktop, .canal-nav-actions, .canal-languages { display: flex; align-items: center; }

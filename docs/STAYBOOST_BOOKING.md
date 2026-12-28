@@ -7,6 +7,9 @@ StayBoost is the website's only booking system. Sirvoy's booking, availability a
 
 - The home page and the Swedish, English and German booking pages embed
   `https://stayboost.se/boka/anlaggning-c96440?lang=sv|en|de&embed=goglamping&returnTo=goglamping&returnOnCancel=1`.
+- On the home pages the frame gets its address when the guest first scrolls, taps or
+  types, or when the calendar is close to the screen. Booking pages and direct links
+  load it at once.
 - `VITE_STAYBOOST_PROPERTY_SLUG` is an optional build setting for another property.
   An invalid value shows the contact fallback instead of a form.
 - The parent accepts messages only from the mounted frame at exactly

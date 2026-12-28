@@ -56,6 +56,30 @@ function StayboostFrame({ slug }: { slug: string }) {
   // The booking's total and next step, kept at the bottom of a phone screen.
   const [bar, setBar] = useState<BookingBar | null>(null);
   const [frameInView, setFrameInView] = useState(false);
+  // The homepage shows first. StayBoost loads when the guest starts to scroll,
+  // tap or type, or when the calendar is close to the screen.
+  const [wanted, setWanted] = useState(false);
+  const load = bookingLink || wanted;
+
+  useEffect(() => {
+    if (load) return;
+    const want = () => setWanted(true);
+    const signals = ["scroll", "pointerdown", "touchstart", "keydown"] as const;
+    signals.forEach(name => window.addEventListener(name, want, { passive: true }));
+    let near: IntersectionObserver | undefined;
+    if (window.IntersectionObserver) {
+      near = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) want();
+      }, { rootMargin: "600px 0px" });
+      if (calendar.current) near.observe(calendar.current);
+    } else {
+      want();
+    }
+    return () => {
+      signals.forEach(name => window.removeEventListener(name, want));
+      near?.disconnect();
+    };
+  }, [load]);
 
   useEffect(() => {
     setStatus("loading");
@@ -173,7 +197,7 @@ function StayboostFrame({ slug }: { slug: string }) {
     <iframe
       key={`${slug}-${lang}-${paymentReturn}-${attempt}`}
       ref={frame}
-      src={stayboostBookingUrl(slug, lang, true, paymentReturn, clientParameters ? initialUnit.current : undefined)}
+      src={load ? stayboostBookingUrl(slug, lang, true, paymentReturn, clientParameters ? initialUnit.current : undefined) : undefined}
       title={t(lang, "Boka Bergs Slussar Glamping", "Book Bergs Slussar Glamping", "Bergs Slussar Glamping buchen")}
       className={`${status === "error" ? "hidden" : "block"} w-full rounded-t-2xl border-0`}
       loading={bookingLink ? "eager" : "lazy"}
