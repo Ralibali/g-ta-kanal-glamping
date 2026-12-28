@@ -50,10 +50,11 @@ describe("StayBoost website integration", () => {
   });
 
   it("starts a lazy homepage calendar's readiness deadline only near the viewport", () => {
-    let reportNear: () => void;
+    const callbacks: Array<() => void> = [];
+    const reportNear = () => callbacks.forEach(report => report());
     vi.stubGlobal("IntersectionObserver", class {
       constructor(callback: IntersectionObserverCallback) {
-        reportNear = () => callback([{ isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+        callbacks.push(() => callback([{ isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver));
       }
       observe() {}
       disconnect() {}
@@ -65,6 +66,17 @@ describe("StayBoost website integration", () => {
     act(() => reportNear());
     act(() => vi.advanceTimersByTime(20001));
     expect(getFrame()).not.toBeVisible();
+  });
+
+  it("waits with StayBoost on the homepage until the guest does something", () => {
+    vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
+    for (const signal of ["scroll", "pointerdown", "touchstart", "keydown"]) {
+      render(<BookingWidget />, "/");
+      expect(getFrame()).not.toHaveAttribute("src");
+      act(() => { window.dispatchEvent(new Event(signal)); });
+      expect(getFrame().src).toMatch(/^https:\/\/stayboost\.se\/boka\/example/);
+      cleanup();
+    }
   });
 
   it("loads the calendar eagerly on the booking page and for direct tent links", () => {
