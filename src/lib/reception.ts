@@ -33,6 +33,27 @@ export function inSeason(q: RequestDates) {
   );
 }
 
+// Local display limit from the StayBoost check, never a hold on a tent.
+const displayMs = 60_000;
+export class UnverifiedSearchTime extends Error {}
+
+export function isCurrentSearch(expiresAt: number, now = Date.now()) {
+  return now >= expiresAt - displayMs && now < expiresAt;
+}
+
+function searchExpiry(value: unknown) {
+  // StayBoost sends UTC ISO timestamps. Reject missing zones and normalized dates.
+  if (typeof value !== "string") throw new UnverifiedSearchTime();
+  const checkedAt = Date.parse(value);
+  const expiresAt = checkedAt + displayMs;
+  if (
+    !isCurrentSearch(expiresAt) ||
+    new Date(checkedAt).toISOString() !== value.replace(/(T\d\d:\d\d:\d\d)Z$/, "$1.000Z")
+  )
+    throw new UnverifiedSearchTime();
+  return expiresAt;
+}
+
 export async function searchReception(slug: string, q: RequestDates, lang: Lang, signal: AbortSignal) {
   if (!inSeason(q)) throw new Error("invalid dates");
   const url = new URL("/api/stays", STAYBOOST_ORIGIN);
@@ -55,10 +76,10 @@ export async function searchReception(slug: string, q: RequestDates, lang: Lang,
     data?.currency !== "SEK" ||
     data.adults !== q.adults ||
     !Array.isArray(data.exact) ||
-    !Array.isArray(data.nearby) ||
-    !Number.isFinite(Date.parse(data.checkedAt))
+    !Array.isArray(data.nearby)
   )
     throw new Error("invalid offer");
+  const expiresAt = searchExpiry(data.checkedAt);
   const alternative = !data.exact.length;
   const rows: unknown[] = alternative ? data.nearby : data.exact;
   const offers = rows.flatMap((row) => {
@@ -93,5 +114,5 @@ export async function searchReception(slug: string, q: RequestDates, lang: Lang,
     link.searchParams.set("adults", String(q.adults));
     return [{ name, checkin, checkout, total, href: link.href }];
   });
-  return { alternative, offers: offers.slice(0, 3) };
+  return { alternative, offers: offers.slice(0, 3), expiresAt };
 }
