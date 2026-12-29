@@ -18,16 +18,16 @@ export default function GuestStaySearch() {
   const lang = useLang();
   const label = (sv: string, en: string, de: string) => t(lang, sv, en, de);
   const [query, setQuery] = useState({ checkin: "", checkout: "", adults: 2 });
-  const [state, setState] = useState<Result | "busy" | "error" | "dates" | "expired" | null>(null);
+  const [searchState, setState] = useState<Result | "busy" | "error" | "dates" | "expired" | null>(null);
   const current = useRef<AbortController | null>(null);
   useEffect(() => () => current.current?.abort(), []);
   useEffect(() => {
-    if (!state || typeof state !== "object") return;
-    const expire = () => setState((previous) => (previous === state ? "expired" : previous));
+    if (!searchState || typeof searchState !== "object") return;
+    const expire = () => setState((previous) => (previous === searchState ? "expired" : previous));
     const check = () => {
-      if (!isCurrentSearch(state.expiresAt)) expire();
+      if (!isCurrentSearch(searchState.expiresAt)) expire();
     };
-    const timer = window.setTimeout(expire, Math.max(0, state.expiresAt - Date.now()));
+    const timer = window.setTimeout(expire, Math.max(0, searchState.expiresAt - Date.now()));
     window.addEventListener("pageshow", check);
     window.addEventListener("focus", check);
     document.addEventListener("visibilitychange", check);
@@ -38,11 +38,11 @@ export default function GuestStaySearch() {
       window.removeEventListener("focus", check);
       document.removeEventListener("visibilitychange", check);
     };
-  }, [state]);
+  }, [searchState]);
   if (bookingConfig.provider !== "stayboost") return null;
   const slug = bookingConfig.slug;
   function guardLink(event: MouseEvent<HTMLAnchorElement>) {
-    if (state && typeof state === "object" && !isCurrentSearch(state.expiresAt)) {
+    if (searchState && typeof searchState === "object" && !isCurrentSearch(searchState.expiresAt)) {
       event.preventDefault();
       setState("expired");
     }
@@ -73,6 +73,10 @@ export default function GuestStaySearch() {
       clearTimeout(timeout);
     }
   }
+  const state =
+    searchState && typeof searchState === "object" && !isCurrentSearch(searchState.expiresAt)
+      ? "expired"
+      : searchState;
   return (
     <details className="border-b pb-2 text-sm">
       <summary className="min-h-11 cursor-pointer py-3 font-semibold">

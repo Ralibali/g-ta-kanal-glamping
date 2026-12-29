@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 async function showSearch() {
-  render(<GuestStaySearch />);
+  const view = render(<GuestStaySearch />);
   fireEvent.click(screen.getByText("Vilka tält är lediga?"));
   fireEvent.change(screen.getByLabelText("Ankomst"), { target: { value: q.checkin } });
   fireEvent.change(screen.getByLabelText("Avresa"), { target: { value: q.checkout } });
@@ -33,6 +33,7 @@ async function showSearch() {
   await act(async () => {
     fireEvent.click(screen.getByText("Visa pris och lediga tält"));
   });
+  return view;
 }
 
 describe("Gästsökning", () => {
@@ -78,6 +79,29 @@ describe("Gästsökning", () => {
     fireEvent(document, new Event("visibilitychange"));
     expect(screen.queryByText(/Testtält/)).toBeNull();
     expect(screen.getByText("Sök igen")).toBeTruthy();
+  });
+  it("does not render expired offers when a rerender runs before the timer", async () => {
+    mock({
+      ...data,
+      exact: [1, 2, 3].map((number) => ({
+        ...offer,
+        unitId: "test-" + number,
+        name: "Testtält " + number,
+      })),
+    });
+    const view = await showSearch();
+    vi.setSystemTime(now + 59_999);
+    view.rerender(<GuestStaySearch />);
+    expect(screen.getAllByRole("link", { name: /Testtält/ })).toHaveLength(3);
+
+    vi.setSystemTime(now + 60_000);
+    view.rerender(<GuestStaySearch />);
+    expect(screen.queryAllByRole("link", { name: /Testtält/ })).toHaveLength(0);
+    expect(screen.queryByText(/Pris för hela vistelsen/)).toBeNull();
+    expect(screen.getByText("Sök igen")).toBeTruthy();
+    expect(screen.getByLabelText("Ankomst")).toHaveValue(q.checkin);
+    expect(screen.getByLabelText("Avresa")).toHaveValue(q.checkout);
+    expect(screen.getByLabelText("Vuxna")).toHaveValue(String(q.adults));
   });
   it("prevents navigation after expiry even if the timer has not run", async () => {
     mock(data);
